@@ -1,3 +1,0 @@
-Mode: built-in image_gen
-Source: /images/ccelect/products/we/photo-mold.jpg
-undefined
