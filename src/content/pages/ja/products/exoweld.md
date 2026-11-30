@@ -2,7 +2,7 @@
 _schema: default
 permalink: null
 title: Exoweld カタログ
-description: Exoweld アルミテルミット溶接シリーズ：W・G・S・R・P・B・E シリーズ。
+description: Exoweld のアルミテルミット溶接カタログ。導体と接点形式から選択できます。
 pageSections:
   - _component: page-sections/products/product-catalog
     eyebrowText: Exoweld カタログ

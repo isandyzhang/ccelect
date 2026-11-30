@@ -2,7 +2,7 @@
 _schema: default
 permalink: null
 title: Products
-description: Exoweld catalogs, welding tools, grounding assemblies, grounding materials, and lightning components.
+description: Exoweld exothermic welding catalogs, welding tools, and general grounding materials.
 keywords:
   - Exoweld
   - grounding

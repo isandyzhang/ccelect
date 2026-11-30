@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: B 系列
 description: BE、BEH、BT、BTV、BS、BX、BVES 系列接點形式。
 pageSections:

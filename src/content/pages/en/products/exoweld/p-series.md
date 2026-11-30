@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: P series
 description: PK, PV, PY, and PT joint forms.
 pageSections:

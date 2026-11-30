@@ -2,7 +2,7 @@
 _schema: default
 permalink: null
 title: 商品櫥窗
-description: Exoweld 熱熔接系列、施工工具、熱熔接型接地組件、一般接地材料與避雷組件。
+description: Exoweld 熱熔接系列、施工工具與一般接地材料。
 keywords:
   - Exoweld
   - 熱熔接材料

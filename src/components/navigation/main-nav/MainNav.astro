@@ -30,7 +30,7 @@ const {
   ...htmlAttributes
 } = Astro.props;
 
-const { navData: productsNavData = [] } = getProductsNav(locale);
+const { navData: productsNavData } = await getProductsNav(locale);
 const productsLabel = (experienceText[locale] ?? experienceText[defaultLocale]).products;
 
 function isProductsShowcaseItem(item: { name?: string; path?: string }) {

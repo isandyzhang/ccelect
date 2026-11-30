@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: P 系列
 description: PK、PV、PY、PT 系列接點形式。
 pageSections:

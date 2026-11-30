@@ -2,7 +2,7 @@
 _schema: default
 permalink: null
 title: Exoweld catalogs
-description: W, G, S, R, P, B, E, and C series exothermic welding catalogs.
+description: Exoweld exothermic welding catalogs organized by conductor and joint form.
 pageSections:
   - _component: page-sections/products/product-catalog
     eyebrowText: Exoweld catalogs

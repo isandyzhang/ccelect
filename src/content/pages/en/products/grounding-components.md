@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: Welded grounding assemblies
 description: Embedded ground plates and terminal plates.
 pageSections:

@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: E series
 description: ERB, ERW, ERT joint forms.
 pageSections:

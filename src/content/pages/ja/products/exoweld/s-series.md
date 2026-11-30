@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: S シリーズ
 description: SHEA、SHEB、SVES など特殊接点形式。
 pageSections:

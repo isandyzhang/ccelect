@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: C 系列
 description: CSHEA、CSHTA、CSVES、CWL、CWE 系列接點形式。
 pageSections:

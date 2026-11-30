@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: 避雷部品
 description: 避雷導線の接続・固定・支持用アクセサリ。
 pageSections:

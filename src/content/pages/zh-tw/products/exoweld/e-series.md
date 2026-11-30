@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: E 系列
 description: ERB、ERW、ERT 系列接點形式。
 pageSections:

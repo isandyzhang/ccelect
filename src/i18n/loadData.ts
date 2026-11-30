@@ -14,6 +14,7 @@ import seoZh from "@data/zh-tw/seo.json";
 import productsNavEn from "@data/en/productsNav.json";
 import productsNavJa from "@data/ja/productsNav.json";
 import siteConfig from "@data/site.json";
+import { getProductLinkVisibility } from "../utils/productVisibility";
 
 const seoMap = {
   "zh-tw": seoZh,
@@ -51,8 +52,22 @@ export function getFooter(locale: Locale = defaultLocale) {
   return footerMap[locale] ?? footerMap[defaultLocale];
 }
 
-export function getProductsNav(locale: Locale = defaultLocale) {
-  return productsNavMap[locale] ?? productsNavMap[defaultLocale];
+interface ProductNavItem {
+  name: string;
+  path: string;
+  hint?: string;
+  children: ProductNavItem[];
+}
+
+export async function getProductsNav(locale: Locale = defaultLocale) {
+  const { navData } = productsNavMap[locale] ?? productsNavMap[defaultLocale];
+  const isVisible = await getProductLinkVisibility();
+  const filterNav = (items: ProductNavItem[]): ProductNavItem[] =>
+    items
+      .filter(({ path }) => isVisible(path))
+      .map((item) => ({ ...item, children: filterNav(item.children) }));
+
+  return { navData: filterNav(navData) };
 }
 
 export function resolveLocale(value?: string | null): Locale {

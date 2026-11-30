@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: 避雷組件
 description: 避雷導線接續、固定與支撐配件。
 pageSections:

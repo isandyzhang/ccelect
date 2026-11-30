@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: 溶接型接地部品
 description: 埋込型接地板と接地端子板などのプレハブ接地部品。
 pageSections:

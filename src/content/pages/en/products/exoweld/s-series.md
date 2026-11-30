@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: S series
 description: Special joint forms such as SHEA, SHEB, and SVES.
 pageSections:

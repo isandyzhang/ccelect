@@ -2,7 +2,7 @@
 _schema: default
 permalink: null
 title: Exoweld 熱熔接型錄
-description: Exoweld 銅熱熔接系列型錄：W、G、S、R、P、B、E、C 系列接點形式。
+description: Exoweld 銅熱熔接系列型錄，依導體與接點形式選擇。
 pageSections:
   - _component: page-sections/products/product-catalog
     eyebrowText: Exoweld 熱熔接型錄

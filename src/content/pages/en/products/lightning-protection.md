@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: Lightning components
 description: LPS splicing, fixing, and support hardware.
 pageSections:

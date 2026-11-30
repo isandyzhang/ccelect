@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: C series
 description: CSHEA, CSHTA, CSVES, CWL, CWE joint forms.
 pageSections:

@@ -11,7 +11,7 @@ function resolveLocaleFromUrl(pathname: string): Locale {
 }
 
 const locale = resolveLocaleFromUrl(Astro.url.pathname);
-const { navData } = getProductsNav(locale);
+const { navData } = await getProductsNav(locale);
 ---
 
 <Side

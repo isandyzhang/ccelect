@@ -2,7 +2,7 @@
 _schema: default
 permalink: null
 title: 商品
-description: Exoweld カタログ、溶接工具、溶接型接地部品、一般接地材料、避雷部品。
+description: Exoweld カタログ、溶接工具、一般接地材料。
 keywords:
   - Exoweld
   - 接地

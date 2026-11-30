@@ -2,6 +2,7 @@
 import Image from "@core-elements/image/Image.astro";
 import { defaultLocale, type Locale } from "@i18n/config";
 import { experienceText, localeFromPath } from "@i18n/experience";
+import { getProductLinkVisibility } from "../../../../utils/productVisibility";
 
 interface NavItem {
   title: string;
@@ -51,6 +52,8 @@ const locale = localeFromPath(Astro.url.pathname) as Locale;
 const copy = experienceText[locale] ?? experienceText[defaultLocale];
 
 const { families = [], helpHeading = "", helpTiles = [], class: className } = Astro.props as Props;
+const isVisible = await getProductLinkVisibility();
+const visibleFamilies = families.filter((family) => isVisible(family.catalogHref));
 ---
 
 <section
@@ -59,9 +62,9 @@ const { families = [], helpHeading = "", helpTiles = [], class: className } = As
   data-product-lineup
 >
   {
-    families.map((family, familyIndex) => {
-      const navItems = family.navItems ?? [];
-      const items = family.items ?? [];
+    visibleFamilies.map((family, familyIndex) => {
+      const navItems = (family.navItems ?? []).filter((item) => isVisible(item.href));
+      const items = (family.items ?? []).filter((item) => isVisible(item.href));
       const TitleTag = familyIndex === 0 ? "h1" : "h2";
 
       return (
@@ -755,6 +758,10 @@ const { families = [], helpHeading = "", helpTiles = [], class: className } = As
       .product-lineup__chapternav-list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.25rem 0.75rem;
+      }
+
+      #exoweld .product-lineup__chapternav-list:has(> :nth-child(2):last-child) {
+        grid-template-columns: 1fr;
       }
 
       .product-lineup__chapternav-media {

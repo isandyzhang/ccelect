@@ -1,5 +1,6 @@
 ---
 import { contactHref, experienceText, localeFromPath } from "@i18n/experience";
+import { getProductLinkVisibility } from "../../../../utils/productVisibility";
 
 const messages = experienceText[localeFromPath(Astro.url.pathname)];
 
@@ -39,9 +40,11 @@ const {
 } = Astro.props as Props;
 
 const localizedContact = (href: string) => contactHref(Astro.url.pathname, href);
+const isVisible = await getProductLinkVisibility();
+const visibleItems = items.filter((item) => isVisible(item.href));
 
 const hasOverview = Boolean(overviewTitle || overview.length > 0 || overviewFeatures.length > 0);
-const itemCountLabel = countLabel.replace("{count}", String(items.length));
+const itemCountLabel = countLabel.replace("{count}", String(visibleItems.length));
 ---
 
 <section
@@ -88,7 +91,7 @@ const itemCountLabel = countLabel.replace("{count}", String(items.length));
 
       <div class="catalog-grid">
         {
-          items.map((item) => (
+          visibleItems.map((item) => (
             <ProductCatalogCard
               item={item}
               fallbackHref={localizedContact(helpLink)}

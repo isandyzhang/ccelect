@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: 熱熔接型接地組件
 description: 埋入型接地板與接地端子板等預製接地組件。
 pageSections:

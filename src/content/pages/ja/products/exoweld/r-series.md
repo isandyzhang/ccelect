@@ -1,6 +1,7 @@
 ---
 _schema: default
 permalink: null
+draft: true
 title: R シリーズ
 description: RHEH、RHXH シリーズ接点形式。
 pageSections:
