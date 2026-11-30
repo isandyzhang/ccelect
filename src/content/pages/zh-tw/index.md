@@ -22,6 +22,8 @@ pageSections:
     subtext: 火泥®熔接劑<br />The Perfect Electrical Connector
     metaLeft: 集集電工業
     metaRight: CHI CHI Electric
+    showUlMark: true
+    isoCertificateLink: /about/#certifications
     buttonSections: []
   - _component: page-sections/features/grounding-experience
     id: grounding-experience

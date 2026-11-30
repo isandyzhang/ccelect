@@ -1,6 +1,7 @@
 ---
 import Image from "@core-elements/image/Image.astro";
 import Video from "@core-elements/video/Video.astro";
+import ulMark from "@assets/images/ccelect/certifications/ul-mark.svg?url";
 import { slugifyLabel } from "@components/utils/slugify";
 import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
 
@@ -15,6 +16,8 @@ const {
   subtext = "",
   metaLeft = "",
   metaRight = "",
+  showUlMark = false,
+  isoCertificateLink = "",
   buttonSections = [],
   scrollMask = false,
   class: className,
@@ -40,7 +43,10 @@ const headingLines = splitLines(heading);
 const description =
   typeof subtext === "string" && subtext.trim() !== "" ? subtext.trim() : "";
 const tags = [...splitLines(metaLeft), ...splitLines(metaRight)];
-const hasCopy = Boolean(headingLines.length || description || tags.length || hasButtons);
+const hasCredentials = showUlMark || Boolean(isoCertificateLink);
+const hasCopy = Boolean(
+  headingLines.length || description || tags.length || hasCredentials || hasButtons
+);
 const hasVideo = typeof videoSource === "string" && videoSource.trim() !== "";
 const trimmedVideoIntro =
   typeof videoIntroSource === "string" && videoIntroSource.trim() !== ""
@@ -143,6 +149,28 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
                   </li>
                 ))}
               </ul>
+            )
+          }
+
+          {
+            hasCredentials && (
+              <div class="hero-image-banner__credentials">
+                {showUlMark && (
+                  <img
+                    class="hero-image-banner__ul-mark"
+                    src={ulMark}
+                    alt="UL 標誌"
+                    width="44"
+                    height="44"
+                  />
+                )}
+                {isoCertificateLink && (
+                  <a class="hero-image-banner__iso-record" href={isoCertificateLink}>
+                    <strong>ISO 9001:2015</strong>
+                    <span>證書紀錄</span>
+                  </a>
+                )}
+              </div>
             )
           }
 
@@ -392,6 +420,44 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
         letter-spacing: 0.02em;
         line-height: 1;
         padding: 0.55rem 0.9rem;
+      }
+
+      .hero-image-banner__credentials {
+        align-items: stretch;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.625rem;
+      }
+
+      .hero-image-banner__ul-mark {
+        background: #fff;
+        border-radius: 0.25rem;
+        box-sizing: content-box;
+        height: 2.75rem;
+        padding: 0.375rem;
+        width: 2.75rem;
+      }
+
+      .hero-image-banner__iso-record {
+        background: #fff;
+        border-radius: 0.25rem;
+        color: #111;
+        display: flex;
+        flex-direction: column;
+        font-size: 0.875rem;
+        gap: 0.25rem;
+        justify-content: center;
+        line-height: 1.25;
+        padding: 0.375rem 0.75rem;
+        text-decoration: none;
+
+        span {
+          font-size: 0.75rem;
+        }
+
+        &:hover span {
+          text-decoration: underline;
+        }
       }
 
       .hero-image-banner__actions {
