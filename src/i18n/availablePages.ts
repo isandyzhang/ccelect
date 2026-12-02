@@ -2,6 +2,7 @@ import { getCollection } from "astro:content";
 import { locales, localizedHref, pageKeyFromContentId, parseLocaleId } from "./config";
 import type { Locale } from "./config";
 import { isPublished } from "../utils/published";
+import { isProductAllListingKey } from "../utils/productVisibility";
 
 export const BLOG_PAGE_SIZE = 8;
 
@@ -14,8 +15,14 @@ export async function alternatePages(pathname: string): Promise<Partial<Record<L
   for (const page of pages) {
     const { locale, rest } = parseLocaleId(page.id);
 
-    if (rest !== "404" && rest !== "blog")
-      routes.add(localizedHref(locale, pageKeyFromContentId(rest)));
+    if (rest === "404" || rest === "blog") continue;
+
+    const pageKey = pageKeyFromContentId(rest);
+    routes.add(localizedHref(locale, pageKey));
+
+    if (isProductAllListingKey(pageKey)) {
+      routes.add(localizedHref(locale, `${pageKey}/all`));
+    }
   }
   for (const locale of locales) {
     const localizedPosts = posts.filter((post) => parseLocaleId(post.id).locale === locale);

@@ -19,6 +19,7 @@ interface Props extends SeoMetadata {
   footer?: Record<string, unknown>;
   locale?: Locale;
   pageKey?: string;
+  showAllProducts?: boolean;
 }
 
 const {
@@ -36,6 +37,7 @@ const {
   footer: footerProp,
   locale = defaultLocale,
   pageKey = "",
+  showAllProducts = false,
 } = Astro.props as Props;
 
 const availablePages = await alternatePages(Astro.url.pathname);
@@ -47,6 +49,7 @@ const mainNav = {
   locale,
   pageKey,
   availablePages,
+  showAllProducts,
 };
 
 const footer = footerProp || getFooter(locale);
@@ -91,7 +94,7 @@ const sections = frontmatter?.pageSections ?? [];
     slot="head"
   />
   <MainNavigation
-    transition:persist={`site-main-nav-${locale}`}
+    transition:persist={`site-main-nav-${locale}-${showAllProducts ? "all" : "pub"}`}
     {...mainNav}
   />
 

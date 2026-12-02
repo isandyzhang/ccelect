@@ -2,7 +2,15 @@
 import Image from "@core-elements/image/Image.astro";
 import { defaultLocale, type Locale } from "@i18n/config";
 import { experienceText, localeFromPath } from "@i18n/experience";
-import { getProductLinkVisibility } from "../../../../utils/productVisibility";
+import {
+  getDraftProductPaths,
+  getProductLinkVisibility,
+  isDraftHref,
+  isShowAllProductsPath,
+  maybeAllListingHref,
+  toAllProductsHref,
+  toPublicProductsHref,
+} from "../../../../utils/productVisibility";
 
 interface NavItem {
   title: string;
@@ -10,6 +18,7 @@ interface NavItem {
   imageAlt?: string;
   href: string;
   badge?: string;
+  draft?: boolean;
 }
 
 interface LineupItem {
@@ -22,6 +31,7 @@ interface LineupItem {
   secondaryHref?: string;
   secondaryText?: string;
   tone?: "dark" | "blue" | "gray" | "warm";
+  draft?: boolean;
 }
 
 interface Family {
@@ -32,6 +42,7 @@ interface Family {
   catalogLabel?: string;
   navItems?: NavItem[];
   items?: LineupItem[];
+  draft?: boolean;
 }
 
 interface HelpTile {
@@ -52,8 +63,21 @@ const locale = localeFromPath(Astro.url.pathname) as Locale;
 const copy = experienceText[locale] ?? experienceText[defaultLocale];
 
 const { families = [], helpHeading = "", helpTiles = [], class: className } = Astro.props as Props;
+const showAllProducts = isShowAllProductsPath(Astro.url.pathname);
 const isVisible = await getProductLinkVisibility();
-const visibleFamilies = families.filter((family) => isVisible(family.catalogHref));
+const draftPaths = await getDraftProductPaths();
+const visibleFamilies = showAllProducts
+  ? families.map((family) => ({
+      ...family,
+      draft: isDraftHref(family.catalogHref, draftPaths),
+      catalogHref: maybeAllListingHref(family.catalogHref, true),
+    }))
+  : families.filter((family) => isVisible(family.catalogHref));
+
+const demoSwitchHref = showAllProducts
+  ? toPublicProductsHref(Astro.url.pathname)
+  : toAllProductsHref(Astro.url.pathname);
+const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAllProducts;
 ---
 
 <section
@@ -61,11 +85,26 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
   data-theme="light"
   data-product-lineup
 >
+  <p class="product-lineup__demo-switch">
+    <a href={demoSwitchHref}>{demoSwitchLabel}</a>
+  </p>
   {
     visibleFamilies.map((family, familyIndex) => {
-      const navItems = (family.navItems ?? []).filter((item) => isVisible(item.href));
-      const items = (family.items ?? []).filter((item) => isVisible(item.href));
+      const navItems = showAllProducts
+        ? (family.navItems ?? []).map((item) => ({
+            ...item,
+            draft: isDraftHref(item.href, draftPaths),
+          }))
+        : (family.navItems ?? []).filter((item) => isVisible(item.href));
+      const items = showAllProducts
+        ? (family.items ?? []).map((item) => ({
+            ...item,
+            draft: isDraftHref(item.href, draftPaths),
+          }))
+        : (family.items ?? []).filter((item) => isVisible(item.href));
       const TitleTag = familyIndex === 0 ? "h1" : "h2";
+      const familyDraft = Boolean(family.draft);
+      const catalogHref = family.catalogHref;
 
       return (
         <div
@@ -74,20 +113,29 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
         >
           <div class="product-lineup__family-head">
             <div>
-              <TitleTag class="product-lineup__family-title">{family.title}</TitleTag>
+              <TitleTag class="product-lineup__family-title">
+                {family.title}
+                {familyDraft ? (
+                  <span class="product-lineup__draft-badge">{copy.planned}</span>
+                ) : null}
+              </TitleTag>
               {family.lineupHeading && (
                 <p class="product-lineup__tagline">{family.lineupHeading}</p>
               )}
             </div>
-            {family.catalogHref && (
+            {catalogHref && !familyDraft ? (
               <a
                 class="product-lineup__catalog"
-                href={family.catalogHref}
+                href={catalogHref}
               >
                 {family.catalogLabel || copy.viewProduct}
                 <span aria-hidden="true"> ↗</span>
               </a>
-            )}
+            ) : familyDraft ? (
+              <span class="product-lineup__catalog product-lineup__catalog--draft">
+                {copy.planned}
+              </span>
+            ) : null}
           </div>
 
           {navItems.length > 0 && (
@@ -98,24 +146,40 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
               <ul class="product-lineup__chapternav-list">
                 {navItems.map((item) => (
                   <li>
-                    <a
-                      class="product-lineup__chapternav-item"
-                      href={item.href}
-                    >
-                      {item.image && (
-                        <span class="product-lineup__chapternav-media">
-                          <Image
-                            source={item.image}
-                            alt={item.imageAlt || item.title}
-                            sizes="192px"
-                          />
-                        </span>
-                      )}
-                      <span class="product-lineup__chapternav-label">{item.title}</span>
-                      {item.badge && (
-                        <span class="product-lineup__chapternav-badge">{item.badge}</span>
-                      )}
-                    </a>
+                    {item.draft ? (
+                      <span class="product-lineup__chapternav-item product-lineup__chapternav-item--draft">
+                        {item.image && (
+                          <span class="product-lineup__chapternav-media">
+                            <Image
+                              source={item.image}
+                              alt={item.imageAlt || item.title}
+                              sizes="192px"
+                            />
+                          </span>
+                        )}
+                        <span class="product-lineup__chapternav-label">{item.title}</span>
+                        <span class="product-lineup__chapternav-badge">{copy.planned}</span>
+                      </span>
+                    ) : (
+                      <a
+                        class="product-lineup__chapternav-item"
+                        href={item.href}
+                      >
+                        {item.image && (
+                          <span class="product-lineup__chapternav-media">
+                            <Image
+                              source={item.image}
+                              alt={item.imageAlt || item.title}
+                              sizes="192px"
+                            />
+                          </span>
+                        )}
+                        <span class="product-lineup__chapternav-label">{item.title}</span>
+                        {item.badge && (
+                          <span class="product-lineup__chapternav-badge">{item.badge}</span>
+                        )}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -156,7 +220,7 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
               >
                 <ul class="product-lineup__track">
                   {items.map((item) => (
-                    <li class="product-lineup__card">
+                    <li class:list={["product-lineup__card", item.draft && "product-lineup__card--draft"]}>
                       <div class="product-lineup__card-inner">
                         {item.image && (
                           <div class="product-lineup__card-media">
@@ -167,17 +231,28 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
                             />
                           </div>
                         )}
-                        <h3 class="product-lineup__card-title">{item.title}</h3>
+                        <h3 class="product-lineup__card-title">
+                          {item.title}
+                          {item.draft ? (
+                            <span class="product-lineup__draft-badge">{copy.planned}</span>
+                          ) : null}
+                        </h3>
                         {item.description && (
                           <p class="product-lineup__card-copy">{item.description}</p>
                         )}
                         <div class="product-lineup__card-ctas">
-                          <a
-                            class="product-lineup__card-primary"
-                            href={item.href}
-                          >
-                            {item.ctaText || copy.learnMore}
-                          </a>
+                          {item.draft ? (
+                            <span class="product-lineup__card-primary product-lineup__card-primary--draft">
+                              {copy.planned}
+                            </span>
+                          ) : (
+                            <a
+                              class="product-lineup__card-primary"
+                              href={item.href}
+                            >
+                              {item.ctaText || copy.learnMore}
+                            </a>
+                          )}
                         </div>
                       </div>
                     </li>
@@ -371,6 +446,34 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
       padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3rem, 8vw, 5.5rem);
     }
 
+    .product-lineup__demo-switch {
+      margin: 0 auto 1.25rem;
+      max-width: 85rem;
+      padding-inline: var(--lineup-gutter);
+    }
+
+    .product-lineup__demo-switch a {
+      color: var(--lineup-muted);
+      font-size: 0.875rem;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+
+    .product-lineup__demo-switch a:hover,
+    .product-lineup__demo-switch a:focus-visible {
+      color: var(--lineup-link);
+    }
+
+    .product-lineup__draft-badge {
+      color: #bf4800;
+      display: inline-block;
+      font-size: 0.45em;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-inline-start: 0.45em;
+      vertical-align: middle;
+    }
+
     .product-lineup__family + .product-lineup__family {
       border-top: 1px solid #d2d2d7;
       margin-top: clamp(3rem, 7vw, 5rem);
@@ -425,6 +528,16 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
     .product-lineup__chapternav-item:hover .product-lineup__chapternav-label,
     .product-lineup__chapternav-item:focus-visible .product-lineup__chapternav-label {
       color: var(--lineup-link);
+    }
+
+    .product-lineup__chapternav-item--draft {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .product-lineup__chapternav-item--draft:hover .product-lineup__chapternav-label,
+    .product-lineup__chapternav-item--draft:focus-visible .product-lineup__chapternav-label {
+      color: var(--lineup-ink);
     }
 
     .product-lineup__chapternav-media {
@@ -666,6 +779,22 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
       opacity: 0.88;
     }
 
+    .product-lineup__card--draft {
+      opacity: 0.78;
+    }
+
+    .product-lineup__card-primary--draft {
+      background: transparent;
+      border: 1px solid #d2d2d7;
+      color: #bf4800;
+      cursor: default;
+    }
+
+    .product-lineup__card-primary--draft:hover,
+    .product-lineup__card-primary--draft:focus-visible {
+      opacity: 1;
+    }
+
     .product-lineup__help {
       border-top: 1px solid #d2d2d7;
       margin-inline: auto;
@@ -737,6 +866,12 @@ const visibleFamilies = families.filter((family) => isVisible(family.catalogHref
       flex-shrink: 0;
       padding-block: 0.75rem;
       text-underline-offset: 0.25em;
+    }
+
+    .product-lineup__catalog--draft {
+      color: #bf4800;
+      cursor: default;
+      text-decoration: none;
     }
 
     @media (max-width: 56rem) {

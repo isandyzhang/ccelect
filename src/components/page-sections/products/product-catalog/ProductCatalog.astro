@@ -1,6 +1,14 @@
 ---
 import { contactHref, experienceText, localeFromPath } from "@i18n/experience";
-import { getProductLinkVisibility } from "../../../../utils/productVisibility";
+import {
+  getDraftProductPaths,
+  getProductLinkVisibility,
+  isDraftHref,
+  isProductAllDemoListingPath,
+  isShowAllProductsPath,
+  toAllProductsHref,
+  toPublicProductsHref,
+} from "../../../../utils/productVisibility";
 
 const messages = experienceText[localeFromPath(Astro.url.pathname)];
 
@@ -40,11 +48,20 @@ const {
 } = Astro.props as Props;
 
 const localizedContact = (href: string) => contactHref(Astro.url.pathname, href);
+const showAllProducts = isShowAllProductsPath(Astro.url.pathname);
+const showDemoSwitch = isProductAllDemoListingPath(Astro.url.pathname);
 const isVisible = await getProductLinkVisibility();
-const visibleItems = items.filter((item) => isVisible(item.href));
+const draftPaths = await getDraftProductPaths();
+const visibleItems = showAllProducts
+  ? items.map((item) => ({ ...item, draft: isDraftHref(item.href, draftPaths) }))
+  : items.filter((item) => isVisible(item.href));
 
 const hasOverview = Boolean(overviewTitle || overview.length > 0 || overviewFeatures.length > 0);
 const itemCountLabel = countLabel.replace("{count}", String(visibleItems.length));
+const demoSwitchHref = showAllProducts
+  ? toPublicProductsHref(Astro.url.pathname)
+  : toAllProductsHref(Astro.url.pathname);
+const demoSwitchLabel = showAllProducts ? messages.viewPublicProducts : messages.viewAllProducts;
 ---
 
 <section
@@ -58,6 +75,11 @@ const itemCountLabel = countLabel.replace("{count}", String(visibleItems.length)
           <p class="catalog-eyebrow">{eyebrowText}</p>
           <h1>{heading}</h1>
           {subtext && <p class="catalog-subtext">{subtext}</p>}
+          {showDemoSwitch && (
+            <p class="catalog-demo-switch">
+              <a href={demoSwitchHref}>{demoSwitchLabel}</a>
+            </p>
+          )}
         </div>
         <p class="catalog-count">{itemCountLabel}</p>
       </header>
@@ -95,6 +117,7 @@ const itemCountLabel = countLabel.replace("{count}", String(visibleItems.length)
             <ProductCatalogCard
               item={item}
               fallbackHref={localizedContact(helpLink)}
+              draft={Boolean((item as CatalogItem & { draft?: boolean }).draft)}
             />
           ))
         }
@@ -162,6 +185,22 @@ const itemCountLabel = countLabel.replace("{count}", String(visibleItems.length)
           line-height: 1.75;
           margin: var(--spacing-lg) 0 0;
           max-width: 46rem;
+        }
+
+        .catalog-demo-switch {
+          margin: var(--spacing-md) 0 0;
+
+          a {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+          }
+
+          a:hover,
+          a:focus-visible {
+            color: var(--color-brand);
+          }
         }
 
         .catalog-count {

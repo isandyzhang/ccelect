@@ -24,13 +24,15 @@ const {
   locale = defaultLocale as Locale,
   pageKey = "",
   availablePages = {},
+  showAllProducts = false,
   class: className,
   useDefaultEditableBinding: _useDefaultEditableBinding = false,
   _component,
   ...htmlAttributes
 } = Astro.props;
 
-const { navData: productsNavData } = await getProductsNav(locale);
+const includeDrafts = Boolean(showAllProducts);
+const { navData: productsNavData } = await getProductsNav(locale, { includeDrafts });
 const productsLabel = (experienceText[locale] ?? experienceText[defaultLocale]).products;
 
 function isProductsShowcaseItem(item: { name?: string; path?: string }) {
@@ -111,7 +113,7 @@ const mobileNavData = [
     logoAlt={logoAlt}
     navData={mobileNavData}
     class="mobile-main-nav"
-    persistKey={`mobile-main-nav-${locale}`}
+    persistKey={`mobile-main-nav-${locale}-${includeDrafts ? "all" : "pub"}`}
     useDefaultEditableBinding={false}
   />
 </CustomSection>
@@ -121,7 +123,49 @@ const mobileNavData = [
   import { isLocale, localeNames } from "@i18n/config";
   import { experienceText } from "@i18n/experience";
 
+  const hideDistance = 32;
+  const showDistance = 16;
+  const activeMenu =
+    '.is-mega-open, :has(:focus-visible, .lang-switcher details[open], .nav-hamburger[aria-expanded="true"])';
+  let scrollNav: HTMLElement | null = null;
+  let scrollAnchor = 0;
   let megaHandlersBound = false;
+
+  function updateScrollNav() {
+    if (!scrollNav?.isConnected) return;
+
+    const scroller = document.documentElement;
+    // Ignore elastic scrolling beyond either end of the page.
+    const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+    const position = Math.max(0, Math.min(window.scrollY, maxScroll));
+    if (position <= scrollNav.offsetHeight || scrollNav.matches(activeMenu)) {
+      scrollNav.classList.remove("is-scroll-hidden");
+      scrollAnchor = position;
+      return;
+    }
+
+    // Track the furthest point in the current direction so small reversals don't flicker.
+    if (scrollNav.classList.contains("is-scroll-hidden")) {
+      scrollAnchor = Math.max(scrollAnchor, position);
+      if (scrollAnchor - position < showDistance) return;
+      scrollNav.classList.remove("is-scroll-hidden");
+    } else {
+      scrollAnchor = Math.min(scrollAnchor, position);
+      if (position - scrollAnchor < hideDistance) return;
+      scrollNav.classList.add("is-scroll-hidden");
+    }
+    scrollAnchor = position;
+  }
+
+  function resetScrollNav() {
+    scrollNav = document.querySelector<HTMLElement>(".main-nav");
+    scrollNav?.classList.remove("is-scroll-hidden");
+    scrollAnchor = Math.max(0, window.scrollY);
+  }
+
+  resetScrollNav();
+  window.addEventListener("scroll", updateScrollNav, { passive: true });
+  document.addEventListener("astro:after-swap", resetScrollNav);
 
   function syncPersistedMainNav() {
     const navRoot = document.querySelector(".main-nav");
@@ -304,6 +348,21 @@ const mobileNavData = [
 </script>
 
 <style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    .main-nav:not(:has(:focus-visible)) {
+      transition: translate 200ms ease;
+    }
+  }
+
+  .main-nav.is-scroll-hidden:not(:has(:focus-visible)) {
+    translate: 0 -100%;
+
+    &,
+    * {
+      pointer-events: none;
+    }
+  }
+
   @layer page-sections {
     .main-nav {
       z-index: var(--layer-2);

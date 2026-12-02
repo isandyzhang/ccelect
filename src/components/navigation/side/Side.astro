@@ -1,6 +1,8 @@
 ---
 import Icon from "@core-elements/icon/Icon.astro";
 import { itemHasSplitNavLink } from "@component-utils/navSplitLink";
+import { defaultLocale } from "@i18n/config";
+import { experienceText, localeFromPath } from "@i18n/experience";
 
 const {
   navData = [],
@@ -10,6 +12,9 @@ const {
   _component,
   ...htmlAttributes
 } = Astro.props;
+
+const locale = localeFromPath(Astro.url.pathname);
+const copy = experienceText[locale] ?? experienceText[defaultLocale];
 
 // Generate a unique ID for this navigation instance to scope radio buttons
 const navInstanceId = crypto.randomUUID();
@@ -61,7 +66,7 @@ function navFullName(item) {
                 autocomplete="off"
                 checked={hasCurrent}
               />
-              {splitLink ? (
+              {splitLink && !item.draft ? (
                 <div class="nav-item-split">
                   <a
                     href={item.path}
@@ -93,7 +98,7 @@ function navFullName(item) {
               ) : (
                 <label
                   for={dropdownId}
-                  class="nav-item-trigger"
+                  class:list={["nav-item-trigger", item.draft && "nav-item-draft"]}
                   aria-controls={contentId}
                   tabindex="0"
                   aria-current={isCurrent ? "page" : undefined}
@@ -101,6 +106,7 @@ function navFullName(item) {
                   <span class="nav-item-label">
                     {item.name}
                     {item.hint ? <span class="nav-item-hint">{item.hint}</span> : null}
+                    {item.draft ? <span class="nav-item-draft-badge">{copy.planned}</span> : null}
                   </span>
                   <span class="nav-item-icon">
                     <Icon
@@ -141,7 +147,7 @@ function navFullName(item) {
                             autocomplete="off"
                             checked={childHasCurrent}
                           />
-                          {childSplitLink ? (
+                          {childSplitLink && !child.draft ? (
                             <div class="nav-item-split">
                               <a
                                 href={child.path}
@@ -175,7 +181,7 @@ function navFullName(item) {
                           ) : (
                             <label
                               for={childDropdownId}
-                              class="nav-item-trigger"
+                              class:list={["nav-item-trigger", child.draft && "nav-item-draft"]}
                               aria-controls={childContentId}
                               tabindex="0"
                               aria-current={childIsCurrent ? "page" : undefined}
@@ -184,6 +190,9 @@ function navFullName(item) {
                                 {child.name}
                                 {child.hint ? (
                                   <span class="nav-item-hint">{child.hint}</span>
+                                ) : null}
+                                {child.draft ? (
+                                  <span class="nav-item-draft-badge">{copy.planned}</span>
                                 ) : null}
                               </span>
                               <span class="nav-item-icon">
@@ -209,22 +218,39 @@ function navFullName(item) {
                               {child.children && child.children.length > 0
                                 ? child.children.map((grandChild) => (
                                     <li class="nav-item">
-                                      <a
-                                        href={grandChild.path}
-                                        aria-label={
-                                          grandChild.hint ? navFullName(grandChild) : undefined
-                                        }
-                                        aria-current={
-                                          isCurrentPage(grandChild) ? "page" : undefined
-                                        }
-                                      >
-                                        <span class="nav-item-label">
-                                          {grandChild.name}
-                                          {grandChild.hint ? (
-                                            <span class="nav-item-hint">{grandChild.hint}</span>
-                                          ) : null}
+                                      {grandChild.draft ? (
+                                        <span
+                                          class="nav-item-draft"
+                                          aria-label={
+                                            grandChild.hint ? navFullName(grandChild) : undefined
+                                          }
+                                        >
+                                          <span class="nav-item-label">
+                                            {grandChild.name}
+                                            {grandChild.hint ? (
+                                              <span class="nav-item-hint">{grandChild.hint}</span>
+                                            ) : null}
+                                            <span class="nav-item-draft-badge">{copy.planned}</span>
+                                          </span>
                                         </span>
-                                      </a>
+                                      ) : (
+                                        <a
+                                          href={grandChild.path}
+                                          aria-label={
+                                            grandChild.hint ? navFullName(grandChild) : undefined
+                                          }
+                                          aria-current={
+                                            isCurrentPage(grandChild) ? "page" : undefined
+                                          }
+                                        >
+                                          <span class="nav-item-label">
+                                            {grandChild.name}
+                                            {grandChild.hint ? (
+                                              <span class="nav-item-hint">{grandChild.hint}</span>
+                                            ) : null}
+                                          </span>
+                                        </a>
+                                      )}
                                     </li>
                                   ))
                                 : null}
@@ -235,16 +261,33 @@ function navFullName(item) {
                     } else {
                       return (
                         <li class="nav-item">
-                          <a
-                            href={child.path || "#"}
-                            aria-label={child.hint ? navFullName(child) : undefined}
-                            aria-current={childIsCurrent ? "page" : undefined}
-                          >
-                            <span class="nav-item-label">
-                              {child.name}
-                              {child.hint ? <span class="nav-item-hint">{child.hint}</span> : null}
+                          {child.draft ? (
+                            <span
+                              class="nav-item-draft"
+                              aria-label={child.hint ? navFullName(child) : undefined}
+                            >
+                              <span class="nav-item-label">
+                                {child.name}
+                                {child.hint ? (
+                                  <span class="nav-item-hint">{child.hint}</span>
+                                ) : null}
+                                <span class="nav-item-draft-badge">{copy.planned}</span>
+                              </span>
                             </span>
-                          </a>
+                          ) : (
+                            <a
+                              href={child.path || "#"}
+                              aria-label={child.hint ? navFullName(child) : undefined}
+                              aria-current={childIsCurrent ? "page" : undefined}
+                            >
+                              <span class="nav-item-label">
+                                {child.name}
+                                {child.hint ? (
+                                  <span class="nav-item-hint">{child.hint}</span>
+                                ) : null}
+                              </span>
+                            </a>
+                          )}
                         </li>
                       );
                     }
@@ -256,16 +299,29 @@ function navFullName(item) {
         } else {
           return (
             <li class="nav-item">
-              <a
-                href={item.path || "#"}
-                aria-label={item.hint ? navFullName(item) : undefined}
-                aria-current={isCurrent ? "page" : undefined}
-              >
-                <span class="nav-item-label">
-                  {item.name}
-                  {item.hint ? <span class="nav-item-hint">{item.hint}</span> : null}
+              {item.draft ? (
+                <span
+                  class="nav-item-draft"
+                  aria-label={item.hint ? navFullName(item) : undefined}
+                >
+                  <span class="nav-item-label">
+                    {item.name}
+                    {item.hint ? <span class="nav-item-hint">{item.hint}</span> : null}
+                    <span class="nav-item-draft-badge">{copy.planned}</span>
+                  </span>
                 </span>
-              </a>
+              ) : (
+                <a
+                  href={item.path || "#"}
+                  aria-label={item.hint ? navFullName(item) : undefined}
+                  aria-current={isCurrent ? "page" : undefined}
+                >
+                  <span class="nav-item-label">
+                    {item.name}
+                    {item.hint ? <span class="nav-item-hint">{item.hint}</span> : null}
+                  </span>
+                </a>
+              )}
             </li>
           );
         }
@@ -380,6 +436,7 @@ function navFullName(item) {
        * across plain links, triggers, and split rows.
        */
       .nav-item > a,
+      .nav-item > .nav-item-draft,
       .nav-item > .nav-item-trigger:not(.nav-item-toggle-btn) {
         align-items: center;
         border-radius: var(--radius-xs);
@@ -403,6 +460,25 @@ function navFullName(item) {
 
       .nav-item > a {
         font-weight: var(--font-weight-medium);
+      }
+
+      .nav-item > .nav-item-draft,
+      .nav-item > .nav-item-trigger.nav-item-draft {
+        color: color-mix(in srgb, var(--color-text-strong) 52%, transparent);
+        cursor: default;
+
+        &:hover,
+        &:focus-visible {
+          background-color: transparent;
+          color: color-mix(in srgb, var(--color-text-strong) 52%, transparent);
+        }
+      }
+
+      .nav-item-draft-badge {
+        color: #bf4800;
+        font-size: 0.75em;
+        font-weight: 500;
+        margin-inline-start: 0.35em;
       }
 
       .nav-item > .nav-item-trigger:not(.nav-item-toggle-btn) {

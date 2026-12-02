@@ -9,11 +9,13 @@ import {
 } from "@i18n/config";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { isPublished } from "../utils/published";
+import { isProductAllListingKey } from "../utils/productVisibility";
 
 export interface Props {
   page: CollectionEntry<"pages">;
   locale: Locale;
   pageKey: string;
+  showAllProducts?: boolean;
 }
 
 export async function getStaticPaths() {
@@ -28,26 +30,54 @@ export async function getStaticPaths() {
       if (rest === "404" || rest.endsWith("/404")) return false;
       return true;
     })
-    .map((page) => {
+    .flatMap((page) => {
       const { locale, rest } = parseLocaleId(page.id);
       const pageKey = pageKeyFromContentId(rest);
       const slug = pageSlugParam(locale, rest);
+      const paths = [
+        {
+          params: { slug },
+          props: { page, locale, pageKey, showAllProducts: false },
+        },
+      ];
 
-      return {
-        params: { slug },
-        props: { page, locale, pageKey },
-      };
+      // Demo twin: same content, unfiltered product listings at `/all/`.
+      if (isProductAllListingKey(pageKey)) {
+        const allRest = `${rest}/all`;
+        paths.push({
+          params: { slug: pageSlugParam(locale, allRest) },
+          props: {
+            page,
+            locale,
+            pageKey: `${pageKey}/all`,
+            showAllProducts: true,
+          },
+        });
+      }
+
+      return paths;
     });
 }
 
-const { page, locale = defaultLocale, pageKey = "" } = Astro.props;
+const {
+  page,
+  locale = defaultLocale,
+  pageKey = "",
+  showAllProducts = false,
+} = Astro.props;
 const { Content } = await render(page);
+const frontmatter = showAllProducts
+  ? { ...page.data, noindex: true }
+  : page.data;
 ---
 
 <Page
-  frontmatter={page.data}
+  frontmatter={frontmatter}
   locale={locale}
   pageKey={pageKey}
+  showAllProducts={showAllProducts}
+  disablePagefind={showAllProducts}
+  noindex={showAllProducts || Boolean(page.data.noindex)}
 >
   <Content />
 </Page>

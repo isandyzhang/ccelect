@@ -52,22 +52,31 @@ export function getFooter(locale: Locale = defaultLocale) {
   return footerMap[locale] ?? footerMap[defaultLocale];
 }
 
-interface ProductNavItem {
+export interface ProductNavItem {
   name: string;
   path: string;
   hint?: string;
+  draft?: boolean;
   children: ProductNavItem[];
 }
 
-export async function getProductsNav(locale: Locale = defaultLocale) {
+export async function getProductsNav(
+  locale: Locale = defaultLocale,
+  options: { includeDrafts?: boolean } = {}
+) {
+  const { includeDrafts = false } = options;
   const { navData } = productsNavMap[locale] ?? productsNavMap[defaultLocale];
   const isVisible = await getProductLinkVisibility();
-  const filterNav = (items: ProductNavItem[]): ProductNavItem[] =>
+  const mapNav = (items: ProductNavItem[]): ProductNavItem[] =>
     items
-      .filter(({ path }) => isVisible(path))
-      .map((item) => ({ ...item, children: filterNav(item.children) }));
+      .filter(({ path }) => includeDrafts || isVisible(path))
+      .map((item) => ({
+        ...item,
+        draft: !isVisible(item.path),
+        children: mapNav(item.children ?? []),
+      }));
 
-  return { navData: filterNav(navData) };
+  return { navData: mapNav(navData as ProductNavItem[]) };
 }
 
 export function resolveLocale(value?: string | null): Locale {

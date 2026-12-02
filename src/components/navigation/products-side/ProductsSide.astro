@@ -2,6 +2,7 @@
 import Side from "@navigation/side/Side.astro";
 import { defaultLocale, isLocale, type Locale } from "@i18n/config";
 import { getProductsNav } from "@i18n/loadData";
+import { isShowAllProductsPath } from "../../../utils/productVisibility";
 
 function resolveLocaleFromUrl(pathname: string): Locale {
   const segment = pathname.split("/").filter(Boolean)[0];
@@ -11,7 +12,8 @@ function resolveLocaleFromUrl(pathname: string): Locale {
 }
 
 const locale = resolveLocaleFromUrl(Astro.url.pathname);
-const { navData } = await getProductsNav(locale);
+const includeDrafts = isShowAllProductsPath(Astro.url.pathname);
+const { navData } = await getProductsNav(locale, { includeDrafts });
 ---
 
 <Side

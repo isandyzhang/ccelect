@@ -9,9 +9,10 @@ import type { CatalogItem } from "./types";
 interface Props {
   item: CatalogItem;
   fallbackHref: string;
+  draft?: boolean;
 }
 
-const { item, fallbackHref } = Astro.props as Props;
+const { item, fallbackHref, draft = false } = Astro.props as Props;
 
 const href = contactHref(Astro.url.pathname, item.href || fallbackHref);
 const gallery =
@@ -23,7 +24,7 @@ const gallery =
 ---
 
 <article
-  class="catalog-card"
+  class:list={["catalog-card", draft && "catalog-card--draft"]}
   id={item.id}
   data-catalog-card
 >
@@ -108,7 +109,10 @@ const gallery =
   </div>
   <div class="catalog-card-body">
     {item.category && <p class="catalog-card-category">{item.category}</p>}
-    <h2>{item.title}</h2>
+    <h2>
+      {item.title}
+      {draft && <span class="catalog-card-draft-badge">{messages.planned}</span>}
+    </h2>
     {item.description && <p>{item.description}</p>}
     {
       item.specifications && (
@@ -122,21 +126,33 @@ const gallery =
         </ul>
       )
     }
-    <span class="catalog-card-link">
-      {messages.viewProduct}
-      <Icon
-        name="arrow-right"
-        size="none"
-        aria-hidden="true"
-      />
-    </span>
+    {
+      draft ? (
+        <span class="catalog-card-link catalog-card-link--draft">{messages.planned}</span>
+      ) : (
+        <span class="catalog-card-link">
+          {messages.viewProduct}
+          <Icon
+            name="arrow-right"
+            size="none"
+            aria-hidden="true"
+          />
+        </span>
+      )
+    }
   </div>
-  <a
-    class="catalog-card-hit"
-    href={href}
-  >
-    <span class="sr-only">{messages.viewProduct}: {item.title}</span>
-  </a>
+  {
+    !draft && (
+      <a
+        class="catalog-card-hit"
+        href={href}
+      >
+        <span class="sr-only">
+          {messages.viewProduct}: {item.title}
+        </span>
+      </a>
+    )
+  }
 </article>
 
 <script>
@@ -239,6 +255,27 @@ const gallery =
     border-color: var(--color-border-strong);
     box-shadow: 0 1rem 2.5rem var(--color-shadow);
     transform: translateY(-0.25rem);
+  }
+
+  .catalog-card--draft {
+    opacity: 0.86;
+  }
+
+  .catalog-card--draft:hover,
+  .catalog-card--draft:focus-within {
+    border-color: var(--color-border);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .catalog-card-draft-badge {
+    color: #bf4800;
+    display: inline-block;
+    font-size: 0.55em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-inline-start: 0.45em;
+    vertical-align: middle;
   }
 
   .catalog-card-hit {
@@ -466,6 +503,10 @@ const gallery =
     gap: var(--spacing-sm);
     margin-top: auto;
     padding-top: var(--spacing-lg);
+  }
+
+  .catalog-card-link--draft {
+    color: #bf4800;
   }
 
   .catalog-card-link :global(svg) {

@@ -7,6 +7,7 @@ interface NavChild {
   name: string;
   path?: string;
   hint?: string;
+  draft?: boolean;
   children?: NavChild[];
 }
 
@@ -42,6 +43,7 @@ const regionLabel = label || copy.products;
           const hasChildren = children.length > 0;
           const browseLabel = copy.browseAll.replace("{name}", column.name);
           const isPrimary = index === 0;
+          const columnDraft = Boolean(column.draft);
 
           return (
             <div
@@ -50,7 +52,7 @@ const regionLabel = label || copy.products;
                 isPrimary && "products-mega-menu__column--primary",
               ]}
             >
-              {column.path ? (
+              {column.path && !columnDraft ? (
                 <a
                   href={column.path}
                   class="products-mega-menu__heading"
@@ -58,24 +60,52 @@ const regionLabel = label || copy.products;
                   {column.name}
                 </a>
               ) : (
-                <p class="products-mega-menu__heading">{column.name}</p>
+                <p
+                  class:list={[
+                    "products-mega-menu__heading",
+                    columnDraft && "products-mega-menu__heading--draft",
+                  ]}
+                >
+                  {column.name}
+                  {columnDraft ? (
+                    <span class="products-mega-menu__draft-badge">{copy.planned}</span>
+                  ) : null}
+                </p>
               )}
               <ul class="products-mega-menu__list">
                 {hasChildren
-                  ? children.map((child) => (
+                  ? children.map((child) => {
+                      const childDraft = Boolean(child.draft);
+
+                      return (
+                        <li>
+                          {childDraft ? (
+                            <span class="products-mega-menu__link products-mega-menu__link--draft">
+                              <span class="products-mega-menu__link-name">{child.name}</span>
+                              <span class="products-mega-menu__draft-badge">{copy.planned}</span>
+                            </span>
+                          ) : (
+                            <a
+                              href={child.path}
+                              class="products-mega-menu__link"
+                            >
+                              <span class="products-mega-menu__link-name">{child.name}</span>
+                              {child.hint ? (
+                                <span class="products-mega-menu__link-hint">{child.hint}</span>
+                              ) : null}
+                            </a>
+                          )}
+                        </li>
+                      );
+                    })
+                  : columnDraft ? (
                       <li>
-                        <a
-                          href={child.path}
-                          class="products-mega-menu__link"
-                        >
-                          <span class="products-mega-menu__link-name">{child.name}</span>
-                          {child.hint ? (
-                            <span class="products-mega-menu__link-hint">{child.hint}</span>
-                          ) : null}
-                        </a>
+                        <span class="products-mega-menu__link products-mega-menu__link--draft products-mega-menu__link--browse">
+                          {browseLabel}
+                          <span class="products-mega-menu__draft-badge">{copy.planned}</span>
+                        </span>
                       </li>
-                    ))
-                  : (
+                    ) : (
                       <li>
                         <a
                           href={column.path}
@@ -240,6 +270,21 @@ const regionLabel = label || copy.products;
 
     .products-mega-menu__link--browse {
       font-weight: 500;
+    }
+
+    .products-mega-menu__heading--draft,
+    .products-mega-menu__link--draft {
+      color: color-mix(in srgb, var(--color-text-strong, #1d1d1f) 48%, transparent);
+      cursor: default;
+    }
+
+    .products-mega-menu__draft-badge {
+      color: #bf4800;
+      font-size: 0.75em;
+      font-weight: 500;
+      letter-spacing: 0;
+      margin-inline-start: 0.4em;
+      white-space: nowrap;
     }
 
     /* ~Apple medium desktop: tighten band, keep 5 cols if possible */

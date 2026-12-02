@@ -126,12 +126,19 @@ function createNavItemData(item, level, parentGroupId) {
           if (!itemData.hasChildren) {
             return (
               <li class="nav-item">
-                <a
-                  href={itemData.path}
-                  aria-current={itemData.isCurrent ? "page" : undefined}
-                >
-                  {itemData.name}
-                </a>
+                {itemData.draft ? (
+                  <span class="nav-item-draft">
+                    {itemData.name}
+                    <span class="nav-item-draft-badge">{messages.planned}</span>
+                  </span>
+                ) : (
+                  <a
+                    href={itemData.path}
+                    aria-current={itemData.isCurrent ? "page" : undefined}
+                  >
+                    {itemData.name}
+                  </a>
+                )}
               </li>
             );
           }
@@ -148,7 +155,7 @@ function createNavItemData(item, level, parentGroupId) {
                 autocomplete="off"
                 checked={itemData.hasCurrent}
               />
-              {itemData.hasSplitLink ? (
+              {itemData.hasSplitLink && !itemData.draft ? (
                 <div class="nav-item-split">
                   <a
                     href={itemData.path}
@@ -176,12 +183,15 @@ function createNavItemData(item, level, parentGroupId) {
               ) : (
                 <label
                   for={itemData.dropdownId}
-                  class="nav-item-trigger"
+                  class:list={["nav-item-trigger", itemData.draft && "nav-item-draft"]}
                   aria-controls={itemData.contentId}
                   tabindex="0"
                   aria-current={itemData.isCurrent ? "page" : undefined}
                 >
                   {itemData.name}
+                  {itemData.draft ? (
+                    <span class="nav-item-draft-badge">{messages.planned}</span>
+                  ) : null}
                   <span class="nav-item-icon">
                     <Icon
                       name="chevron-right"
@@ -205,12 +215,19 @@ function createNavItemData(item, level, parentGroupId) {
                     if (!childData.hasChildren) {
                       return (
                         <li class="nav-item">
-                          <a
-                            href={childData.path}
-                            aria-current={childData.isCurrent ? "page" : undefined}
-                          >
-                            {childData.name}
-                          </a>
+                          {childData.draft ? (
+                            <span class="nav-item-draft">
+                              {childData.name}
+                              <span class="nav-item-draft-badge">{messages.planned}</span>
+                            </span>
+                          ) : (
+                            <a
+                              href={childData.path}
+                              aria-current={childData.isCurrent ? "page" : undefined}
+                            >
+                              {childData.name}
+                            </a>
+                          )}
                         </li>
                       );
                     }
@@ -227,7 +244,7 @@ function createNavItemData(item, level, parentGroupId) {
                           autocomplete="off"
                           checked={childData.hasCurrent}
                         />
-                        {childData.hasSplitLink ? (
+                        {childData.hasSplitLink && !childData.draft ? (
                           <div class="nav-item-split">
                             <a
                               href={childData.path}
@@ -255,12 +272,15 @@ function createNavItemData(item, level, parentGroupId) {
                         ) : (
                           <label
                             for={childData.dropdownId}
-                            class="nav-item-trigger"
+                            class:list={["nav-item-trigger", childData.draft && "nav-item-draft"]}
                             aria-controls={childData.contentId}
                             tabindex="0"
                             aria-current={childData.isCurrent ? "page" : undefined}
                           >
                             {childData.name}
+                            {childData.draft ? (
+                              <span class="nav-item-draft-badge">{messages.planned}</span>
+                            ) : null}
                             <span class="nav-item-icon">
                               <Icon
                                 name="chevron-right"
@@ -287,12 +307,19 @@ function createNavItemData(item, level, parentGroupId) {
 
                               return (
                                 <li class="nav-item">
-                                  <a
-                                    href={grandChildData.path}
-                                    aria-current={grandChildData.isCurrent ? "page" : undefined}
-                                  >
-                                    {grandChildData.name}
-                                  </a>
+                                  {grandChildData.draft ? (
+                                    <span class="nav-item-draft">
+                                      {grandChildData.name}
+                                      <span class="nav-item-draft-badge">{messages.planned}</span>
+                                    </span>
+                                  ) : (
+                                    <a
+                                      href={grandChildData.path}
+                                      aria-current={grandChildData.isCurrent ? "page" : undefined}
+                                    >
+                                      {grandChildData.name}
+                                    </a>
+                                  )}
                                 </li>
                               );
                             })}
@@ -699,6 +726,7 @@ function createNavItemData(item, level, parentGroupId) {
        * Split rows (link + chevron toggle) use `.nav-item-split` below.
        */
       .nav-item > a,
+      .nav-item > .nav-item-draft,
       .nav-item > .nav-item-trigger:not(.nav-item-toggle-btn) {
         align-items: center;
         border-radius: var(--radius-xs);
@@ -729,6 +757,25 @@ function createNavItemData(item, level, parentGroupId) {
             color: var(--color-text-strong);
           }
         }
+      }
+
+      .nav-item > .nav-item-draft,
+      .nav-item > .nav-item-trigger.nav-item-draft {
+        color: color-mix(in srgb, var(--color-text-strong) 52%, transparent);
+        cursor: default;
+        gap: 0.4rem;
+
+        &:hover,
+        &:focus-visible {
+          background: transparent;
+          color: color-mix(in srgb, var(--color-text-strong) 52%, transparent);
+        }
+      }
+
+      .nav-item-draft-badge {
+        color: #bf4800;
+        font-size: 0.75em;
+        font-weight: 500;
       }
 
       .nav-item > .nav-item-trigger:not(.nav-item-toggle-btn) {
