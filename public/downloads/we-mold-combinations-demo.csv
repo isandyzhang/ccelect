@@ -1,16 +1,21 @@
 ﻿Demo,Conductor A (mm2),Conductor B (mm2),A nearest US size (reference only),A US nominal area (mm2),B nearest US size (reference only),B US nominal area (mm2),Original Mold Type,Price Code,Weld Metal,Compatibility
-DEMO,10,10,8 AWG,8.37,8 AWG,8.37,WE-10/10,3,32,US conductor mold compatibility unconfirmed
-DEMO,16,16,6 AWG,13.3,6 AWG,13.3,WE-16/16,3,32,US conductor mold compatibility unconfirmed
-DEMO,25,25,3 AWG,26.7,3 AWG,26.7,WE-25/25,3,32,US conductor mold compatibility unconfirmed
-DEMO,30,30,3 AWG,26.7,3 AWG,26.7,WE-30/30,3,32,US conductor mold compatibility unconfirmed
-DEMO,35,35,2 AWG,33.6,2 AWG,33.6,WE-35/35,3,32,US conductor mold compatibility unconfirmed
-DEMO,50,50,1/0 AWG,53.5,1/0 AWG,53.5,WE-50/50,3,45,US conductor mold compatibility unconfirmed
-DEMO,70,70,2/0 AWG,67.4,2/0 AWG,67.4,WE-70/70,3,65,US conductor mold compatibility unconfirmed
-DEMO,95,95,3/0 AWG,85,3/0 AWG,85,WE-95/95,3,90,US conductor mold compatibility unconfirmed
-DEMO,120,120,250 kcmil,127,250 kcmil,127,WE-120/120,3,115,US conductor mold compatibility unconfirmed
+DEMO,8,8,8 AWG,8.37,8 AWG,8.37,WE-8/8,2,25,US conductor mold compatibility unconfirmed
+DEMO,14,14,6 AWG,13.3,6 AWG,13.3,WE-14/14,2,25,US conductor mold compatibility unconfirmed
+DEMO,22,22,4 AWG,21.2,4 AWG,21.2,WE-22/22,2,25,US conductor mold compatibility unconfirmed
+DEMO,30,30,3 AWG,26.7,3 AWG,26.7,WE-30/30,2,32,US conductor mold compatibility unconfirmed
+DEMO,38,38,2 AWG,33.6,2 AWG,33.6,WE-38/38,2,32,US conductor mold compatibility unconfirmed
+DEMO,50,50,1/0 AWG,53.5,1/0 AWG,53.5,WE-50/50,2,45,US conductor mold compatibility unconfirmed
+DEMO,60,60,1/0 AWG,53.5,1/0 AWG,53.5,WE-60/60,2,45,US conductor mold compatibility unconfirmed
+DEMO,80,80,3/0 AWG,85,3/0 AWG,85,WE-80/80,3,65,US conductor mold compatibility unconfirmed
+DEMO,100,100,4/0 AWG,107,4/0 AWG,107,WE-100/100,3,90,US conductor mold compatibility unconfirmed
+DEMO,125,125,250 kcmil,127,250 kcmil,127,WE-125/125,3,115,US conductor mold compatibility unconfirmed
 DEMO,150,150,300 kcmil,152,300 kcmil,152,WE-150/150,3,115,US conductor mold compatibility unconfirmed
-DEMO,185,185,350 kcmil,177,350 kcmil,177,WE-185/185,3,150,US conductor mold compatibility unconfirmed
-DEMO,240,240,450 kcmil,228,450 kcmil,228,WE-240/240,3,200,US conductor mold compatibility unconfirmed
-DEMO,300,300,600 kcmil,304,600 kcmil,304,WE-300/300,3,250,US conductor mold compatibility unconfirmed
-DEMO,400,400,800 kcmil,405,800 kcmil,405,WE-400/400,4,2X 150,US conductor mold compatibility unconfirmed
-DEMO,500,500,1000 kcmil,507,1000 kcmil,507,WE-500/500,4,2X 200,US conductor mold compatibility unconfirmed
+DEMO,200,200,400 kcmil,203,400 kcmil,203,WE-200/200,3,150,US conductor mold compatibility unconfirmed
+DEMO,250,250,500 kcmil,253,500 kcmil,253,WE-250/250,3,200,US conductor mold compatibility unconfirmed
+DEMO,325,325,650 kcmil,329,650 kcmil,329,WE-325/325,3,250,US conductor mold compatibility unconfirmed
+DEMO,400,400,800 kcmil,405,800 kcmil,405,WE-400/400,3,2x150,US conductor mold compatibility unconfirmed
+DEMO,500,500,1000 kcmil,507,1000 kcmil,507,WE-500/500,4,2x200,US conductor mold compatibility unconfirmed
+DEMO,600,600,1000 kcmil,507,1000 kcmil,507,WE-600/600,4,2x200,US conductor mold compatibility unconfirmed
+DEMO,725,725,1000 kcmil,507,1000 kcmil,507,WE-725/725,4,2x250,US conductor mold compatibility unconfirmed
+DEMO,850,850,1000 kcmil,507,1000 kcmil,507,WE-850/850,4,3x250,US conductor mold compatibility unconfirmed
+DEMO,1000,1000,1000 kcmil,507,1000 kcmil,507,WE-1000/1000,4,4x250,US conductor mold compatibility unconfirmed

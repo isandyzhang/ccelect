@@ -1,82 +1,28 @@
 {
   "WE": {
     "diagram": "/src/assets/images/ccelect/products/we/diagram-conductors.png",
+    "source": "docs/140828-修正W-G-S-R系列完整版.pdf p.19 WE",
     "options": [
-      {
-        "a": "10",
-        "b": "10",
-        "model": "WE-10/10"
-      },
-      {
-        "a": "16",
-        "b": "16",
-        "model": "WE-16/16"
-      },
-      {
-        "a": "25",
-        "b": "25",
-        "model": "WE-25/25"
-      },
-      {
-        "a": "30",
-        "b": "30",
-        "model": "WE-30/30"
-      },
-      {
-        "a": "35",
-        "b": "35",
-        "model": "WE-35/35"
-      },
-      {
-        "a": "50",
-        "b": "50",
-        "model": "WE-50/50"
-      },
-      {
-        "a": "70",
-        "b": "70",
-        "model": "WE-70/70"
-      },
-      {
-        "a": "95",
-        "b": "95",
-        "model": "WE-95/95"
-      },
-      {
-        "a": "120",
-        "b": "120",
-        "model": "WE-120/120"
-      },
-      {
-        "a": "150",
-        "b": "150",
-        "model": "WE-150/150"
-      },
-      {
-        "a": "185",
-        "b": "185",
-        "model": "WE-185/185"
-      },
-      {
-        "a": "240",
-        "b": "240",
-        "model": "WE-240/240"
-      },
-      {
-        "a": "300",
-        "b": "300",
-        "model": "WE-300/300"
-      },
-      {
-        "a": "400",
-        "b": "400",
-        "model": "WE-400/400"
-      },
-      {
-        "a": "500",
-        "b": "500",
-        "model": "WE-500/500"
-      }
+      { "a": "8", "b": "8", "model": "WE-8/8", "priceCode": "2", "weldMetal": "25" },
+      { "a": "14", "b": "14", "model": "WE-14/14", "priceCode": "2", "weldMetal": "25" },
+      { "a": "22", "b": "22", "model": "WE-22/22", "priceCode": "2", "weldMetal": "25" },
+      { "a": "30", "b": "30", "model": "WE-30/30", "priceCode": "2", "weldMetal": "32" },
+      { "a": "38", "b": "38", "model": "WE-38/38", "priceCode": "2", "weldMetal": "32" },
+      { "a": "50", "b": "50", "model": "WE-50/50", "priceCode": "2", "weldMetal": "45" },
+      { "a": "60", "b": "60", "model": "WE-60/60", "priceCode": "2", "weldMetal": "45" },
+      { "a": "80", "b": "80", "model": "WE-80/80", "priceCode": "3", "weldMetal": "65" },
+      { "a": "100", "b": "100", "model": "WE-100/100", "priceCode": "3", "weldMetal": "90" },
+      { "a": "125", "b": "125", "model": "WE-125/125", "priceCode": "3", "weldMetal": "115" },
+      { "a": "150", "b": "150", "model": "WE-150/150", "priceCode": "3", "weldMetal": "115" },
+      { "a": "200", "b": "200", "model": "WE-200/200", "priceCode": "3", "weldMetal": "150" },
+      { "a": "250", "b": "250", "model": "WE-250/250", "priceCode": "3", "weldMetal": "200" },
+      { "a": "325", "b": "325", "model": "WE-325/325", "priceCode": "3", "weldMetal": "250" },
+      { "a": "400", "b": "400", "model": "WE-400/400", "priceCode": "3", "weldMetal": "2x150" },
+      { "a": "500", "b": "500", "model": "WE-500/500", "priceCode": "4", "weldMetal": "2x200" },
+      { "a": "600", "b": "600", "model": "WE-600/600", "priceCode": "4", "weldMetal": "2x200" },
+      { "a": "725", "b": "725", "model": "WE-725/725", "priceCode": "4", "weldMetal": "2x250" },
+      { "a": "850", "b": "850", "model": "WE-850/850", "priceCode": "4", "weldMetal": "3x250" },
+      { "a": "1000", "b": "1000", "model": "WE-1000/1000", "priceCode": "4", "weldMetal": "4x250" }
     ]
   }
 }
