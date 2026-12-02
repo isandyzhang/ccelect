@@ -53,18 +53,27 @@ test("grounding waits for every image and reveals the current scroll frame", asy
   expect(lateFrame.structures).toBe(1);
   expect(lateFrame.copper).toBe(1);
   expect(lateFrame.annotations).toBeCloseTo((0.9 - 0.82) / (0.95 - 0.82), 2);
-  await expect(scene.locator(".anno-text")).toHaveText(["WT T 接", "WE 直通熔接"]);
-  const connection = await scene.locator("canvas").evaluate((canvas) => {
-    const context = canvas.getContext("2d");
+  await expect(scene.locator(".anno-text")).toHaveText(["WT T 接"]);
+  await expect(scene.locator(".anno-label")).toHaveAttribute(
+    "href",
+    "/products/exoweld/w-series/wt/"
+  );
+  await expect(scene.locator(".anno-joint")).toHaveCSS("stroke", "rgb(255, 65, 59)");
+  await expect
+    .poll(() => scene.locator(".anno-photo img").evaluate((img) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect
+    .poll(() =>
+      scene.locator("canvas").evaluate((canvas) => {
+        const context = canvas.getContext("2d");
+        const pixels = context.getImageData(378, 487, 5, 5).data;
 
-    const pixels = context.getImageData(378, 487, 5, 5).data;
-
-    return Array.from({ length: pixels.length / 4 }, (_, index) =>
-      Array.from(pixels.slice(index * 4, index * 4 + 4))
-    ).some(([r, g, b, alpha]) => r > 120 && r - g > 32 && r > b * 1.6 && alpha === 255);
-  });
-
-  expect(connection).toBe(true);
+        return Array.from({ length: pixels.length / 4 }, (_, index) =>
+          Array.from(pixels.slice(index * 4, index * 4 + 4))
+        ).some(([r, g, b, alpha]) => r > 120 && r - g > 32 && r > b * 1.6 && alpha === 255);
+      })
+    )
+    .toBe(true);
   await page.screenshot({ path: testInfo.outputPath("grounding-ready.png") });
 
   await scrollToProgress(page, 0);

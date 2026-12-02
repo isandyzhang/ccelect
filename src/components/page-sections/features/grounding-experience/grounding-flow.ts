@@ -234,6 +234,7 @@ class GroundingFlow extends HTMLElement {
     const copperImage = this.querySelector<HTMLImageElement>("img.scene-copper")!;
     const canvas = this.querySelector<HTMLCanvasElement>(".copper-canvas")!;
     const button = this.querySelector<HTMLButtonElement>(".playback")!;
+    const callout = this.querySelector<HTMLAnchorElement>(".anno-label")!;
     const section = this.closest<HTMLElement>("section.grounding-experience")!;
     const track = section.querySelector<HTMLElement>(".grounding-track")!;
     const context = canvas.getContext("2d")!;
@@ -324,6 +325,7 @@ class GroundingFlow extends HTMLElement {
       setVar("--copper-base", remap(value, 0.4, 0.46));
       setVar("--copper-gray", field ? 1 : 1 - copperDraw);
       setVar("--anno-progress", remap(value, 0.82, 0.95));
+      callout.inert = value <= 0.82;
       draw();
       sync();
     };
