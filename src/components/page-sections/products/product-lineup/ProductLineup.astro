@@ -13,12 +13,8 @@ import {
   exoweldListingHref,
   exoweldSeriesKey,
   getDraftProductPaths,
-  getProductLinkVisibility,
   isDraftHref,
   isShowAllProductsPath,
-  maybeAllListingHref,
-  toAllProductsHref,
-  toPublicProductsHref,
 } from "../../../../utils/productVisibility";
 
 interface NavItem {
@@ -73,8 +69,15 @@ const copy = experienceText[locale] ?? experienceText[defaultLocale];
 
 const { families = [], helpHeading = "", helpTiles = [], class: className } = Astro.props as Props;
 const showAllProducts = isShowAllProductsPath(Astro.url.pathname);
-const isVisible = await getProductLinkVisibility();
 const draftPaths = await getDraftProductPaths();
+
+function markDraft<T extends { href: string; draft?: boolean }>(item: T, inherited: boolean) {
+  return {
+    ...item,
+    draft: inherited || Boolean(item.draft) || isDraftHref(item.href, draftPaths),
+  };
+}
+
 const seriesPages = await getCollection("pages", ({ id }) => {
   const entry = parseLocaleId(id);
 
@@ -92,18 +95,6 @@ const seriesItems = new Map(
     return [path, (series?.items ?? []) as LineupItem[]] as const;
   })
 );
-const visibleFamilies = showAllProducts
-  ? families.map((family) => ({
-      ...family,
-      draft: isDraftHref(family.catalogHref, draftPaths),
-      catalogHref: maybeAllListingHref(family.catalogHref, true),
-    }))
-  : families.filter((family) => isVisible(family.catalogHref));
-
-const demoSwitchHref = showAllProducts
-  ? toPublicProductsHref(Astro.url.pathname)
-  : toAllProductsHref(Astro.url.pathname);
-const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAllProducts;
 ---
 
 <section
@@ -111,36 +102,23 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
   data-theme="light"
   data-product-lineup
 >
-  <p class="product-lineup__demo-switch">
-    <a href={demoSwitchHref}>{demoSwitchLabel}</a>
-  </p>
   {
-    visibleFamilies.map((family, familyIndex) => {
-      const visibleNavItems = showAllProducts
-        ? (family.navItems ?? []).map((item) => ({
-            ...item,
-            draft: isDraftHref(item.href, draftPaths),
-          }))
-        : (family.navItems ?? []).filter((item) => isVisible(item.href));
-      const items = showAllProducts
-        ? (family.items ?? []).map((item) => ({
-            ...item,
-            draft: isDraftHref(item.href, draftPaths),
-          }))
-        : (family.items ?? []).filter((item) => isVisible(item.href));
-      const navItems = visibleNavItems.map((item) => ({
-        ...item,
+    families.map((family, familyIndex) => {
+      const familyDraft = Boolean(family.draft || isDraftHref(family.catalogHref, draftPaths));
+      const items = (family.items ?? []).map((item) => markDraft(item, familyDraft));
+      const navItems = (family.navItems ?? []).map((item) => ({
+        ...markDraft(item, familyDraft),
         series:
           family.id === "exoweld" && seriesItems.has(item.href)
             ? exoweldSeriesKey(item.href)
             : undefined,
       }));
-      const seriesGalleries = navItems.flatMap(({ series, href, title }) => {
+      const seriesGalleries = navItems.flatMap(({ series, href, title, draft }) => {
         if (!series) return [];
-        const featured = items.filter((item) => exoweldSeriesKey(item.href) === series);
-        const source = (seriesItems.get(href) ?? []).filter(
-          (item) => showAllProducts || isVisible(item.href)
-        );
+        const featured = items
+          .filter((item) => exoweldSeriesKey(item.href) === series)
+          .map((item) => markDraft(item, draft));
+        const source = (seriesItems.get(href) ?? []).map((item) => markDraft(item, draft));
         const featuredTitles = new Set(featured.map(({ title }) => title));
 
         return [
@@ -155,7 +133,6 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
         ? seriesGalleries
         : [{ series: undefined, title: family.title, items }];
       const TitleTag = familyIndex === 0 ? "h1" : "h2";
-      const familyDraft = Boolean(family.draft);
       const catalogHref = family.catalogHref;
 
       return (
@@ -169,7 +146,12 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
               <TitleTag class="product-lineup__family-title">
                 {family.title}
                 {familyDraft ? (
-                  <span class="product-lineup__draft-badge">{copy.planned}</span>
+                  <span
+                    class="product-lineup__draft-marker"
+                    role="img"
+                    aria-label={copy.planned}
+                    title={copy.planned}
+                  />
                 ) : null}
               </TitleTag>
               {family.lineupHeading && (
@@ -184,10 +166,6 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
                 {family.catalogLabel || copy.viewProduct}
                 <span aria-hidden="true"> ↗</span>
               </a>
-            ) : familyDraft ? (
-              <span class="product-lineup__catalog product-lineup__catalog--draft">
-                {copy.planned}
-              </span>
             ) : null}
           </div>
 
@@ -197,29 +175,18 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
               aria-label={family.title}
             >
               <ul class="product-lineup__chapternav-list">
-                {navItems.map((item) => (
-                  <li>
-                    {item.draft && !item.series ? (
-                      <span class="product-lineup__chapternav-item product-lineup__chapternav-item--draft">
-                        {item.image && (
-                          <span class="product-lineup__chapternav-media">
-                            <Image
-                              source={item.image}
-                              alt={item.imageAlt || item.title}
-                              sizes="192px"
-                            />
-                          </span>
-                        )}
-                        <span class="product-lineup__chapternav-label">{item.title}</span>
-                        <span class="product-lineup__chapternav-badge">{copy.planned}</span>
-                      </span>
-                    ) : (
-                      <a
+                {navItems.map((item) => {
+                  const Tile = item.draft && !item.series ? "span" : "a";
+                  return (
+                    <li>
+                      <Tile
                         class="product-lineup__chapternav-item"
                         href={
                           item.series
                             ? exoweldListingHref(locale, item.series, showAllProducts)
-                            : item.href
+                            : item.draft
+                              ? undefined
+                              : item.href
                         }
                         data-series-filter={item.series}
                         aria-controls={
@@ -235,16 +202,24 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
                             />
                           </span>
                         )}
-                        <span class="product-lineup__chapternav-label">{item.title}</span>
-                        {(item.draft || item.badge) && (
-                          <span class="product-lineup__chapternav-badge">
-                            {item.draft ? copy.planned : item.badge}
-                          </span>
+                        <span class="product-lineup__chapternav-label">
+                          {item.title}
+                          {item.draft && (
+                            <span
+                              class="product-lineup__draft-marker"
+                              role="img"
+                              aria-label={copy.planned}
+                              title={copy.planned}
+                            />
+                          )}
+                        </span>
+                        {!item.draft && item.badge && (
+                          <span class="product-lineup__chapternav-badge">{item.badge}</span>
                         )}
-                      </a>
-                    )}
-                  </li>
-                ))}
+                      </Tile>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           )}
@@ -288,12 +263,7 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
                 >
                   <ul class="product-lineup__track">
                     {items.map((item) => (
-                      <li
-                        class:list={[
-                          "product-lineup__card",
-                          item.draft && "product-lineup__card--draft",
-                        ]}
-                      >
+                      <li class="product-lineup__card">
                         <div class="product-lineup__card-inner">
                           {item.image && (
                             <div class="product-lineup__card-media">
@@ -307,18 +277,19 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
                           <h3 class="product-lineup__card-title">
                             {item.title}
                             {item.draft ? (
-                              <span class="product-lineup__draft-badge">{copy.planned}</span>
+                              <span
+                                class="product-lineup__draft-marker"
+                                role="img"
+                                aria-label={copy.planned}
+                                title={copy.planned}
+                              />
                             ) : null}
                           </h3>
                           {item.description && (
                             <p class="product-lineup__card-copy">{item.description}</p>
                           )}
                           <div class="product-lineup__card-ctas">
-                            {item.draft ? (
-                              <span class="product-lineup__card-primary product-lineup__card-primary--draft">
-                                {copy.planned}
-                              </span>
-                            ) : (
+                            {!item.draft && (
                               <a
                                 class="product-lineup__card-primary"
                                 href={item.href}
@@ -564,12 +535,6 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
       padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3rem, 8vw, 5.5rem);
     }
 
-    .product-lineup__demo-switch {
-      margin: 0 auto 1.25rem;
-      max-width: 85rem;
-      padding-inline: var(--lineup-gutter);
-    }
-
     .product-lineup__gallery[hidden] {
       display: none;
     }
@@ -587,25 +552,13 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
       text-underline-offset: 0.3em;
     }
 
-    .product-lineup__demo-switch a {
-      color: var(--lineup-muted);
-      font-size: 0.875rem;
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-    }
-
-    .product-lineup__demo-switch a:hover,
-    .product-lineup__demo-switch a:focus-visible {
-      color: var(--lineup-link);
-    }
-
-    .product-lineup__draft-badge {
-      color: #bf4800;
+    .product-lineup__draft-marker {
+      background: #a44a13;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
       display: inline-block;
-      font-size: 0.45em;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      margin-inline-start: 0.45em;
+      width: 0.5rem;
+      height: 0.45rem;
+      margin-inline-start: 0.35rem;
       vertical-align: middle;
     }
 
@@ -663,16 +616,6 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
     .product-lineup__chapternav-item:hover .product-lineup__chapternav-label,
     .product-lineup__chapternav-item:focus-visible .product-lineup__chapternav-label {
       color: var(--lineup-link);
-    }
-
-    .product-lineup__chapternav-item--draft {
-      cursor: default;
-      opacity: 0.72;
-    }
-
-    .product-lineup__chapternav-item--draft:hover .product-lineup__chapternav-label,
-    .product-lineup__chapternav-item--draft:focus-visible .product-lineup__chapternav-label {
-      color: var(--lineup-ink);
     }
 
     .product-lineup__chapternav-media {
@@ -914,22 +857,6 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
       opacity: 0.88;
     }
 
-    .product-lineup__card--draft {
-      opacity: 0.78;
-    }
-
-    .product-lineup__card-primary--draft {
-      background: transparent;
-      border: 1px solid #d2d2d7;
-      color: #bf4800;
-      cursor: default;
-    }
-
-    .product-lineup__card-primary--draft:hover,
-    .product-lineup__card-primary--draft:focus-visible {
-      opacity: 1;
-    }
-
     .product-lineup__help {
       border-top: 1px solid #d2d2d7;
       margin-inline: auto;
@@ -1001,12 +928,6 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
       flex-shrink: 0;
       padding-block: 0.75rem;
       text-underline-offset: 0.25em;
-    }
-
-    .product-lineup__catalog--draft {
-      color: #bf4800;
-      cursor: default;
-      text-decoration: none;
     }
 
     @media (max-width: 56rem) {

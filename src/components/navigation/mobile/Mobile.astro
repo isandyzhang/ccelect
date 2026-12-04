@@ -131,8 +131,8 @@ function createNavItemData(item, level, parentGroupId) {
           if (item === productsItem) {
             return (
               <li class="nav-item">
-                <a
-                  href={item.path}
+                <button
+                  type="button"
                   class="mobile-products-trigger"
                   data-mobile-products-trigger
                   data-mobile-panel-target={productsPanelId}
@@ -147,7 +147,7 @@ function createNavItemData(item, level, parentGroupId) {
                       size="none"
                     />
                   </span>
-                </a>
+                </button>
               </li>
             );
           }
@@ -366,6 +366,7 @@ function createNavItemData(item, level, parentGroupId) {
             aria-hidden="true"
             inert
             aria-label={productsItem.name}
+            data-mobile-panel-parent={mainPanelId}
           >
             <ul class="mobile-category-list mobile-category-list--root">
               {productsItem.children.map((group, index) => {
@@ -417,31 +418,10 @@ function createNavItemData(item, level, parentGroupId) {
                 class="mobile-panel mobile-products-panel mobile-category-panel"
                 aria-hidden="true"
                 inert
+                aria-label={group.name}
+                data-mobile-panel-parent={productsPanelId}
               >
-                <button
-                  type="button"
-                  class="mobile-products-back"
-                  data-mobile-panel-target={productsPanelId}
-                >
-                  <span aria-hidden="true">←</span> {messages.backToProductCategories}
-                </button>
-                <h2>{group.name}</h2>
-                {group.draft ? (
-                  <span
-                    class="mobile-products-overview nav-item-draft"
-                    title={messages.planned}
-                  >
-                    {messages.browseAll.replace("{name}", group.name)}
-                  </span>
-                ) : (
-                  <a
-                    class="mobile-products-overview"
-                    href={group.path}
-                  >
-                    {messages.browseAll.replace("{name}", group.name)}
-                  </a>
-                )}
-                <ul class="mobile-category-items">
+                <ul class="mobile-category-items mobile-category-items--root">
                   {products.map((child) => (
                     <li>
                       {child.draft ? (
@@ -527,18 +507,93 @@ function createNavItemData(item, level, parentGroupId) {
       );
       const productsTrigger = nav.querySelector<HTMLElement>("[data-mobile-products-trigger]");
       let activePanel = panels.find((panel) => panel.classList.contains("is-active"));
+      let panelTransitionTimer = 0;
 
-      function showPanel(next: HTMLElement | undefined, moveFocus = true) {
+      function panelDepth(panel: HTMLElement | null | undefined) {
+        let depth = 0;
+        let current = panel;
+        while (current?.dataset.mobilePanelParent) {
+          depth += 1;
+          current = panels.find((panel) => panel.id === current?.dataset.mobilePanelParent);
+        }
+        return depth;
+      }
+
+      const panelMotionMs = 380;
+
+      function clearPanelMotion(panel: HTMLElement) {
+        panel.classList.remove(
+          "is-from-right",
+          "is-from-left",
+          "is-to-left",
+          "is-to-right",
+          "is-animating"
+        );
+        panel.style.removeProperty("transition");
+      }
+
+      function showPanel(
+        next: HTMLElement | undefined,
+        { moveFocus = true, animate = true }: { moveFocus?: boolean; animate?: boolean } = {}
+      ) {
         if (!mobileContent || !next || next === activePanel) return;
         const previous = activePanel;
+        const goingForward = panelDepth(next) >= panelDepth(previous);
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const shouldAnimate = Boolean(previous && animate && !reduceMotion);
         activePanel = next;
 
+        window.clearTimeout(panelTransitionTimer);
         for (const panel of panels) {
-          const active = panel === next;
-          panel.classList.toggle("is-active", active);
-          panel.inert = !active;
-          panel.setAttribute("aria-hidden", String(!active));
+          if (panel !== previous && panel !== next) clearPanelMotion(panel);
         }
+
+        for (const panel of panels) {
+          const keepVisible = shouldAnimate && (panel === previous || panel === next);
+          const active = panel === next;
+          if (!keepVisible || active) {
+            panel.inert = !active;
+            panel.setAttribute("aria-hidden", String(!active));
+          }
+          if (!active && panel !== previous) panel.classList.remove("is-active");
+        }
+
+        if (shouldAnimate && previous) {
+          clearPanelMotion(previous);
+          clearPanelMotion(next);
+
+          next.classList.add("is-animating", goingForward ? "is-from-right" : "is-from-left");
+          next.style.transition = "none";
+          void next.offsetWidth;
+
+          previous.classList.add("is-animating");
+          next.inert = false;
+          next.setAttribute("aria-hidden", "false");
+          next.style.removeProperty("transition");
+
+          previous.classList.remove("is-active");
+          previous.classList.add(goingForward ? "is-to-left" : "is-to-right");
+          next.classList.add("is-active");
+          next.classList.remove("is-from-right", "is-from-left");
+          next.scrollTop = 0;
+
+          panelTransitionTimer = window.setTimeout(() => {
+            previous.inert = true;
+            previous.setAttribute("aria-hidden", "true");
+            previous.style.transition = "none";
+            clearPanelMotion(previous);
+            void previous.offsetWidth;
+            previous.style.removeProperty("transition");
+            clearPanelMotion(next);
+          }, panelMotionMs);
+        } else {
+          clearPanelMotion(next);
+          previous?.classList.remove("is-active");
+          if (previous) clearPanelMotion(previous);
+          next.classList.add("is-active");
+          next.scrollTop = 0;
+        }
+
         for (const trigger of panelTriggers) {
           if (trigger.hasAttribute("aria-expanded")) {
             trigger.setAttribute(
@@ -547,21 +602,20 @@ function createNavItemData(item, level, parentGroupId) {
             );
           }
         }
-        mobileContent.scrollTop = 0;
         if (!moveFocus) return;
 
-        const focusTarget =
-          panelTriggers.find(
-            (trigger) =>
-              next.contains(trigger) && trigger.getAttribute("aria-controls") === previous?.id
-          ) ??
-          next.querySelector<HTMLElement>(".mobile-products-back") ??
-          next.querySelector<HTMLElement>(
-            ".mobile-category-trigger, .mobile-category-items a, .mobile-close"
-          );
-        requestAnimationFrame(() => {
+        const focusTarget = next.querySelector<HTMLElement>(
+          ".mobile-category-trigger, .mobile-category-items a, a[href], button"
+        );
+        window.setTimeout(() => {
           if (toggle?.checked && activePanel === next) focusTarget?.focus({ preventScroll: true });
-        });
+        }, shouldAnimate ? panelMotionMs : 0);
+      }
+
+      function showParentPanel() {
+        const parentId = activePanel?.dataset.mobilePanelParent;
+        if (!parentId) return;
+        showPanel(panels.find((panel) => panel.id === parentId));
       }
 
       if (productsTrigger) {
@@ -587,6 +641,33 @@ function createNavItemData(item, level, parentGroupId) {
         });
       }
 
+      // Swipe right to return to the parent submenu when back buttons are hidden.
+      if (mobileContent) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        mobileContent.addEventListener(
+          "touchstart",
+          (event) => {
+            const touch = event.changedTouches[0];
+            if (!touch) return;
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+          },
+          { passive: true, signal: events.signal }
+        );
+        mobileContent.addEventListener(
+          "touchend",
+          (event) => {
+            const touch = event.changedTouches[0];
+            if (!touch || !activePanel?.dataset.mobilePanelParent) return;
+            const dx = touch.clientX - touchStartX;
+            const dy = touch.clientY - touchStartY;
+            if (dx > 72 && Math.abs(dx) > Math.abs(dy) * 1.35) showParentPanel();
+          },
+          { passive: true, signal: events.signal }
+        );
+      }
+
       // Handle navigation toggle state and accessibility
       function handleNavToggle(isOpen, returnFocus = true) {
         const backdrop = document.getElementById("mobile-nav-backdrop");
@@ -601,20 +682,21 @@ function createNavItemData(item, level, parentGroupId) {
         }
 
         if (isOpen) {
-          showPanel(mainList ?? undefined, false);
+          showPanel(mainList ?? undefined, { moveFocus: false, animate: false });
           nav.setAttribute("aria-hidden", "false");
           // Force a reflow so the transition always runs from off-canvas.
           void navElement.offsetWidth;
-          nav.classList.add("is-open");
+          nav.classList.add("is-open", "is-menu-reveal");
           backdrop?.classList.add("is-open");
           document.body.style.overflow = "hidden";
+          window.setTimeout(() => nav.classList.remove("is-menu-reveal"), 520);
           // Defer focus until the slide-in has started.
           requestAnimationFrame(() => {
             if (toggle?.checked) nav.querySelector<HTMLElement>(".mobile-close")?.focus();
           });
         } else {
           nav.setAttribute("aria-hidden", "true");
-          nav.classList.remove("is-open");
+          nav.classList.remove("is-open", "is-menu-reveal");
           backdrop?.classList.remove("is-open");
           document.body.style.overflow = "";
           if (returnFocus) hamburger?.focus();
@@ -644,12 +726,14 @@ function createNavItemData(item, level, parentGroupId) {
 
       // Close the menu when a link is followed. Same-page links (such as
       // `/#services` while already on the home page) never trigger a page load,
-      // so nothing else would close the menu for them.
+      // so nothing else would close the menu for them. Drill-in panel controls
+      // must not close the drawer.
       listen(nav, "click", (e) => {
         if (e.defaultPrevented || !toggle?.checked) return;
 
         const link = e.target?.closest("a[href]");
         if (!link || (link.target && link.target !== "_self")) return;
+        if (link.closest("[data-mobile-panel-target]")) return;
 
         toggle.checked = false;
         // Don't pull focus back to the hamburger — that would scroll away from
@@ -858,8 +942,31 @@ function createNavItemData(item, level, parentGroupId) {
         box-shadow: 12px 0 40px var(--color-shadow);
       }
 
-      &.is-open .mobile-list > .nav-item {
-        animation: mobile-nav-item-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+      /* Stagger only on first drawer open, not when returning from a submenu. */
+      &.is-open.is-menu-reveal .mobile-list > .nav-item {
+        animation: mobile-nav-item-in 360ms cubic-bezier(0.32, 0.72, 0, 1) both;
+      }
+
+      &.is-open.is-menu-reveal .mobile-list > .nav-item:nth-child(1) {
+        animation-delay: 40ms;
+      }
+      &.is-open.is-menu-reveal .mobile-list > .nav-item:nth-child(2) {
+        animation-delay: 70ms;
+      }
+      &.is-open.is-menu-reveal .mobile-list > .nav-item:nth-child(3) {
+        animation-delay: 100ms;
+      }
+      &.is-open.is-menu-reveal .mobile-list > .nav-item:nth-child(4) {
+        animation-delay: 130ms;
+      }
+      &.is-open.is-menu-reveal .mobile-list > .nav-item:nth-child(5) {
+        animation-delay: 160ms;
+      }
+      &.is-open.is-menu-reveal .mobile-list > .nav-item:nth-child(6) {
+        animation-delay: 190ms;
+      }
+      &.is-open.is-menu-reveal .mobile-list > .nav-item:nth-child(n + 7) {
+        animation-delay: 220ms;
       }
 
       .mobile-header {
@@ -900,27 +1007,65 @@ function createNavItemData(item, level, parentGroupId) {
 
       .mobile-content {
         flex: 1;
-        overflow-y: auto;
+        min-height: 0;
+        overflow: hidden;
         position: relative;
       }
 
       .mobile-panel {
-        transition:
-          opacity 180ms ease,
-          visibility 0s;
-      }
-
-      .mobile-panel:not(.is-active) {
+        background: var(--color-bg);
         inset: 0;
-        opacity: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         pointer-events: none;
         position: absolute;
-        transition-delay: 0s, 180ms;
+        transform: translate3d(100%, 0, 0);
+        transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
         visibility: hidden;
+        width: 100%;
+        will-change: transform;
+        z-index: 0;
+      }
+
+      .mobile-panel.is-active {
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0);
+        visibility: visible;
+        z-index: 2;
+      }
+
+      .mobile-panel.is-animating {
+        pointer-events: none;
+        visibility: visible;
+      }
+
+      .mobile-panel.is-from-right {
+        transform: translate3d(100%, 0, 0);
+        z-index: 3;
+      }
+
+      .mobile-panel.is-from-left {
+        transform: translate3d(-30%, 0, 0);
+        z-index: 1;
+      }
+
+      .mobile-panel.is-to-left {
+        transform: translate3d(-30%, 0, 0);
+        z-index: 1;
+      }
+
+      .mobile-panel.is-to-right {
+        transform: translate3d(100%, 0, 0);
+        z-index: 3;
       }
 
       .mobile-products-trigger {
+        background: transparent;
+        border: 0;
+        font: inherit;
         justify-content: space-between;
+        text-align: start;
       }
 
       /* Accordion chevrons stay hover-only; product drill-in chevrons stay visible. */
@@ -1024,26 +1169,35 @@ function createNavItemData(item, level, parentGroupId) {
         margin-top: var(--spacing-sm);
       }
 
-      .mobile-category-list--root {
+      .mobile-category-list--root,
+      .mobile-category-items--root {
         border-top: 0;
         margin-top: 0;
       }
 
-      .mobile-categories-panel {
+      .mobile-categories-panel,
+      .mobile-category-panel {
         padding-top: var(--spacing-sm);
       }
 
-      .mobile-category-items > li > span,
-      .mobile-category-draft,
-      .mobile-products-overview.nav-item-draft {
+      .mobile-category-items--root > li {
+        border-bottom: 1px solid var(--color-border-subtle);
+      }
+
+      .mobile-category-items > li > a,
+      .mobile-category-items > li > span {
         align-items: center;
-        display: inline-flex;
-        gap: 0.4rem;
-        min-height: 2.75rem;
+        color: var(--color-text-strong);
+        display: flex;
+        font-size: 1.125rem;
+        font-weight: 600;
+        min-height: 3.25rem;
+        padding: var(--spacing-sm) 0;
+        text-decoration: none;
+        width: 100%;
       }
 
       .mobile-category-draft,
-      .mobile-products-overview.nav-item-draft,
       .mobile-category-items > li > .nav-item-draft {
         color: color-mix(in srgb, var(--color-text-strong) 52%, transparent);
         cursor: default;
@@ -1051,7 +1205,7 @@ function createNavItemData(item, level, parentGroupId) {
 
       @media (prefers-reduced-motion: reduce) {
         .mobile-panel {
-          transition: none;
+          transition: none !important;
         }
       }
 
@@ -1079,6 +1233,7 @@ function createNavItemData(item, level, parentGroupId) {
        * Split rows (link + chevron toggle) use `.nav-item-split` below.
        */
       .nav-item > a,
+      .nav-item > .mobile-products-trigger,
       .nav-item > .nav-item-draft,
       .nav-item > .nav-item-trigger:not(.nav-item-toggle-btn) {
         align-items: center;
