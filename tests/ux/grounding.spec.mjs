@@ -238,10 +238,7 @@ test("grounding tolerates a failed image and respects reduced motion", async ({ 
   await expect(scene).not.toHaveAttribute("data-ready");
 });
 
-test("grounding mobile layers still follow scrolling with reduced motion enabled", async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== "mobile");
+test("grounding layers still follow scrolling with reduced motion enabled", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
@@ -257,10 +254,7 @@ test("grounding mobile layers still follow scrolling with reduced motion enabled
   expect((await sceneProgress(page)).copper).toBe(0);
   await scrollToProgress(page, 0.95);
   await expect(scene.locator("img.scene-copper")).toHaveCSS("opacity", "1");
-  await expect(scene.locator('.anno-hotspot[data-model="wt"]')).toHaveAttribute(
-    "aria-current",
-    "true"
-  );
+  await expect(scene.locator('.anno-hotspot[data-model="wt"]')).not.toHaveAttribute("inert");
   await expect(scene.locator(".playback")).toBeHidden();
 });
 

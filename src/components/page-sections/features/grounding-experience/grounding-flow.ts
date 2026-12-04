@@ -549,12 +549,6 @@ class GroundingFlow extends HTMLElement {
     };
 
     const measure = () => {
-      // Mobile layers follow the gesture directly, even with ambient motion disabled.
-      if (!compactLayout.matches && reducedMotion.matches) {
-        apply(1);
-        return;
-      }
-
       if (!mediaReady) {
         apply(0);
         return;
