@@ -113,6 +113,38 @@ for (const prefix of ["", "/en", "/ja"]) {
   });
 }
 
+test("both product listings use the same CAD filters and mark drafts with a triangle", async ({
+  page,
+}) => {
+  const labels = [];
+
+  for (const path of ["/products/", "/products/all/"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const filters = page.locator("#exoweld [data-series-filter]");
+    const draft = page.locator('[data-series-filter="s"]');
+    const g = page.locator('[data-series-filter="g"]');
+
+    await expect(filters).toHaveCount(8);
+    await expect(draft.getByRole("img", { name: "規劃中", exact: true })).toBeVisible();
+    await expect(g.locator("img")).not.toHaveAttribute("src", /140828/);
+    await expect(g.locator(".product-lineup__draft-marker")).toHaveCount(0);
+    labels.push(await filters.allTextContents());
+    await draft.click();
+    await expect(draft).toHaveAttribute("aria-current", "true");
+    const draftCards = page.locator('[data-series-gallery="s"] .product-lineup__card');
+
+    await expect(draftCards.locator(".product-lineup__card-title")).toHaveText([
+      "SHEA",
+      "SHEB",
+      "SVES",
+    ]);
+    await expect(draftCards.locator(".product-lineup__draft-marker")).toHaveCount(3);
+    await expect(draftCards.locator(".product-lineup__card-primary")).toHaveCount(0);
+  }
+
+  expect(labels[0]).toEqual(labels[1]);
+});
+
 test("search module download failure can be retried", async ({ page }) => {
   let fail = true;
 

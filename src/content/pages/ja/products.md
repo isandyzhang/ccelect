@@ -18,7 +18,7 @@ pageSections:
             image: /images/ccelect/products/we/diagram.svg
             href: /ja/products/exoweld/w-series/
           - title: G シリーズ
-            image: /src/assets/images/ccelect/products/gee/diagram-140828.png
+            image: /src/assets/images/ccelect/products/gee/diagram.jpg
             href: /ja/products/exoweld/g-series/
           - title: S シリーズ
             image: /src/assets/images/ccelect/products/shea/diagram.jpg
