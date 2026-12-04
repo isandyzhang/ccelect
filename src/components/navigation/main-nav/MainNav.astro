@@ -142,9 +142,18 @@ const mobileNavData = [
   let scrollNav: HTMLElement | null = null;
   let scrollAnchor = 0;
   let megaHandlersBound = false;
+  let immersiveEnabled = false;
+
+  function updateImmersiveNav() {
+    if (!scrollNav?.isConnected || !immersiveEnabled) return;
+    const threshold = Math.max(24, scrollNav.offsetHeight * 0.55);
+    scrollNav.classList.toggle("is-scrolled", window.scrollY > threshold);
+  }
 
   function updateScrollNav() {
     if (!scrollNav?.isConnected) return;
+
+    updateImmersiveNav();
 
     const scroller = document.documentElement;
     // Ignore elastic scrolling beyond either end of the page.
@@ -171,13 +180,20 @@ const mobileNavData = [
 
   function resetScrollNav() {
     scrollNav = document.querySelector<HTMLElement>(".main-nav");
+    immersiveEnabled = Boolean(document.querySelector(".hero-image-banner"));
+    scrollNav?.classList.toggle("is-immersive", immersiveEnabled);
+    if (!immersiveEnabled) {
+      scrollNav?.classList.remove("is-scrolled");
+    }
     scrollNav?.classList.remove("is-scroll-hidden");
     scrollAnchor = Math.max(0, window.scrollY);
+    updateImmersiveNav();
   }
 
   resetScrollNav();
   window.addEventListener("scroll", updateScrollNav, { passive: true });
   document.addEventListener("astro:after-swap", resetScrollNav);
+  document.addEventListener("astro:page-load", resetScrollNav);
 
   function syncPersistedMainNav() {
     const navRoot = document.querySelector(".main-nav");
@@ -386,6 +402,11 @@ const mobileNavData = [
       background-color: var(--color-bg-surface);
       /* Dark theme's subtle border matches the surface, so use the visible border token. */
       border-bottom: 1px solid var(--color-border);
+      transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        backdrop-filter 220ms ease,
+        box-shadow 220ms ease;
 
       .desktop-main-nav.bar,
       .desktop-button-group.button-group {
@@ -616,6 +637,64 @@ const mobileNavData = [
           flex: 0 0 auto;
           width: auto;
         }
+      }
+
+      /* Immersive overlay over hero-image-banner: transparent at top, glass after scroll. */
+      &.is-immersive {
+        background:
+          linear-gradient(to bottom, rgb(0 0 0 / 0.7), transparent),
+          transparent;
+        background-color: transparent;
+        border-bottom-color: transparent;
+
+        .desktop-main-nav.bar .nav-item > a,
+        .desktop-main-nav.bar .nav-item > .nav-item-trigger {
+          color: #fff;
+        }
+
+        .desktop-main-nav.bar .nav-item > a:hover,
+        .desktop-main-nav.bar .nav-item > .nav-item-trigger:hover,
+        .desktop-main-nav.bar .nav-item-split:hover,
+        .desktop-main-nav.bar .nav-item-split:hover .nav-item-link,
+        .desktop-main-nav.bar .nav-item-split:hover .nav-item-toggle-btn,
+        .desktop-main-nav.bar .nav-item-split .nav-item-toggle-btn:hover {
+          color: #fbbf24;
+          opacity: 1;
+        }
+
+        .desktop-main-nav.bar .nav-item.has-mega > a:hover,
+        .desktop-main-nav.bar .nav-item.has-mega > a:focus-visible,
+        &:not(.mega-force-closed):has(.products-mega-menu:hover) .desktop-main-nav.bar .nav-item.has-mega > a,
+        &.is-mega-open .desktop-main-nav.bar .nav-item.has-mega > a {
+          color: #fbbf24;
+        }
+
+        .nav-end > .theme-toggle,
+        .nav-hamburger.mobile-button .button > .button-inner,
+        .nav-end .lang-switcher summary,
+        .button-group .button > .button-inner.icon-only {
+          background: rgb(255 255 255 / 0.08) !important;
+          border-color: rgb(255 255 255 / 0.35) !important;
+          color: #fff !important;
+        }
+
+        .nav-end > .theme-toggle:hover,
+        .nav-hamburger.mobile-button .button > .button-inner:hover,
+        .nav-end .lang-switcher summary:hover,
+        .nav-end .lang-switcher details[open] summary,
+        .button-group .button > .button-inner.icon-only:hover {
+          background: rgb(255 255 255 / 0.16) !important;
+          border-color: #fff !important;
+          color: #fff !important;
+        }
+      }
+
+      &.is-immersive.is-scrolled {
+        backdrop-filter: blur(16px);
+        background: rgb(12 14 18 / 0.72);
+        background-image: none;
+        border-bottom-color: rgb(255 255 255 / 0.12);
+        box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
       }
     }
   }

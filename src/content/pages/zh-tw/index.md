@@ -18,11 +18,14 @@ pageSections:
     videoIntroSource: /videos/ccelect/hero-ignition-intro.mp4
     videoSource: /videos/ccelect/hero-loop.mp4
     scrollMask: true
-    heading: EXOWELD
-    subtext: 火泥®熔接劑<br />The Perfect Electrical Connector
-    metaLeft: 集集電工業
-    metaRight: CHI CHI Electric
+    eyebrow: EXOTHERMIC WELDING SYSTEM | GROUNDING & BONDING
+    heading: 火泥®熔接劑<br />永久性分子級電氣連接專家
+    subtext: EXOWELD
+    subtextEn: The Perfect Electrical Connector for Critical Infrastructure
+    metaLeft: ""
+    metaRight: ""
     showUlMark: true
+    showIqnetMark: true
     isoCertificateLink: /about/#certifications
     buttonSections: []
   - _component: page-sections/features/grounding-experience

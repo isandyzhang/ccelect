@@ -7,6 +7,7 @@ const HEAD = 36;
 const PULSE_GAP = 260;
 const PULSE_WIDTH = 46;
 const PULSE_SPEED = 150;
+const CALLOUT_THRESHOLDS = [0.82, 0.86, 0.9];
 
 type CopperField = {
   index: Uint32Array;
@@ -224,6 +225,200 @@ const buildField = (image: HTMLImageElement): CopperField => {
   return { index, dist: fieldDist, rgb, maxDist };
 };
 
+function setupHotspots(flow: HTMLElement, compact: MediaQueryList, signal: AbortSignal) {
+  const carousel = flow.querySelector<HTMLElement>(".anno-labels")!;
+  const cards = Array.from(carousel.querySelectorAll<HTMLAnchorElement>(".anno-label"));
+  const hotspots = Array.from(flow.querySelectorAll<HTMLButtonElement>(".anno-hotspot"));
+  const routes = flow.querySelectorAll<SVGGElement>(".anno-overlay g");
+  let pinned: string | undefined;
+  let hovered: string | undefined;
+  let focused: string | undefined;
+  let mobile = cards[0].dataset.model;
+  let leaveTimer = 0;
+  let enabled = false;
+  let revealedCount = 0;
+
+  const render = () => {
+    const active = enabled
+      ? compact.matches
+        ? mobile
+        : (focused ?? hovered ?? pinned)
+      : undefined;
+
+    hotspots.forEach((hotspot, index) => {
+      const selected = active === hotspot.dataset.model;
+
+      hotspot.inert = !enabled;
+      hotspot.toggleAttribute("data-active", selected);
+      if (compact.matches) {
+        hotspot.removeAttribute("aria-expanded");
+        if (selected) hotspot.setAttribute("aria-current", "true");
+        else hotspot.removeAttribute("aria-current");
+      } else {
+        hotspot.removeAttribute("aria-current");
+        hotspot.setAttribute("aria-expanded", String(selected || index < revealedCount));
+      }
+    });
+    cards.forEach((card, index) => {
+      const selected = active === card.dataset.model;
+      const revealed = !compact.matches && index < revealedCount;
+
+      card.toggleAttribute("data-active", selected);
+      card.toggleAttribute("data-revealed", revealed);
+      card.inert = !compact.matches && !selected && !revealed;
+    });
+    routes.forEach((route, index) => {
+      route.toggleAttribute("data-active", active === route.dataset.model);
+      route.toggleAttribute("data-revealed", !compact.matches && index < revealedCount);
+    });
+  };
+
+  const modelAt = (target: EventTarget | null) =>
+    target instanceof Element
+      ? target.closest<HTMLElement | SVGGElement>("[data-model]")?.dataset.model
+      : undefined;
+
+  const syncCarousel = () => {
+    if (!compact.matches) return;
+    const left = cards[0].offsetLeft + carousel.scrollLeft;
+    const nearest = cards.reduce((best, card) =>
+      Math.abs(card.offsetLeft - left) < Math.abs(best.offsetLeft - left) ? card : best
+    );
+
+    if (mobile === nearest.dataset.model) return;
+    mobile = nearest.dataset.model;
+    render();
+  };
+
+  hotspots.forEach((hotspot, index) => {
+    hotspot.addEventListener(
+      "click",
+      (event) => {
+        const model = hotspot.dataset.model;
+
+        if (compact.matches) {
+          carousel.scrollTo({
+            left: cards[index].offsetLeft - cards[0].offsetLeft,
+            behavior: "instant",
+          });
+          syncCarousel();
+        } else {
+          pinned = pinned === model ? undefined : model;
+          if (!pinned) hovered = focused = undefined;
+          render();
+          if (pinned && event.detail === 0) cards[index].focus({ preventScroll: true });
+        }
+      },
+      { signal }
+    );
+  });
+
+  flow.addEventListener(
+    "pointerover",
+    (event) => {
+      const model = modelAt(event.target);
+
+      if (!enabled || compact.matches || event.pointerType !== "mouse" || !model) return;
+      window.clearTimeout(leaveTimer);
+      hovered = model;
+      render();
+    },
+    { signal }
+  );
+  flow.addEventListener(
+    "pointerout",
+    (event) => {
+      const model = modelAt(event.target);
+
+      if (compact.matches || !model || model === modelAt(event.relatedTarget)) return;
+      window.clearTimeout(leaveTimer);
+      leaveTimer = window.setTimeout(() => {
+        hovered = undefined;
+        render();
+      }, 180);
+    },
+    { signal }
+  );
+  flow.addEventListener(
+    "focusin",
+    (event) => {
+      if (
+        !compact.matches &&
+        event.target instanceof Element &&
+        event.target.matches(":focus-visible")
+      ) {
+        focused = modelAt(event.target);
+        render();
+      }
+    },
+    { signal }
+  );
+  flow.addEventListener(
+    "focusout",
+    (event) => {
+      if (!compact.matches && modelAt(event.relatedTarget) !== focused) {
+        focused = undefined;
+        render();
+      }
+    },
+    { signal }
+  );
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (
+        !compact.matches &&
+        pinned &&
+        !(event.target instanceof Node && flow.contains(event.target) && modelAt(event.target))
+      ) {
+        pinned = focused = hovered = undefined;
+        render();
+      }
+    },
+    { signal }
+  );
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape" || compact.matches || !(focused || hovered || pinned)) return;
+      const active = focused ?? hovered ?? pinned;
+
+      if (cards.some((card) => card === document.activeElement)) {
+        hotspots
+          .find((hotspot) => hotspot.dataset.model === active)
+          ?.focus({ preventScroll: true });
+      }
+      pinned = focused = hovered = undefined;
+      render();
+    },
+    { signal }
+  );
+  carousel.addEventListener("scroll", syncCarousel, { passive: true, signal });
+  compact.addEventListener(
+    "change",
+    () => {
+      pinned = focused = hovered = undefined;
+      syncCarousel();
+      render();
+    },
+    { signal }
+  );
+  signal.addEventListener("abort", () => window.clearTimeout(leaveTimer), { once: true });
+
+  flow.dataset.interactive = "";
+  render();
+  return (progress: number) => {
+    const count = CALLOUT_THRESHOLDS.filter((threshold) => progress > threshold).length;
+    const interactive = count > 0;
+
+    if (enabled === interactive && revealedCount === count) return;
+    enabled = interactive;
+    revealedCount = count;
+    if (!enabled) pinned = focused = hovered = undefined;
+    render();
+  };
+}
+
 class GroundingFlow extends HTMLElement {
   private cleanup?: () => void;
 
@@ -234,15 +429,19 @@ class GroundingFlow extends HTMLElement {
     const copperImage = this.querySelector<HTMLImageElement>("img.scene-copper")!;
     const canvas = this.querySelector<HTMLCanvasElement>(".copper-canvas")!;
     const button = this.querySelector<HTMLButtonElement>(".playback")!;
-    const callouts = this.querySelectorAll<HTMLAnchorElement>(".anno-label");
     const section = this.closest<HTMLElement>("section.grounding-experience")!;
     const track = section.querySelector<HTMLElement>(".grounding-track")!;
+    const sticky = this.closest<HTMLElement>(".grounding-sticky")!;
     const context = canvas.getContext("2d")!;
     const frameData = context.createImageData(W, H);
     const pixels = new Uint32Array(frameData.data.buffer);
     const events = new AbortController();
     const { signal } = events;
     const compactLayout = window.matchMedia("(width < 768px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const setHotspots = setupHotspots(this, compactLayout, signal);
+
+    track.dataset.scrollReveal = "";
     let field: CopperField | undefined;
     let mediaReady = false;
     let visible = false;
@@ -257,7 +456,13 @@ class GroundingFlow extends HTMLElement {
     const setVar = (name: string, value: number) => section.style.setProperty(name, String(value));
 
     const flowing = () =>
-      !!field && visible && !paused && !document.hidden && !compactLayout.matches && progress > 0.8;
+      !!field &&
+      visible &&
+      !paused &&
+      !document.hidden &&
+      !compactLayout.matches &&
+      !reducedMotion.matches &&
+      progress > 0.8;
 
     const draw = () => {
       if (!field) return;
@@ -311,7 +516,8 @@ class GroundingFlow extends HTMLElement {
 
     const sync = () => {
       stop();
-      button.hidden = !field || compactLayout.matches || progress < 0.8;
+      button.hidden = compactLayout.matches || reducedMotion.matches || progress <= 0.82;
+      this.toggleAttribute("data-paused", paused);
       button.setAttribute("aria-pressed", String(paused));
       button.setAttribute("aria-label", paused ? "播放動畫" : "暫停動畫");
       if (flowing()) frame = requestAnimationFrame(tick);
@@ -327,20 +533,24 @@ class GroundingFlow extends HTMLElement {
       setVar("--copper-base", remap(value, 0.4, 0.46));
       setVar("--copper-gray", field ? 1 : 1 - copperDraw);
       setVar("--anno-progress", remap(value, 0.82, 0.95));
-      callouts.forEach((callout) => (callout.inert = value <= 0.82));
+      setHotspots(value);
       draw();
       sync();
     };
 
     const trackScroll = () => {
       const rect = track.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight);
+      const frameHeight = compactLayout.matches
+        ? sticky.getBoundingClientRect().height
+        : window.innerHeight;
+      const travel = Math.max(1, rect.height - frameHeight);
 
       return { travel, scrolled: clamp(-rect.top, 0, travel) };
     };
 
     const measure = () => {
-      if (compactLayout.matches) {
+      // Mobile layers follow the gesture directly, even with ambient motion disabled.
+      if (!compactLayout.matches && reducedMotion.matches) {
         apply(1);
         return;
       }
@@ -404,6 +614,7 @@ class GroundingFlow extends HTMLElement {
     document.addEventListener("visibilitychange", sync, { signal });
     window.addEventListener("scroll", onScroll, { passive: true, signal });
     window.addEventListener("resize", onScroll, { passive: true, signal });
+    reducedMotion.addEventListener("change", measure, { signal });
     void armMedia();
     observer.observe(track);
     measure();
@@ -415,6 +626,9 @@ class GroundingFlow extends HTMLElement {
       field = undefined;
       delete this.dataset.ready;
       delete this.dataset.mediaReady;
+      delete this.dataset.interactive;
+      delete this.dataset.paused;
+      delete track.dataset.scrollReveal;
       images.forEach((image) => image.removeAttribute("data-load-error"));
       for (const name of [
         "--structures-opacity",

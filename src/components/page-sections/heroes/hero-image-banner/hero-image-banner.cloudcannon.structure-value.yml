@@ -9,8 +9,13 @@ value:
   videoSource: ""
   videoIntroSource: ""
   scrollMask: false
+  eyebrow: EXOTHERMIC WELDING SYSTEM | GROUNDING & BONDING
   heading: Brand / Name
   subtext: Short supporting description for the industrial offer.
-  metaLeft: Tag one
-  metaRight: Tag two
+  subtextEn: The Perfect Electrical Connector for Critical Infrastructure
+  metaLeft: ""
+  metaRight: ""
+  showUlMark: false
+  showIqnetMark: false
+  isoCertificateLink: ""
   buttonSections: []

@@ -29,7 +29,9 @@ if (readyFonts.length !== siteFonts.length && import.meta.env.DEV) {
               { subset: "latin", weight: 400 },
               { subset: "latin", weight: 600 },
             ]
-          : false
+          : entry.cssVariable === "--font-space-grotesk"
+            ? [{ subset: "latin", weight: 700 }]
+            : false
       }
     />
   ))

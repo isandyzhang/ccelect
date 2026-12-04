@@ -1,10 +1,11 @@
-/* Font families: 思源黑體 Noto Sans TC（Astro 自架 400／600）；JetBrains Mono via Astro Font */
+/* Font families: 思源黑體 Noto Sans TC；Space Grotesk（Hero 英文標）；JetBrains Mono */
 
 :where(:root) {
   --font-body: var(--font-noto-sans-tc, "Noto Sans TC"), "PingFang TC", "Microsoft JhengHei",
     "Noto Sans CJK TC", sans-serif;
   --font-headings: var(--font-noto-sans-tc, "Noto Sans TC"), "PingFang TC", "Microsoft JhengHei",
     "Noto Sans CJK TC", sans-serif;
+  --font-display: var(--font-space-grotesk, "Space Grotesk"), "Inter", "Segoe UI", sans-serif;
   --font-mono: var(--font-mono-face, "JetBrains Mono"), ui-monospace, monospace;
 
   --font-size-xs: 0.75rem;

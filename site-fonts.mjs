@@ -19,6 +19,16 @@ export const siteFonts = [
     fallbacks: ["PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "sans-serif"],
   },
   {
+    name: "Space Grotesk",
+    cssVariable: "--font-space-grotesk",
+    provider: fontProviders.google(),
+    weights: [600, 700],
+    styles: ["normal"],
+    subsets: ["latin"],
+    display: "swap",
+    fallbacks: ["Inter", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+  },
+  {
     name: "JetBrains Mono",
     cssVariable: "--font-mono-face",
     provider: fontProviders.local(),

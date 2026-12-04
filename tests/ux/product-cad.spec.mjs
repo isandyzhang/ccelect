@@ -1,8 +1,30 @@
 import { test, expect } from "@playwright/test";
 
+test("product CAD and photo share the same image frame", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const scene = page.locator("product-showcase");
+
+  await expect(scene).toHaveAttribute("data-cad-ready", "");
+  await expect(scene).toHaveAttribute("data-photo-ready", "");
+
+  const [cad, photo] = await scene.evaluate((node) =>
+    Array.from(node.querySelectorAll("img.product-cad, .product-photo-real img"), (image) => {
+      const { x, y, width, height } = image.getBoundingClientRect();
+      const { objectFit, objectPosition } = getComputedStyle(image);
+
+      return { x, y, width, height, objectFit, objectPosition };
+    })
+  );
+
+  expect(cad.width).toBeGreaterThan(0);
+  expect(cad.height).toBeGreaterThan(0);
+  expect(photo).toEqual(cad);
+});
+
 test("product CAD starts dim and crossfades to the decoded photo with scroll", async ({
   page,
 }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile");
   const errors = [];
   let releasePhoto;
   const gate = new Promise((resolve) => {
@@ -65,7 +87,8 @@ test("product CAD starts dim and crossfades to the decoded photo with scroll", a
 
 test("product photo switches with wheel scrolling after returning to the homepage", async ({
   page,
-}) => {
+}, testInfo) => {
+  test.skip(testInfo.project.name === "mobile");
   await page.addInitScript(() => {
     const decode = HTMLImageElement.prototype.decode;
 

@@ -20,18 +20,33 @@ videoIntroSource:
 scrollMask:
   type: switch
   comment: Pin the banner while scrolling and shrink the media into a rounded window.
+eyebrow:
+  type: text
+  comment: Industrial spec eyebrow above the headline (e.g. EXOTHERMIC WELDING SYSTEM | GROUNDING & BONDING).
 heading:
   type: markdown
   comment: Left-aligned headline. Prefer a single brand line; line breaks still stack.
 subtext:
   type: textarea
   comment: Supporting description under the headline.
+subtextEn:
+  type: text
+  comment: Optional English supporting line under the primary subtext.
 metaLeft:
   type: textarea
   comment: Tag pills under the description. One tag per line.
 metaRight:
   type: textarea
   comment: Extra tag pills under the description. One tag per line.
+showUlMark:
+  type: switch
+  comment: Show a glass UL credential badge.
+showIqnetMark:
+  type: switch
+  comment: Show the official IQNET Recognized Certification mark (dark-background version).
+isoCertificateLink:
+  type: text
+  comment: Link for the ISO 9001 credential badge (also used by UL / IQNET).
 buttonSections:
   type: array
   comment: Call-to-action buttons under the copy.

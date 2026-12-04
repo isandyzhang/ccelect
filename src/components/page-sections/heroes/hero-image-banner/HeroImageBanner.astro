@@ -1,7 +1,8 @@
 ---
 import Image from "@core-elements/image/Image.astro";
 import Video from "@core-elements/video/Video.astro";
-import ulMark from "@assets/images/ccelect/certifications/ul-mark.svg?url";
+import ulListedWhite from "@assets/images/ccelect/certifications/ul-listed-white.svg?url";
+import iqnetMark from "@assets/images/ccelect/certifications/iqnet-recognized-white.svg?url";
 import { slugifyLabel } from "@components/utils/slugify";
 import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
 
@@ -12,11 +13,14 @@ const {
   imageAlt = "",
   videoSource = "",
   videoIntroSource = "",
+  eyebrow = "",
   heading = "",
   subtext = "",
+  subtextEn = "",
   metaLeft = "",
   metaRight = "",
   showUlMark = false,
+  showIqnetMark = false,
   isoCertificateLink = "",
   buttonSections = [],
   scrollMask = false,
@@ -40,12 +44,25 @@ const splitLines = (value: unknown) =>
 
 const hasButtons = Array.isArray(buttonSections) && buttonSections.length > 0;
 const headingLines = splitLines(heading);
+const eyebrowText = typeof eyebrow === "string" && eyebrow.trim() !== "" ? eyebrow.trim() : "";
 const description =
   typeof subtext === "string" && subtext.trim() !== "" ? subtext.trim() : "";
+const descriptionEn =
+  typeof subtextEn === "string" && subtextEn.trim() !== "" ? subtextEn.trim() : "";
 const tags = [...splitLines(metaLeft), ...splitLines(metaRight)];
-const hasCredentials = showUlMark || Boolean(isoCertificateLink);
+const certHref =
+  typeof isoCertificateLink === "string" && isoCertificateLink.trim() !== ""
+    ? isoCertificateLink.trim()
+    : "/about/#certifications";
+const hasCredentials = showUlMark || showIqnetMark || Boolean(isoCertificateLink);
 const hasCopy = Boolean(
-  headingLines.length || description || tags.length || hasCredentials || hasButtons
+  eyebrowText ||
+    headingLines.length ||
+    description ||
+    descriptionEn ||
+    tags.length ||
+    hasCredentials ||
+    hasButtons
 );
 const hasVideo = typeof videoSource === "string" && videoSource.trim() !== "";
 const trimmedVideoIntro =
@@ -57,8 +74,10 @@ const imageDataAttributes = useDefaultEditableBinding
   : {};
 const Track = scrollMask ? "div" : Fragment;
 const trackProps = scrollMask ? { class: "hero-image-banner-track", "data-hero-track": "" } : {};
-const descriptionEnterIndex = headingLines.length;
-const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
+const descriptionEnterIndex = (eyebrowText ? 1 : 0) + headingLines.length;
+const descriptionEnEnterIndex = descriptionEnterIndex + (description ? 1 : 0);
+const tagsEnterIndex = descriptionEnEnterIndex + (descriptionEn ? 1 : 0);
+const actionsEnterIndex = tagsEnterIndex + (tags.length ? 1 : 0);
 ---
 
 <Track {...trackProps}>
@@ -103,6 +122,19 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
     {
       hasCopy && (
         <div class="hero-image-banner__copy">
+          {
+            eyebrowText && (
+              <p
+                class="hero-image-banner__eyebrow"
+                style="--enter-index: 0"
+                data-editable={useDefaultEditableBinding ? "text" : undefined}
+                data-type={useDefaultEditableBinding ? "text" : undefined}
+                data-prop={useDefaultEditableBinding ? "eyebrow" : undefined}
+                set:html={eyebrowText}
+              />
+            )
+          }
+
           {headingLines.length > 0 && (
             <h1
               class="hero-image-banner__title"
@@ -113,7 +145,7 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
               {headingLines.map((line, index) => (
                 <span
                   class="hero-image-banner__line"
-                  style={`--enter-index: ${index}`}
+                  style={`--enter-index: ${(eyebrowText ? 1 : 0) + index}`}
                 >
                   <span
                     class="hero-image-banner__line-inner"
@@ -138,6 +170,19 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
           }
 
           {
+            descriptionEn && (
+              <p
+                class="hero-image-banner__description-en"
+                style={`--enter-index: ${descriptionEnEnterIndex}`}
+                data-editable={useDefaultEditableBinding ? "text" : undefined}
+                data-type={useDefaultEditableBinding ? "text" : undefined}
+                data-prop={useDefaultEditableBinding ? "subtextEn" : undefined}
+                set:html={descriptionEn}
+              />
+            )
+          }
+
+          {
             tags.length > 0 && (
               <ul
                 class="hero-image-banner__tags"
@@ -153,36 +198,61 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
           }
 
           {
-            hasCredentials && (
-              <div class="hero-image-banner__credentials">
-                {showUlMark && (
-                  <img
-                    class="hero-image-banner__ul-mark"
-                    src={ulMark}
-                    alt="UL 標誌"
-                    width="44"
-                    height="44"
-                  />
-                )}
-                {isoCertificateLink && (
-                  <a class="hero-image-banner__iso-record" href={isoCertificateLink}>
-                    <strong>ISO 9001:2015</strong>
-                    <span>證書紀錄</span>
-                  </a>
-                )}
-              </div>
-            )
-          }
-
-          {
             hasButtons && (
               <ButtonGroup
                 class="hero-image-banner__actions"
+                style={`--enter-index: ${actionsEnterIndex}`}
                 buttonSections={buttonSections}
                 alignmentHorizontal="start"
                 useDefaultEditableBinding={useDefaultEditableBinding}
                 data-children-prop="buttonSections"
               />
+            )
+          }
+
+          {
+            hasCredentials && (
+              <div class="hero-image-banner__credentials">
+                {showUlMark && (
+                  <a
+                    class="hero-image-banner__credential"
+                    href={certHref}
+                    aria-label="UL Listed"
+                  >
+                    <img
+                      class="hero-image-banner__credential-logo hero-image-banner__credential-logo--ul"
+                      src={ulListedWhite}
+                      alt="UL Listed"
+                      width="88"
+                      height="88"
+                    />
+                  </a>
+                )}
+                {showIqnetMark && (
+                  <a
+                    class="hero-image-banner__credential hero-image-banner__credential--iqnet"
+                    href={certHref}
+                    aria-label="IQNET Recognized Certification"
+                  >
+                    <img
+                      class="hero-image-banner__credential-logo hero-image-banner__credential-logo--iqnet"
+                      src={iqnetMark}
+                      alt="IQNET Recognized Certification"
+                      width="88"
+                      height="88"
+                    />
+                  </a>
+                )}
+                {isoCertificateLink && (
+                  <a
+                    class="hero-image-banner__credential hero-image-banner__credential--iso"
+                    href={certHref}
+                  >
+                    <strong>ISO 9001</strong>
+                    <span>Certified</span>
+                  </a>
+                )}
+              </div>
             )
           }
         </div>
@@ -345,29 +415,42 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
         bottom: 11vh;
         display: flex;
         flex-direction: column;
-        gap: clamp(1.25rem, 2.4vh, 1.85rem);
+        gap: clamp(1rem, 2vh, 1.5rem);
         justify-content: flex-end;
         left: clamp(0.75rem, 3.5vw, 2.75rem);
         margin: 0;
-        max-width: min(40rem, 100%);
+        max-width: min(42rem, 100%);
         padding: clamp(1.5rem, 4vh, 3rem) clamp(1.25rem, 3.5vw, 2.75rem);
         position: absolute;
         right: auto;
         text-align: left;
         top: calc(var(--spacing-nav-height) + 3.5vh);
-        width: min(40rem, calc(100% - 2 * clamp(0.75rem, 3.5vw, 2.75rem)));
+        width: min(42rem, calc(100% - 2 * clamp(0.75rem, 3.5vw, 2.75rem)));
         z-index: var(--layer-2);
+      }
+
+      .hero-image-banner__eyebrow {
+        animation: hero-image-banner-meta-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(120ms + var(--enter-index, 0) * 120ms);
+        color: rgba(255, 255, 255, 0.72);
+        font-family: var(--font-mono, ui-monospace, monospace);
+        font-size: clamp(0.68rem, 0.95vw, 0.78rem);
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        line-height: 1.4;
+        margin: 0;
+        text-transform: uppercase;
       }
 
       .hero-image-banner__title {
         color: #fff !important;
         font-family: var(--font-headings);
-        font-size: clamp(2rem, 4.6vw, 3.75rem);
+        font-size: clamp(1.85rem, 3.8vw, 3rem);
         font-weight: 600;
-        letter-spacing: -0.03em;
-        line-height: 1.05;
+        letter-spacing: 0.01em;
+        line-height: 1.25;
         margin: 0;
-        max-width: 18ch;
+        max-width: 14em;
         text-shadow: none;
         white-space: normal;
       }
@@ -388,14 +471,28 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
       .hero-image-banner__description {
         animation: hero-image-banner-meta-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
         animation-delay: calc(280ms + var(--enter-index, 0) * 120ms);
-        color: rgba(255, 255, 255, 0.78);
-        font-family: var(--font-body);
-        font-size: clamp(0.95rem, 1.35vw, 1.125rem);
-        font-weight: 400;
-        letter-spacing: 0.01em;
-        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.92);
+        font-family: var(--font-space-grotesk, "Space Grotesk"), var(--font-headings);
+        font-size: clamp(1.15rem, 2vw, 1.5rem);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
         margin: 0;
-        max-width: 34ch;
+        max-width: 12ch;
+        text-transform: uppercase;
+      }
+
+      .hero-image-banner__description-en {
+        animation: hero-image-banner-meta-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(320ms + var(--enter-index, 0) * 120ms);
+        color: rgba(255, 255, 255, 0.58);
+        font-family: var(--font-body);
+        font-size: clamp(0.78rem, 1.05vw, 0.9rem);
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        line-height: 1.45;
+        margin: -0.35rem 0 0;
+        max-width: 42ch;
       }
 
       .hero-image-banner__tags {
@@ -423,69 +520,131 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
       }
 
       .hero-image-banner__credentials {
-        align-items: stretch;
+        align-items: center;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.625rem;
+        gap: 0.75rem;
+        margin-top: 0.15rem;
       }
 
-      .hero-image-banner__ul-mark {
-        background: #fff;
-        border-radius: 0.25rem;
-        box-sizing: content-box;
-        height: 2.75rem;
-        padding: 0.375rem;
-        width: 2.75rem;
-      }
-
-      .hero-image-banner__iso-record {
-        background: #fff;
-        border-radius: 0.25rem;
-        color: #111;
+      .hero-image-banner__credential {
+        align-items: center;
+        backdrop-filter: blur(12px);
+        background: rgb(255 255 255 / 0.1);
+        border: 1px solid rgb(255 255 255 / 0.2);
+        border-radius: 0.35rem;
+        color: #fff;
         display: flex;
-        flex-direction: column;
-        font-size: 0.875rem;
-        gap: 0.25rem;
         justify-content: center;
-        line-height: 1.25;
-        padding: 0.375rem 0.75rem;
+        padding: 0.55rem 0.75rem;
         text-decoration: none;
+        transition:
+          background-color 160ms ease,
+          border-color 160ms ease;
+
+        &:hover {
+          background: rgb(255 255 255 / 0.16);
+          border-color: rgb(255 255 255 / 0.35);
+        }
+      }
+
+      .hero-image-banner__credential--iso {
+        flex-direction: column;
+        gap: 0.15rem;
+        justify-content: center;
+        line-height: 1.2;
+        min-height: 3rem;
+
+        strong {
+          color: #fff;
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-size: 0.875rem;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+        }
 
         span {
-          font-size: 0.75rem;
+          color: rgb(255 255 255 / 0.62);
+          font-size: 0.7rem;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
         }
+      }
 
-        &:hover span {
-          text-decoration: underline;
+      .hero-image-banner__credential-logo {
+        display: block;
+        height: auto;
+        object-fit: contain;
+        width: auto;
+      }
+
+      .hero-image-banner__credential--iqnet {
+        background: transparent;
+        border-color: transparent;
+        padding: 0;
+
+        &:hover {
+          background: transparent;
+          border-color: transparent;
+          opacity: 0.88;
         }
+      }
+
+      .hero-image-banner__credential-logo--ul {
+        height: clamp(2.75rem, 4.2vw, 3.5rem);
+        width: clamp(2.75rem, 4.2vw, 3.5rem);
+      }
+
+      .hero-image-banner__credential-logo--iqnet {
+        height: clamp(3.25rem, 5vw, 4.25rem);
+        width: clamp(3.25rem, 5vw, 4.25rem);
       }
 
       .hero-image-banner__actions {
+        align-self: stretch;
         animation: hero-image-banner-meta-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: calc(520ms + var(--enter-index, 0) * 120ms);
-        margin-top: 0.25rem;
-        width: auto;
+        animation-delay: calc(420ms + var(--enter-index, 0) * 120ms);
+        margin-top: 0.35rem !important;
+        max-width: 100%;
+        width: 100%;
       }
 
       .hero-image-banner__actions > .button-group__items {
         gap: var(--spacing-md);
         justify-content: flex-start;
+        width: 100%;
+      }
+
+      .hero-image-banner__actions .button-inner.variant-primary {
+        background-color: #f59e0b;
+        border-color: transparent;
+        color: #111827;
+        font-weight: 600;
+      }
+
+      .hero-image-banner__actions .button-inner.variant-primary:hover,
+      .hero-image-banner__actions .button-inner.variant-primary:focus {
+        background-color: #fbbf24;
+        border-color: transparent;
+        color: #111827;
       }
 
       .hero-image-banner__actions .button-inner.variant-secondary {
-        background-color: rgba(255, 255, 255, 0.12);
-        border-color: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(10px);
+        background-color: rgb(255 255 255 / 0.08);
+        border-color: rgb(255 255 255 / 0.45);
         color: #fff;
       }
 
-      .hero-image-banner__actions .button-inner.variant-secondary:hover {
-        background-color: rgba(255, 255, 255, 0.22);
+      .hero-image-banner__actions .button-inner.variant-secondary:hover,
+      .hero-image-banner__actions .button-inner.variant-secondary:focus {
+        background-color: rgb(255 255 255 / 0.16);
         border-color: #fff;
         color: #fff;
       }
 
       @media (width < 768px) {
-        --mobile-hero-height: clamp(23rem, 68svh, 35rem);
+        --mobile-hero-height: clamp(26rem, 78svh, 40rem);
         align-content: end;
         display: grid;
         min-height: var(--mobile-hero-height);
@@ -513,7 +672,7 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
 
         > .hero-image-banner__copy {
           bottom: auto;
-          gap: 0.8rem;
+          gap: 0.75rem;
           left: auto;
           max-width: none;
           padding: calc(var(--spacing-nav-height) + 1rem) 1.25rem 1.75rem;
@@ -524,24 +683,35 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
         }
 
         .hero-image-banner__title {
-          font-size: clamp(1.75rem, 8vw, 2.35rem);
-          max-width: 14ch;
+          font-size: clamp(1.45rem, 6.2vw, 1.95rem);
+          max-width: 12em;
         }
 
         .hero-image-banner__description {
-          font-size: 0.95rem;
-          max-width: 28ch;
+          font-size: clamp(1.05rem, 4.5vw, 1.25rem);
+          max-width: 12ch;
+        }
+
+        .hero-image-banner__description-en {
+          font-size: 0.78rem;
+          max-width: 34ch;
         }
 
         .hero-image-banner__actions .button-inner {
           font-size: var(--font-size-sm);
           min-height: 2.5rem;
         }
+
+        .hero-image-banner__actions > .button-group__items {
+          flex-wrap: wrap;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
         .hero-image-banner__line-inner,
+        .hero-image-banner__eyebrow,
         .hero-image-banner__description,
+        .hero-image-banner__description-en,
         .hero-image-banner__tags,
         .hero-image-banner__actions {
           animation: none;
