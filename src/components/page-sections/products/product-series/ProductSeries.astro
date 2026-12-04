@@ -267,10 +267,17 @@ const tabs = [
                     <figure>
                       <div class="series-media-frame">
                         <Image
+                          class="series-application-desktop"
                           source={item.image}
                           alt={item.imageAlt || heading}
                           aspectRatio="landscape"
                           sizes="(max-width: 900px) 100vw, 30vw"
+                        />
+                        <Image
+                          class="series-application-mobile"
+                          source={item.image}
+                          alt={item.imageAlt || heading}
+                          sizes="100vw"
                         />
                       </div>
                       <figcaption>{item.caption || "DUMMY 應用場景"}</figcaption>
@@ -670,6 +677,36 @@ const tabs = [
         pointer-events: none;
         user-select: none;
         width: 100%;
+      }
+
+      .series-applications .series-media-frame .series-application-mobile {
+        display: none;
+      }
+
+      @media (width < 768px) {
+        .series-applications .series-media-frame {
+          aspect-ratio: auto;
+          min-height: 0;
+
+          .series-application-desktop {
+            display: none;
+          }
+
+          .series-application-mobile {
+            display: block;
+          }
+
+          .image,
+          .image-inner,
+          picture,
+          img {
+            height: auto;
+          }
+
+          img {
+            object-fit: contain;
+          }
+        }
       }
 
       .series-gallery-image {

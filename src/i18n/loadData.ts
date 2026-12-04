@@ -1,5 +1,6 @@
 import type { Locale } from "./config";
-import { defaultLocale, isLocale } from "./config";
+import { defaultLocale, isLocale, localizedHref, pageKeyFromContentId, parseLocaleId } from "./config";
+import { getCollection } from "astro:content";
 
 import footerEn from "@data/en/footer.json";
 import mainNavEn from "@data/en/mainNav.json";
@@ -77,6 +78,35 @@ export async function getProductsNav(
       }));
 
   return { navData: mapNav(navData as ProductNavItem[]) };
+}
+
+export async function getMobileProductGroups(groups: ProductNavItem[]) {
+  const paths = new Set(groups.map(({ path }) => path));
+  const pages = await getCollection("pages");
+  const catalogByPath = new Map(
+    pages.flatMap(({ id, data }) => {
+      const { locale, rest } = parseLocaleId(id);
+      const path = localizedHref(locale, pageKeyFromContentId(rest));
+      if (!paths.has(path) || path.endsWith("/exoweld/")) return [];
+      const catalog = data.pageSections?.find(
+        (section) => section._component === "page-sections/products/product-catalog"
+      );
+      return catalog && Array.isArray(catalog.items) ? [[path, catalog.items] as const] : [];
+    })
+  );
+
+  return groups.map((group) => {
+    const items = catalogByPath.get(group.path);
+    if (!items) return group;
+    return {
+      ...group,
+      children: items.flatMap((item) =>
+        typeof item.id === "string" && typeof item.title === "string"
+          ? [{ name: item.title, path: `${group.path}#${item.id}`, draft: group.draft, children: [] }]
+          : []
+      ),
+    };
+  });
 }
 
 export function resolveLocale(value?: string | null): Locale {

@@ -485,33 +485,41 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
       }
 
       @media (width < 768px) {
-        min-height: 100dvh;
-
-        > .hero-image-banner__frame {
-          inset: 0;
-        }
+        --mobile-hero-height: clamp(23rem, 68svh, 35rem);
+        align-content: end;
+        display: grid;
+        min-height: var(--mobile-hero-height);
 
         &.is-scroll-mask {
+          height: auto;
+          min-height: var(--mobile-hero-height);
+          position: relative;
+
           > .hero-image-banner__frame {
-            bottom: calc(var(--hero-mask) * 12vh);
-            clip-path: inset(
-              calc(var(--hero-mask) * 2.5vh) calc(var(--hero-mask) * 2.5vw)
-                calc(var(--hero-mask) * 2.5vh) round calc(var(--hero-mask) * 8px)
-            );
-            left: calc(var(--hero-mask) * 2.5vw);
-            right: calc(var(--hero-mask) * 2.5vw);
-            top: calc(var(--hero-mask) * (var(--spacing-nav-height) + 2vh));
+            clip-path: none;
+            inset: 0;
+          }
+
+          .hero-image-banner__frame > .hero-image-banner__media,
+          .hero-image-banner__frame > .hero-image-banner__video {
+            scale: none;
+          }
+
+          > .hero-image-banner__copy {
+            opacity: 1;
+            translate: none;
           }
         }
 
         > .hero-image-banner__copy {
-          bottom: 7vh;
-          gap: 1.1rem;
-          left: 0.75rem;
+          bottom: auto;
+          gap: 0.8rem;
+          left: auto;
           max-width: none;
-          padding: 1rem 0.85rem 1.25rem;
-          right: 0.75rem;
-          top: calc(var(--spacing-nav-height) + 2vh);
+          padding: calc(var(--spacing-nav-height) + 1rem) 1.25rem 1.75rem;
+          position: relative;
+          right: auto;
+          top: auto;
           width: auto;
         }
 
@@ -546,6 +554,10 @@ const tagsEnterIndex = headingLines.length + (description ? 1 : 0);
       margin-top: calc(var(--spacing-nav-height) * -1);
       min-height: 200vh;
       position: relative;
+
+      @media (width < 768px) {
+        min-height: 0;
+      }
     }
   }
 </style>

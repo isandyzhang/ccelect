@@ -9,10 +9,20 @@ class ProductShowcase extends HTMLElement {
     const cadImage = photo.querySelector<HTMLImageElement>("img.product-cad")!;
     const realImage = photo.querySelector<HTMLImageElement>(".product-photo-real img")!;
     const section = this.closest<HTMLElement>(".feature-grid")!;
+    const compactLayout = window.matchMedia("(width < 768px)");
     let scrollFrame = 0;
 
     const measure = () => {
       const outer = section.querySelector<HTMLElement>(":scope > .outer-content");
+      if (compactLayout.matches) {
+        section.removeAttribute("data-showcase-stick");
+        section.style.removeProperty("min-height");
+        section.style.removeProperty("--showcase-p");
+        outer?.style.removeProperty("top");
+        photo.style.removeProperty("--photo-reveal");
+        return;
+      }
+
       const frame = Math.min(this.offsetHeight || window.innerHeight, window.innerHeight);
 
       section.toggleAttribute("data-showcase-stick", frame > 0);

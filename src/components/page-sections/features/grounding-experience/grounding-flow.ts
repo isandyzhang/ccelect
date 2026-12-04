@@ -234,7 +234,7 @@ class GroundingFlow extends HTMLElement {
     const copperImage = this.querySelector<HTMLImageElement>("img.scene-copper")!;
     const canvas = this.querySelector<HTMLCanvasElement>(".copper-canvas")!;
     const button = this.querySelector<HTMLButtonElement>(".playback")!;
-    const callout = this.querySelector<HTMLAnchorElement>(".anno-label")!;
+    const callouts = this.querySelectorAll<HTMLAnchorElement>(".anno-label");
     const section = this.closest<HTMLElement>("section.grounding-experience")!;
     const track = section.querySelector<HTMLElement>(".grounding-track")!;
     const context = canvas.getContext("2d")!;
@@ -242,6 +242,7 @@ class GroundingFlow extends HTMLElement {
     const pixels = new Uint32Array(frameData.data.buffer);
     const events = new AbortController();
     const { signal } = events;
+    const compactLayout = window.matchMedia("(width < 768px)");
     let field: CopperField | undefined;
     let mediaReady = false;
     let visible = false;
@@ -255,7 +256,8 @@ class GroundingFlow extends HTMLElement {
 
     const setVar = (name: string, value: number) => section.style.setProperty(name, String(value));
 
-    const flowing = () => !!field && visible && !paused && !document.hidden && progress > 0.8;
+    const flowing = () =>
+      !!field && visible && !paused && !document.hidden && !compactLayout.matches && progress > 0.8;
 
     const draw = () => {
       if (!field) return;
@@ -309,7 +311,7 @@ class GroundingFlow extends HTMLElement {
 
     const sync = () => {
       stop();
-      button.hidden = !field || progress < 0.8;
+      button.hidden = !field || compactLayout.matches || progress < 0.8;
       button.setAttribute("aria-pressed", String(paused));
       button.setAttribute("aria-label", paused ? "播放動畫" : "暫停動畫");
       if (flowing()) frame = requestAnimationFrame(tick);
@@ -325,7 +327,7 @@ class GroundingFlow extends HTMLElement {
       setVar("--copper-base", remap(value, 0.4, 0.46));
       setVar("--copper-gray", field ? 1 : 1 - copperDraw);
       setVar("--anno-progress", remap(value, 0.82, 0.95));
-      callout.inert = value <= 0.82;
+      callouts.forEach((callout) => (callout.inert = value <= 0.82));
       draw();
       sync();
     };
@@ -338,6 +340,11 @@ class GroundingFlow extends HTMLElement {
     };
 
     const measure = () => {
+      if (compactLayout.matches) {
+        apply(1);
+        return;
+      }
+
       if (!mediaReady) {
         apply(0);
         return;

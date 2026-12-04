@@ -50,6 +50,9 @@ export const experienceText = {
     untranslated: "尚無此語言版本",
     openMenu: "開啟選單",
     closeMenu: "關閉選單",
+    backToMenu: "返回主選單",
+    backToProductCategories: "返回商品分類",
+    productOverview: "查看商品總覽",
   },
   en: {
     search: "Search",
@@ -85,6 +88,9 @@ export const experienceText = {
     untranslated: "Translation unavailable",
     openMenu: "Open navigation menu",
     closeMenu: "Close navigation menu",
+    backToMenu: "Back to main menu",
+    backToProductCategories: "Back to product categories",
+    productOverview: "View all products",
   },
   ja: {
     search: "検索",
@@ -120,5 +126,8 @@ export const experienceText = {
     untranslated: "翻訳はまだありません",
     openMenu: "メニューを開く",
     closeMenu: "メニューを閉じる",
+    backToMenu: "メインメニューに戻る",
+    backToProductCategories: "製品カテゴリに戻る",
+    productOverview: "製品一覧を見る",
   },
 } as const;

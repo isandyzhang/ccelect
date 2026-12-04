@@ -866,6 +866,14 @@ const chapters = [
       aspect-ratio: 16 / 10;
     }
   }
+  @media (width < 768px) {
+    .product-photo :global(.product-photo-real img) {
+      object-fit: cover;
+    }
+    [data-view="video"] .showcase-media {
+      aspect-ratio: 16 / 9;
+    }
+  }
   @media (max-width: 48rem) {
     [data-view="experience"] .showcase-media {
       aspect-ratio: auto;

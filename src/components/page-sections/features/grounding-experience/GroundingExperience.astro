@@ -3,7 +3,9 @@ import { Picture } from "astro:assets";
 import sceneStructures from "@assets/images/ccelect/grounding/scene-structures.jpg";
 import scenePowered from "@assets/images/ccelect/grounding/scene-powered.jpg";
 import sceneCopper from "@assets/images/ccelect/grounding/scene-copper.jpg";
+import weJoint from "@assets/images/ccelect/products/we/photo-hero.jpg";
 import wtJoint from "@assets/images/ccelect/products/wt/photo-joint-closeup.jpg";
+import wxJoint from "@assets/images/ccelect/products/wx/photo-joint-angle.jpg";
 
 interface Props {
   id?: string;
@@ -14,8 +16,48 @@ const sceneWidths = [640, 960, 1280];
 const sceneSizes = "100vw";
 
 // Scene coordinates are relative to the 1280 × 720 artwork.
-const joint = { x: 289, y: 509 };
-const callout = { x: 315, y: 608 };
+const annotations = [
+  {
+    model: "wt",
+    title: "WT T 接",
+    photo: wtJoint,
+    alt: "WT 熱熔接完成的銅導體 T 形接點實拍",
+    x: 289,
+    y: 509,
+    marks: "M 277 500 L 289 509 M 272 513 L 289 509 L 305 506",
+    calloutX: 315,
+    calloutY: 608,
+    leader: "M 289 509 L 315 575 V 608",
+    mobileLeader: "M 289 509 L 320 575 V 720",
+  },
+  {
+    model: "wx",
+    title: "WX 十字熔接",
+    photo: wxJoint,
+    alt: "WX 熱熔接完成的四向銅導體交叉接點實拍",
+    x: 341,
+    y: 497,
+    marks: "M 330 488 Q 336 492 341 497 L 350 510 M 325 501 L 341 497 L 357 493",
+    calloutX: 720,
+    calloutY: 608,
+    leader: "M 341 497 L 700 563 L 720 588 V 608",
+    mobileLeader: "M 341 497 L 930 585 L 960 626 V 720",
+  },
+  {
+    model: "we",
+    title: "WE 直通熔接",
+    photo: weJoint,
+    alt: "WE 熱熔接完成的銅導體直通接點實拍",
+    x: 508,
+    y: 591,
+    marks: "M 494 585 L 522 597",
+    calloutX: 975,
+    calloutY: 118,
+    // Leave a gap where the leader passes behind WX's leader.
+    leader: "M 508 591 L 563 549 M 577 539 L 975 277 V 180",
+    mobileLeader: "M 508 591 L 573 543 M 600 524 L 960 278 V 0",
+  },
+];
 ---
 
 <section
@@ -25,9 +67,7 @@ const callout = { x: 315, y: 608 };
 >
   <div class="grounding-track">
     <div class="grounding-sticky">
-      <grounding-flow
-        style={`--callout-x: ${(callout.x / 1280) * 100}%; --callout-y: ${(callout.y / 720) * 100}%;`}
-      >
+      <grounding-flow>
         <div class="grounding-stage">
           <Picture
             class="scene-structures"
@@ -82,30 +122,36 @@ const callout = { x: 315, y: 608 };
             aria-hidden="true"
             focusable="false"
           >
-            <path
-              class="anno-leader"
-              d={`M ${joint.x} ${joint.y} L ${callout.x} 575 V ${callout.y}`}
-            ></path>
-            <path
-              class="anno-leader anno-leader--mobile"
-              d={`M ${callout.x} ${callout.y} V 720`}
-            ></path>
-            <path
-              class="anno-joint"
-              d="M 277 500 L 289 509 M 272 513 L 289 509 L 305 506"
-            ></path>
-            <circle
-              class="anno-ring"
-              cx={joint.x}
-              cy={joint.y}
-              r="10"
-            ></circle>
-            <circle
-              class="anno-anchor"
-              cx={joint.x}
-              cy={joint.y}
-              r="3"
-            ></circle>
+            {
+              annotations.map(({ x, y, leader, mobileLeader, marks }) => (
+                <g>
+                  <path
+                    class="anno-leader anno-leader--desktop"
+                    d={leader}
+                  />
+                  <path
+                    class="anno-leader anno-leader--mobile"
+                    d={mobileLeader}
+                  />
+                  <path
+                    class="anno-joint"
+                    d={marks}
+                  />
+                  <circle
+                    class="anno-ring"
+                    cx={x}
+                    cy={y}
+                    r="10"
+                  />
+                  <circle
+                    class="anno-anchor"
+                    cx={x}
+                    cy={y}
+                    r="3"
+                  />
+                </g>
+              ))
+            }
           </svg>
           <button
             class="playback"
@@ -128,28 +174,37 @@ const callout = { x: 315, y: 608 };
             >
           </button>
         </div>
-        <a
-          class="anno-label"
-          href="/products/exoweld/w-series/wt/"
-        >
-          <span class="anno-photo">
-            <Picture
-              src={wtJoint}
-              alt="WT 熱熔接完成的銅導體 T 形接點實拍"
-              widths={[144, 288]}
-              sizes="(max-width: 720px) 76px, 128px"
-              formats={["webp"]}
-              width={288}
-              height={288}
-              loading="lazy"
-            />
-          </span>
-          <span class="anno-details">
-            <strong class="anno-text">WT T 接</strong>
-            <span class="anno-description">銅導體對銅導體熱熔接</span>
-            <span class="anno-link">查看產品 <span aria-hidden="true">↗</span></span>
-          </span>
-        </a>
+        <div class="anno-labels">
+          {
+            annotations.map(({ model, title, photo, alt, calloutX, calloutY }) => (
+              <a
+                class:list={["anno-label", `anno-label--${model}`]}
+                href={`/products/exoweld/w-series/${model}/`}
+                style={`--callout-x: ${(calloutX / 1280) * 100}%; --callout-y: ${(calloutY / 720) * 100}%;`}
+              >
+                <span class="anno-photo">
+                  <Picture
+                    src={photo}
+                    alt={alt}
+                    widths={[144, 288]}
+                    sizes="(max-width: 960px) 76px, 128px"
+                    formats={["webp"]}
+                    width={288}
+                    height={288}
+                    loading="lazy"
+                  />
+                </span>
+                <span class="anno-details">
+                  <strong class="anno-text">{title}</strong>
+                  <span class="anno-description">銅導體對銅導體熱熔接</span>
+                  <span class="anno-link">
+                    查看產品 <span aria-hidden="true">↗</span>
+                  </span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
       </grounding-flow>
     </div>
   </div>
@@ -383,12 +438,33 @@ const callout = { x: 315, y: 608 };
   .playback[aria-pressed="true"] .play-icon {
     display: block;
   }
-  @media (max-width: 720px) {
+  @media (width < 768px) {
+    .grounding-track {
+      min-height: 0;
+    }
+    .grounding-sticky {
+      min-height: 0;
+      padding-block: 1.5rem;
+      position: static;
+    }
+  }
+  @media (max-width: 960px) {
     grounding-flow {
       --photo-size: 4.75rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grounding-stage {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+    .anno-leader--desktop {
+      display: none;
     }
     .anno-leader--mobile {
       display: inline;
+    }
+    .anno-labels {
+      display: contents;
     }
     .anno-label {
       position: relative;
@@ -396,7 +472,19 @@ const callout = { x: 315, y: 608 };
       left: auto;
       translate: none;
       width: auto;
-      margin-inline-start: max(0px, calc(var(--callout-x) - 0.5 * var(--photo-size)));
+      grid-row: 3;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
+    .anno-label--we {
+      grid-area: 1 / 2;
+      flex-direction: column-reverse;
+    }
+    .anno-details {
+      border-left: 0;
+      border-top: 2px solid #ff6a60;
+      padding-inline: 0.35rem;
     }
     .playback {
       left: auto;

@@ -10,7 +10,8 @@ import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
 import type { Locale } from "@i18n/config";
 import { defaultLocale } from "@i18n/config";
 import { experienceText } from "@i18n/experience";
-import { getProductsNav } from "@i18n/loadData";
+import { getMobileProductGroups, getProductsNav } from "@i18n/loadData";
+import { maybeAllListingHref } from "../../../utils/productVisibility";
 import type { NavButton } from "../../../types";
 
 const {
@@ -33,6 +34,7 @@ const {
 
 const includeDrafts = Boolean(showAllProducts);
 const { navData: productsNavData } = await getProductsNav(locale, { includeDrafts });
+const mobileProductGroups = await getMobileProductGroups(productsNavData);
 const productsLabel = (experienceText[locale] ?? experienceText[defaultLocale]).products;
 
 function isProductsShowcaseItem(item: { name?: string; path?: string }) {
@@ -49,7 +51,17 @@ const desktopNavData = navData.map((item: { name?: string; path?: string; childr
 
 const mobileNavData = [
   ...navData.map((item: { name?: string; path?: string; children?: unknown[] }) =>
-    isProductsShowcaseItem(item) ? { ...item, children: productsNavData } : item
+    isProductsShowcaseItem(item)
+      ? {
+          ...item,
+          path: maybeAllListingHref(item.path, includeDrafts),
+          children: mobileProductGroups.map((group) => ({
+            ...group,
+            path: maybeAllListingHref(group.path, includeDrafts) ?? group.path,
+          })),
+          productMenu: true,
+        }
+      : item
   ),
   ...buttonSections.map((button: any) => ({
     name: button.text || "Button",

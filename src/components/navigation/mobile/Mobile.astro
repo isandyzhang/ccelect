@@ -21,6 +21,10 @@ const {
 
 const toggleId = `mobile-toggle-${crypto.randomUUID()}`;
 const navInstanceId = crypto.randomUUID();
+const productsItem = navData.find((item) => item.productMenu && item.children?.length);
+const mainPanelId = `mobile-main-${navInstanceId}`;
+const productsPanelId = `mobile-products-${navInstanceId}`;
+const categoryPanelId = (index: number) => `mobile-category-${navInstanceId}-${index}`;
 
 // Check if item is current page
 function isCurrentPage(item) {
@@ -118,9 +122,36 @@ function createNavItemData(item, level, parentGroupId) {
   </div>
 
   <div class="mobile-content">
-    <ul class="mobile-list">
+    <ul
+      id={mainPanelId}
+      class="mobile-list mobile-panel is-active"
+    >
       {
         navData.map((item) => {
+          if (item === productsItem) {
+            return (
+              <li class="nav-item">
+                <a
+                  href={item.path}
+                  class="mobile-products-trigger"
+                  data-mobile-products-trigger
+                  data-mobile-panel-target={productsPanelId}
+                >
+                  {item.name}
+                  <span
+                    class="nav-item-icon"
+                    aria-hidden="true"
+                  >
+                    <Icon
+                      name="chevron-right"
+                      size="none"
+                    />
+                  </span>
+                </a>
+              </li>
+            );
+          }
+
           const itemData = createNavItemData(item, "top");
 
           if (!itemData.hasChildren) {
@@ -335,6 +366,103 @@ function createNavItemData(item, level, parentGroupId) {
         })
       }
     </ul>
+    {
+      productsItem && (
+        <>
+          <section
+            id={productsPanelId}
+            class="mobile-panel mobile-products-panel mobile-categories-panel"
+            aria-hidden="true"
+            inert
+          >
+            <button
+              type="button"
+              class="mobile-products-back"
+              data-mobile-panel-target={mainPanelId}
+            >
+              <span aria-hidden="true">←</span> {messages.backToMenu}
+            </button>
+            <h2>{productsItem.name}</h2>
+            <a
+              class="mobile-products-overview"
+              href={productsItem.path}
+            >
+              {messages.productOverview}
+            </a>
+            <ul class="mobile-category-list">
+              {productsItem.children.map((group, index) => (
+                <li class="nav-item">
+                  <button
+                    type="button"
+                    class="mobile-category-trigger"
+                    aria-controls={categoryPanelId(index)}
+                    aria-expanded="false"
+                    data-mobile-panel-target={categoryPanelId(index)}
+                  >
+                    <span>
+                      {group.name}{" "}
+                      {group.draft && <span class="nav-item-draft-badge">{messages.planned}</span>}
+                    </span>
+                    <span
+                      class="nav-item-icon"
+                      aria-hidden="true"
+                    >
+                      <Icon
+                        name="chevron-right"
+                        size="none"
+                      />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+          {productsItem.children.map((group, index) => (
+            <section
+              id={categoryPanelId(index)}
+              class="mobile-panel mobile-products-panel mobile-category-panel"
+              aria-hidden="true"
+              inert
+            >
+              <button
+                type="button"
+                class="mobile-products-back"
+                data-mobile-panel-target={productsPanelId}
+              >
+                <span aria-hidden="true">←</span> {messages.backToProductCategories}
+              </button>
+              <h2>{group.name}</h2>
+              {!group.draft && (
+                <a
+                  class="mobile-products-overview"
+                  href={group.path}
+                >
+                  {messages.browseAll.replace("{name}", group.name)}
+                </a>
+              )}
+              <ul class="mobile-category-items">
+                {group.children.map((child) => (
+                  <li>
+                    {child.draft ? (
+                      <span>
+                        {child.name} <span class="nav-item-draft-badge">{messages.planned}</span>
+                      </span>
+                    ) : (
+                      <a
+                        href={child.path}
+                        aria-current={isCurrentPage(child) ? "page" : undefined}
+                      >
+                        {child.name}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </>
+      )
+    }
   </div>
 </nav>
 
@@ -386,6 +514,69 @@ function createNavItemData(item, level, parentGroupId) {
       const toggleId = nav.getAttribute("data-toggle-id");
       const toggle = document.getElementById(toggleId);
       const hamburger = document.querySelector(`label[for="${toggleId}"].nav-hamburger`);
+      const mobileContent = nav.querySelector<HTMLElement>(".mobile-content");
+      const mainList = nav.querySelector<HTMLElement>(".mobile-list");
+      const panels = Array.from(nav.querySelectorAll<HTMLElement>(".mobile-panel"));
+      const panelTriggers = Array.from(
+        nav.querySelectorAll<HTMLElement>("[data-mobile-panel-target]")
+      );
+      const productsTrigger = nav.querySelector<HTMLElement>("[data-mobile-products-trigger]");
+      let activePanel = panels.find((panel) => panel.classList.contains("is-active"));
+
+      function showPanel(next: HTMLElement | undefined, moveFocus = true) {
+        if (!mobileContent || !next || next === activePanel) return;
+        const previous = activePanel;
+        activePanel = next;
+
+        for (const panel of panels) {
+          const active = panel === next;
+          panel.classList.toggle("is-active", active);
+          panel.inert = !active;
+          panel.setAttribute("aria-hidden", String(!active));
+        }
+        for (const trigger of panelTriggers) {
+          if (trigger.hasAttribute("aria-expanded")) {
+            trigger.setAttribute(
+              "aria-expanded",
+              String(trigger.dataset.mobilePanelTarget === next.id)
+            );
+          }
+        }
+        mobileContent.scrollTop = 0;
+        if (!moveFocus) return;
+
+        const focusTarget =
+          panelTriggers.find(
+            (trigger) =>
+              next.contains(trigger) && trigger.getAttribute("aria-controls") === previous?.id
+          ) ?? next.querySelector<HTMLElement>(".mobile-products-back");
+        requestAnimationFrame(() => {
+          if (toggle?.checked && activePanel === next) focusTarget?.focus({ preventScroll: true });
+        });
+      }
+
+      if (productsTrigger) {
+        productsTrigger.setAttribute("role", "button");
+        productsTrigger.setAttribute("aria-expanded", "false");
+        productsTrigger.setAttribute(
+          "aria-controls",
+          productsTrigger.dataset.mobilePanelTarget ?? ""
+        );
+        listen(productsTrigger, "keydown", (event) => {
+          if (event.key === " ") {
+            event.preventDefault();
+            productsTrigger.click();
+          }
+        });
+      }
+      for (const trigger of panelTriggers) {
+        listen(trigger, "click", (event) => {
+          const next = panels.find((panel) => panel.id === trigger.dataset.mobilePanelTarget);
+          if (!next) return;
+          event.preventDefault();
+          showPanel(next);
+        });
+      }
 
       // Handle navigation toggle state and accessibility
       function handleNavToggle(isOpen, returnFocus = true) {
@@ -401,6 +592,7 @@ function createNavItemData(item, level, parentGroupId) {
         }
 
         if (isOpen) {
+          showPanel(mainList ?? undefined, false);
           nav.setAttribute("aria-hidden", "false");
           // Force a reflow so the transition always runs from off-canvas.
           void navElement.offsetWidth;
@@ -700,6 +892,129 @@ function createNavItemData(item, level, parentGroupId) {
       .mobile-content {
         flex: 1;
         overflow-y: auto;
+        position: relative;
+      }
+
+      .mobile-panel {
+        transition:
+          opacity 180ms ease,
+          visibility 0s;
+      }
+
+      .mobile-panel:not(.is-active) {
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+        transition-delay: 0s, 180ms;
+        visibility: hidden;
+      }
+
+      .mobile-products-trigger {
+        justify-content: space-between;
+      }
+
+      .nav-item-icon {
+        opacity: 0;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .mobile-products-trigger:hover .nav-item-icon,
+        .mobile-category-trigger:hover .nav-item-icon,
+        .nav-item-trigger:hover .nav-item-icon,
+        .nav-item-split:hover .nav-item-icon {
+          opacity: 1;
+        }
+      }
+
+      .mobile-products-panel {
+        padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+
+        h2 {
+          color: var(--color-text-strong);
+          font-size: 1.625rem;
+          margin: 0.75rem 0 0.5rem;
+        }
+
+        h3 {
+          color: var(--color-text-strong);
+          font-size: 1.125rem;
+          margin: 0;
+        }
+
+        a {
+          color: var(--color-text-strong);
+          display: inline-flex;
+          align-items: center;
+          min-height: 2.75rem;
+          text-decoration: none;
+
+          &:hover,
+          &[aria-current="page"] {
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+          }
+        }
+
+        ul {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+      }
+
+      .mobile-products-back {
+        align-items: center;
+        background: transparent;
+        border: 0;
+        color: var(--color-text-strong);
+        cursor: pointer;
+        display: inline-flex;
+        font: inherit;
+        gap: var(--spacing-xs);
+        min-height: 2.75rem;
+        padding: 0;
+      }
+
+      .mobile-category-trigger {
+        align-items: center;
+        background: transparent;
+        border: 0;
+        color: var(--color-text-strong);
+        cursor: pointer;
+        display: flex;
+        font: inherit;
+        font-size: 1.125rem;
+        font-weight: 600;
+        gap: var(--spacing-sm);
+        justify-content: space-between;
+        min-height: 3.25rem;
+        padding: var(--spacing-sm) 0;
+        text-align: start;
+        width: 100%;
+
+        &:hover {
+          background: var(--color-state-hover);
+        }
+      }
+
+      .mobile-category-list,
+      .mobile-category-items {
+        border-top: 1px solid var(--color-border-subtle);
+        margin-top: var(--spacing-sm);
+      }
+
+      .mobile-category-items > li > span {
+        align-items: center;
+        display: inline-flex;
+        gap: 0.4rem;
+        min-height: 2.75rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mobile-panel {
+          transition: none;
+        }
       }
 
       /* Top-level labels stay large; size eases up on wider phones and tablets. */

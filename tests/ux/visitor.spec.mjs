@@ -192,6 +192,30 @@ test("mobile menu traps focus, closes with Escape and works after navigation", a
   await page.goto("/products/");
   const hamburger = page.locator(".nav-hamburger");
 
+  await hamburger.click();
+  const productsTrigger = page.getByRole("button", { name: "商品櫥窗" });
+  await expect(productsTrigger.locator(".nav-item-icon")).toHaveCSS("opacity", "0");
+  await productsTrigger.click();
+  const productsPanel = page.locator(".mobile-categories-panel");
+  await expect(productsPanel).toHaveCSS("opacity", "1");
+  await expect(page.locator(".mobile-list")).toHaveCSS("opacity", "0");
+  const exoweld = productsPanel.getByRole("button", { name: "Exoweld 熱熔接型錄" });
+  const back = productsPanel.getByRole("button", { name: "返回主選單" });
+  await expect(back).toBeFocused();
+  await expect(productsPanel.getByRole("link", { name: "W 系列" })).toHaveCount(0);
+  await expect(productsPanel.locator(".mobile-category-trigger")).toHaveCount(3);
+  await exoweld.click();
+  const category = page.locator(".mobile-category-panel.is-active");
+  const categoryBack = category.getByRole("button", { name: "返回商品分類" });
+  await expect(categoryBack).toBeFocused();
+  await expect(category.getByRole("link", { name: "W 系列" })).toBeVisible();
+  await categoryBack.click();
+  await expect(exoweld).toBeFocused();
+  await back.click();
+  await expect(productsTrigger).toBeFocused();
+  await expect(productsPanel).toHaveAttribute("inert", "");
+  await page.keyboard.press("Escape");
+
   for (let cycle = 0; cycle < 3; cycle++) {
     await hamburger.click();
     const menu = page.locator(".mobile.is-open");
@@ -204,7 +228,11 @@ test("mobile menu traps focus, closes with Escape and works after navigation", a
     await expect(hamburger).toBeFocused();
     await expect(page.locator(".mobile")).toHaveAttribute("inert", "");
   }
-  await page.locator('main .card a[href="/products/exoweld/w-series/"]').first().click();
+  await hamburger.click();
+  await productsTrigger.click();
+  await exoweld.click();
+  await category.getByRole("link", { name: "W 系列" }).click();
+  await expect(page).toHaveURL(/\/products\/exoweld\/w-series\/$/);
   await hamburger.click();
   await expect(page.locator(".mobile.is-open")).toBeVisible();
   await page.keyboard.press("Escape");
