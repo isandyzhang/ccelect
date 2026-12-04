@@ -2,7 +2,7 @@
   "logoSource": "/images/ccelect/brand/logo-white.png",
   "logoAlternateSource": "/images/ccelect/brand/logo-black.png",
   "logoAlt": "集集電工業",
-  "themeToggle": true,
+  "themeToggle": false,
   "navData": [
     {
       "name": "ホーム",

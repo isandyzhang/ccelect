@@ -33,16 +33,12 @@ pageSections:
       - Suitable for grounding, bonding, and copper splices
       - Confirm final specs with sales
     specifications:
-      - label: Source
-        value: 140828 revised W-G-S-R catalog, p. 19
       - label: Series
         value: W
       - label: Model
         value: WE
       - label: Joint family
         value: Copper conductor joints
-      - label: Status
-        value: Demo
     applicationHeading: Applications
     applicationImages:
       - image: /src/assets/images/ccelect/products/we/photo-mold.jpg

@@ -33,16 +33,12 @@ pageSections:
       - 接地・等電位・銅導体接続工事に適用
       - 正式仕様は営業へ確認
     specifications:
-      - label: 出典
-        value: 140828 改訂 W・G・S・R カタログ p. 19
       - label: シリーズ
         value: W
       - label: 型番
         value: WE
       - label: 接点区分
         value: 銅導体接点
-      - label: 状態
-        value: Demo
     applicationHeading: 施工例
     applicationImages:
       - image: /src/assets/images/ccelect/products/we/photo-mold.jpg

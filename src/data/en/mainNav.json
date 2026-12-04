@@ -2,7 +2,7 @@
   "logoSource": "/images/ccelect/brand/logo-white.png",
   "logoAlternateSource": "/images/ccelect/brand/logo-black.png",
   "logoAlt": "CCElect",
-  "themeToggle": true,
+  "themeToggle": false,
   "navData": [
     {
       "name": "Home",

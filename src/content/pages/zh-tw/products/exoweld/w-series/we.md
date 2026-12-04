@@ -33,16 +33,12 @@ pageSections:
       - 適合接地、等電位與銅導體接續工程
       - 正式規格請洽業務確認
     specifications:
-      - label: 資料來源
-        value: 《140828-修正W-G-S-R系列完整版》第 19 頁
       - label: 系列
         value: W
       - label: 型號
         value: WE
       - label: 接點分類
         value: 銅導體接點
-      - label: 狀態
-        value: Demo
     applicationHeading: 應用示意
     applicationImages:
       - image: /src/assets/images/ccelect/products/we/photo-mold.jpg
