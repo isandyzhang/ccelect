@@ -1,8 +1,17 @@
 ---
 import Image from "@core-elements/image/Image.astro";
-import { defaultLocale, type Locale } from "@i18n/config";
-import { experienceText, localeFromPath } from "@i18n/experience";
 import {
+  defaultLocale,
+  localizedHref,
+  pageKeyFromContentId,
+  parseLocaleId,
+  type Locale,
+} from "@i18n/config";
+import { experienceText, localeFromPath } from "@i18n/experience";
+import { getCollection } from "astro:content";
+import {
+  exoweldListingHref,
+  exoweldSeriesKey,
   getDraftProductPaths,
   getProductLinkVisibility,
   isDraftHref,
@@ -66,6 +75,23 @@ const { families = [], helpHeading = "", helpTiles = [], class: className } = As
 const showAllProducts = isShowAllProductsPath(Astro.url.pathname);
 const isVisible = await getProductLinkVisibility();
 const draftPaths = await getDraftProductPaths();
+const seriesPages = await getCollection("pages", ({ id }) => {
+  const entry = parseLocaleId(id);
+
+  return entry.locale === locale && /^products\/exoweld\/[a-z]-series$/.test(entry.rest);
+});
+const seriesItems = new Map(
+  seriesPages.map(({ id, data }) => {
+    const path = localizedHref(locale, pageKeyFromContentId(parseLocaleId(id).rest));
+    const series = data.pageSections?.find(
+      (block) =>
+        block._component === "page-sections/products/product-series" ||
+        block._component === "page-sections/products/product-catalog"
+    );
+
+    return [path, (series?.items ?? []) as LineupItem[]] as const;
+  })
+);
 const visibleFamilies = showAllProducts
   ? families.map((family) => ({
       ...family,
@@ -90,7 +116,7 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
   </p>
   {
     visibleFamilies.map((family, familyIndex) => {
-      const navItems = showAllProducts
+      const visibleNavItems = showAllProducts
         ? (family.navItems ?? []).map((item) => ({
             ...item,
             draft: isDraftHref(item.href, draftPaths),
@@ -102,6 +128,32 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
             draft: isDraftHref(item.href, draftPaths),
           }))
         : (family.items ?? []).filter((item) => isVisible(item.href));
+      const navItems = visibleNavItems.map((item) => ({
+        ...item,
+        series:
+          family.id === "exoweld" && seriesItems.has(item.href)
+            ? exoweldSeriesKey(item.href)
+            : undefined,
+      }));
+      const seriesGalleries = navItems.flatMap(({ series, href, title }) => {
+        if (!series) return [];
+        const featured = items.filter((item) => exoweldSeriesKey(item.href) === series);
+        const source = (seriesItems.get(href) ?? []).filter(
+          (item) => showAllProducts || isVisible(item.href)
+        );
+        const featuredTitles = new Set(featured.map(({ title }) => title));
+
+        return [
+          {
+            series,
+            title,
+            items: [...featured, ...source.filter(({ title }) => !featuredTitles.has(title))],
+          },
+        ];
+      });
+      const galleries = seriesGalleries.length
+        ? seriesGalleries
+        : [{ series: undefined, title: family.title, items }];
       const TitleTag = familyIndex === 0 ? "h1" : "h2";
       const familyDraft = Boolean(family.draft);
       const catalogHref = family.catalogHref;
@@ -110,6 +162,7 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
         <div
           class="product-lineup__family"
           id={family.id}
+          data-lineup-series={seriesGalleries.length > 0 ? "" : undefined}
         >
           <div class="product-lineup__family-head">
             <div>
@@ -146,7 +199,7 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
               <ul class="product-lineup__chapternav-list">
                 {navItems.map((item) => (
                   <li>
-                    {item.draft ? (
+                    {item.draft && !item.series ? (
                       <span class="product-lineup__chapternav-item product-lineup__chapternav-item--draft">
                         {item.image && (
                           <span class="product-lineup__chapternav-media">
@@ -163,7 +216,15 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
                     ) : (
                       <a
                         class="product-lineup__chapternav-item"
-                        href={item.href}
+                        href={
+                          item.series
+                            ? exoweldListingHref(locale, item.series, showAllProducts)
+                            : item.href
+                        }
+                        data-series-filter={item.series}
+                        aria-controls={
+                          item.series ? `product-lineup-series-${item.series}` : undefined
+                        }
                       >
                         {item.image && (
                           <span class="product-lineup__chapternav-media">
@@ -175,8 +236,10 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
                           </span>
                         )}
                         <span class="product-lineup__chapternav-label">{item.title}</span>
-                        {item.badge && (
-                          <span class="product-lineup__chapternav-badge">{item.badge}</span>
+                        {(item.draft || item.badge) && (
+                          <span class="product-lineup__chapternav-badge">
+                            {item.draft ? copy.planned : item.badge}
+                          </span>
                         )}
                       </a>
                     )}
@@ -186,81 +249,91 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
             </nav>
           )}
 
-          {items.length > 0 && (
-            <div
-              class="product-lineup__gallery"
-              data-lineup-gallery
-            >
+          {galleries
+            .filter(({ items }) => items.length > 0)
+            .map(({ series, title, items }) => (
               <div
-                class="product-lineup__controls"
-                data-lineup-controls
-                hidden
+                class="product-lineup__gallery"
+                data-lineup-gallery
+                data-series-gallery={series}
+                id={series ? `product-lineup-series-${series}` : undefined}
               >
-                <button
-                  type="button"
-                  data-lineup-prev
-                  aria-label={copy.previous}
+                {series && <h2 class="product-lineup__series-title">{title}</h2>}
+                <div
+                  class="product-lineup__controls"
+                  data-lineup-controls
+                  hidden
                 >
-                  <span aria-hidden="true">‹</span>
-                </button>
-                <button
-                  type="button"
-                  data-lineup-next
-                  aria-label={copy.next}
+                  <button
+                    type="button"
+                    data-lineup-prev
+                    aria-label={copy.previous}
+                  >
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-lineup-next
+                    aria-label={copy.next}
+                  >
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </div>
+                <div
+                  class="product-lineup__scroller"
+                  data-lineup-scroller
+                  tabindex="0"
+                  role="region"
+                  aria-label={title}
                 >
-                  <span aria-hidden="true">›</span>
-                </button>
-              </div>
-              <div
-                class="product-lineup__scroller"
-                data-lineup-scroller
-                tabindex="0"
-                role="region"
-                aria-label={family.title}
-              >
-                <ul class="product-lineup__track">
-                  {items.map((item) => (
-                    <li class:list={["product-lineup__card", item.draft && "product-lineup__card--draft"]}>
-                      <div class="product-lineup__card-inner">
-                        {item.image && (
-                          <div class="product-lineup__card-media">
-                            <Image
-                              source={item.image}
-                              alt={item.imageAlt || item.title}
-                              sizes="(max-width: 40rem) 90vw, (max-width: 56rem) 45vw, 25rem"
-                            />
-                          </div>
-                        )}
-                        <h3 class="product-lineup__card-title">
-                          {item.title}
-                          {item.draft ? (
-                            <span class="product-lineup__draft-badge">{copy.planned}</span>
-                          ) : null}
-                        </h3>
-                        {item.description && (
-                          <p class="product-lineup__card-copy">{item.description}</p>
-                        )}
-                        <div class="product-lineup__card-ctas">
-                          {item.draft ? (
-                            <span class="product-lineup__card-primary product-lineup__card-primary--draft">
-                              {copy.planned}
-                            </span>
-                          ) : (
-                            <a
-                              class="product-lineup__card-primary"
-                              href={item.href}
-                            >
-                              {item.ctaText || copy.learnMore}
-                            </a>
+                  <ul class="product-lineup__track">
+                    {items.map((item) => (
+                      <li
+                        class:list={[
+                          "product-lineup__card",
+                          item.draft && "product-lineup__card--draft",
+                        ]}
+                      >
+                        <div class="product-lineup__card-inner">
+                          {item.image && (
+                            <div class="product-lineup__card-media">
+                              <Image
+                                source={item.image}
+                                alt={item.imageAlt || item.title}
+                                sizes="(max-width: 40rem) 90vw, (max-width: 56rem) 45vw, 25rem"
+                              />
+                            </div>
                           )}
+                          <h3 class="product-lineup__card-title">
+                            {item.title}
+                            {item.draft ? (
+                              <span class="product-lineup__draft-badge">{copy.planned}</span>
+                            ) : null}
+                          </h3>
+                          {item.description && (
+                            <p class="product-lineup__card-copy">{item.description}</p>
+                          )}
+                          <div class="product-lineup__card-ctas">
+                            {item.draft ? (
+                              <span class="product-lineup__card-primary product-lineup__card-primary--draft">
+                                {copy.planned}
+                              </span>
+                            ) : (
+                              <a
+                                class="product-lineup__card-primary"
+                                href={item.href}
+                              >
+                                {item.ctaText || copy.learnMore}
+                              </a>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-          )}
+            ))}
         </div>
       );
     })
@@ -293,6 +366,51 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
     const galleries = document.querySelectorAll<HTMLElement>("[data-lineup-gallery]");
     const observers: ResizeObserver[] = [];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    for (const family of document.querySelectorAll<HTMLElement>("[data-lineup-series]")) {
+      const filters = Array.from(
+        family.querySelectorAll<HTMLAnchorElement>("[data-series-filter]")
+      );
+      const panels = Array.from(family.querySelectorAll<HTMLElement>("[data-series-gallery]"));
+      const available = new Set(panels.map((panel) => panel.dataset.seriesGallery));
+      const fallback = panels[0]?.dataset.seriesGallery;
+
+      if (!fallback) continue;
+
+      const select = () => {
+        const requested = new URL(window.location.href).searchParams.get("series") ?? "";
+        const active = available.has(requested) ? requested : fallback;
+
+        for (const panel of panels) panel.hidden = panel.dataset.seriesGallery !== active;
+        for (const filter of filters) {
+          if (filter.dataset.seriesFilter === active) filter.setAttribute("aria-current", "true");
+          else filter.removeAttribute("aria-current");
+        }
+      };
+
+      for (const filter of filters) {
+        filter.addEventListener(
+          "click",
+          (event) => {
+            if (
+              event.button !== 0 ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            event.preventDefault();
+            history.replaceState(history.state, "", filter.href);
+            select();
+          },
+          { signal }
+        );
+      }
+
+      window.addEventListener("popstate", select, { signal });
+      select();
+    }
 
     for (const gallery of galleries) {
       const scroller = gallery.querySelector<HTMLElement>("[data-lineup-scroller]");
@@ -450,6 +568,23 @@ const demoSwitchLabel = showAllProducts ? copy.viewPublicProducts : copy.viewAll
       margin: 0 auto 1.25rem;
       max-width: 85rem;
       padding-inline: var(--lineup-gutter);
+    }
+
+    .product-lineup__gallery[hidden] {
+      display: none;
+    }
+
+    .product-lineup__series-title {
+      color: var(--lineup-ink);
+      font-size: clamp(1.125rem, 2vw, 1.5rem);
+      margin: 0 0 0.875rem;
+      padding-inline: var(--lineup-gutter);
+    }
+
+    .product-lineup__chapternav-item[aria-current="true"] .product-lineup__chapternav-label {
+      color: var(--lineup-link);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
     }
 
     .product-lineup__demo-switch a {

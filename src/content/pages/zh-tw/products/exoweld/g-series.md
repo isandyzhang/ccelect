@@ -64,46 +64,46 @@ pageSections:
       - id: gee
         category: Exoweld ／ G 系列
         title: GEE
-        description: GEE 接點型號。實際熔模與導體規格請洽業務。
+        description: 接地棒對線直通
         image: /src/assets/images/ccelect/products/gee/cutout.png
         imageAlt: GEE (AI product illustration)
         specifications:
           - GEE
-        href: /contact/
+        href: /products/exoweld/g-series/gee/
       - id: get
         category: Exoweld ／ G 系列
         title: GET
-        description: GET 接點型號。實際熔模與導體規格請洽業務。
+        description: 接地棒對線 T 接
         image: /src/assets/images/ccelect/products/get/cutout.png
         imageAlt: GET (AI product illustration)
         specifications:
           - GET
-        href: /contact/
+        href: /products/exoweld/g-series/get/
       - id: gst
         category: Exoweld ／ G 系列
         title: GST
-        description: GST 接點型號。實際熔模與導體規格請洽業務。
+        description: 接地棒對線斜 T 接
         image: /src/assets/images/ccelect/products/gst/cutout.png
         imageAlt: GST (AI product illustration)
         specifications:
           - GST
-        href: /contact/
+        href: /products/exoweld/g-series/gst/
       - id: gey
         category: Exoweld ／ G 系列
         title: GEY
-        description: GEY 接點型號。實際熔模與導體規格請洽業務。
+        description: 接地棒對線 Y 接
         image: /src/assets/images/ccelect/products/gey/cutout.png
         imageAlt: GEY (AI product illustration)
         specifications:
           - GEY
-        href: /contact/
+        href: /products/exoweld/g-series/gey/
       - id: gep
         category: Exoweld ／ G 系列
         title: GEP
-        description: GEP 接點型號。實際熔模與導體規格請洽業務。
+        description: 接地棒對線平行接
         image: /src/assets/images/ccelect/products/gep/cutout.png
         imageAlt: GEP (AI product illustration)
         specifications:
           - GEP
-        href: /contact/
+        href: /products/exoweld/g-series/gep/
 ---

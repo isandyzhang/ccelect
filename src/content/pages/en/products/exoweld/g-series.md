@@ -64,46 +64,46 @@ pageSections:
       - id: gee
         category: Exoweld / G series
         title: GEE
-        description: GEE wire-to-ground-rod joint model. Confirm mold and conductor specs with sales.
+        description: Ground rod to wire end/run
         image: /src/assets/images/ccelect/products/gee/cutout.png
         imageAlt: GEE (AI product illustration)
         specifications:
           - GEE
-        href: /en/contact/
+        href: /en/products/exoweld/g-series/gee/
       - id: get
         category: Exoweld / G series
         title: GET
-        description: GET wire-to-ground-rod joint model. Confirm mold and conductor specs with sales.
+        description: Ground rod to wire T
         image: /src/assets/images/ccelect/products/get/cutout.png
         imageAlt: GET (AI product illustration)
         specifications:
           - GET
-        href: /en/contact/
+        href: /en/products/exoweld/g-series/get/
       - id: gst
         category: Exoweld / G series
         title: GST
-        description: GST wire-to-ground-rod joint model. Confirm mold and conductor specs with sales.
+        description: Ground rod to wire angled T
         image: /src/assets/images/ccelect/products/gst/cutout.png
         imageAlt: GST (AI product illustration)
         specifications:
           - GST
-        href: /en/contact/
+        href: /en/products/exoweld/g-series/gst/
       - id: gey
         category: Exoweld / G series
         title: GEY
-        description: GEY wire-to-ground-rod joint model. Confirm mold and conductor specs with sales.
+        description: Ground rod to wire Y
         image: /src/assets/images/ccelect/products/gey/cutout.png
         imageAlt: GEY (AI product illustration)
         specifications:
           - GEY
-        href: /en/contact/
+        href: /en/products/exoweld/g-series/gey/
       - id: gep
         category: Exoweld / G series
         title: GEP
-        description: GEP wire-to-ground-rod joint model. Confirm mold and conductor specs with sales.
+        description: Ground rod to wire parallel
         image: /src/assets/images/ccelect/products/gep/cutout.png
         imageAlt: GEP (AI product illustration)
         specifications:
           - GEP
-        href: /en/contact/
+        href: /en/products/exoweld/g-series/gep/
 ---

@@ -1,6 +1,5 @@
 ---
 import catalog from "@data/exoweld/mold-options.json";
-import usWireSizes from "@data/exoweld/us-wire-sizes.json";
 import { localeFromPath } from "@i18n/experience";
 import Image from "@core-elements/image/Image.astro";
 
@@ -25,11 +24,8 @@ const translations = {
     copied: "已複製型號",
     failed: "無法自動複製，請選取型號文字複製。",
     diagram: `${product} 導體 A、B 位置示意圖`,
-    units: "單位制",
-    conversion:
-      "Metric 使用 mm²；Imperial 顯示標稱截面積最接近的 AWG／kcmil，括號為原公制規格。僅供尺寸參考，不代表美規導體可直接使用此模具。",
     download: "下載全部組合 CSV",
-    downloadNote: "示範檔案：包含全部 20 組有效規格與兩種單位。",
+    downloadNote: "資料來源：《140828-修正W-G-S-R系列完整版》WE，公制 mm²。",
   },
   en: {
     title: "Mold type selector",
@@ -45,11 +41,8 @@ const translations = {
     copied: "Mold type copied",
     failed: "Unable to copy automatically. Select and copy the mold type text.",
     diagram: `${product} conductor A and B diagram`,
-    units: "Unit system",
-    conversion:
-      "Metric uses mm². Imperial shows the closest nominal AWG/kcmil area; parentheses retain the original metric size. Reference only; mold compatibility with US conductors is not confirmed.",
     download: "Download all combinations CSV",
-    downloadNote: "Demo file: all 20 valid combinations in both units.",
+    downloadNote: "Source: 140828 revised W–G–S–R catalog, WE (mm²).",
   },
   ja: {
     title: "モールド型番選択",
@@ -64,11 +57,8 @@ const translations = {
     copied: "型番をコピーしました",
     failed: "自動コピーできません。型番のテキストを選択してコピーしてください。",
     diagram: `${product} 導体 A・B の位置図`,
-    units: "単位系",
-    conversion:
-      "Metric は mm²、Imperial は公称断面積が最も近い AWG／kcmil を表示します。括弧内は元の公制サイズです。参考値であり、米国規格導体とモールドの適合を保証するものではありません。",
     download: "全組み合わせ CSV をダウンロード",
-    downloadNote: "サンプルファイル：全20組の有効な規格を両方の単位で収録。",
+    downloadNote: "出典：140828 改訂 W・G・S・R カタログ、WE（mm²）。",
   },
 };
 const text = translations[locale];
@@ -108,40 +98,10 @@ const sizes = config
           />
         </figure>
         <div class="mold-selector-controls">
-          <div
-            class="unit-switch"
-            role="group"
-            aria-label={text.units}
-          >
-            <button
-              type="button"
-              data-unit="metric"
-              aria-pressed="true"
-            >
-              Metric
-            </button>
-            <button
-              type="button"
-              data-unit="imperial"
-              aria-pressed="false"
-            >
-              Imperial
-            </button>
-          </div>
-          <p class="conversion-note">
-            {text.conversion}{" "}
-            <a
-              href={usWireSizes.source}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Southwire
-            </a>
-          </p>
           <div class="mold-selector-fields">
             <label for={`${id}-a`}>
               <span>
-                {text.a} <small data-unit-label>mm²</small>
+                {text.a} <small>mm²</small>
               </span>
               <select
                 id={`${id}-a`}
@@ -155,7 +115,7 @@ const sizes = config
             </label>
             <label for={`${id}-b`}>
               <span>
-                {text.b} <small data-unit-label>mm²</small>
+                {text.b} <small>mm²</small>
               </span>
               <select
                 id={`${id}-b`}
@@ -196,7 +156,7 @@ const sizes = config
           <div class="mold-selector-download">
             <a
               href="/downloads/we-mold-combinations-demo.csv"
-              download="WE-all-combinations-demo.csv"
+              download="WE-mold-combinations-mm2.csv"
             >
               {text.download}
             </a>
@@ -210,7 +170,6 @@ const sizes = config
 
 <script>
   import { onPageLoad } from "@component-utils/onPageLoad";
-  import usWireSizes from "@data/exoweld/us-wire-sizes.json";
 
   interface MoldOption {
     a: string;
@@ -228,38 +187,6 @@ const sizes = config
       const copy = root.querySelector<HTMLButtonElement>("[data-copy-model]");
       const status = root.querySelector<HTMLElement>("[data-selector-status]");
       if (!a || !b || !model || !copy || !status) return;
-      const unitButtons = root.querySelectorAll<HTMLButtonElement>("[data-unit]");
-      let unit: "metric" | "imperial" = "metric";
-      // Compare nominal areas, retaining original metric keys and mold numbers.
-      const formatSize = (value: string) => {
-        if (unit === "metric") return `${value} mm²`;
-        const closest = usWireSizes.sizes.reduce((best, size) =>
-          Math.abs(size.areaMm2 - Number(value)) < Math.abs(best.areaMm2 - Number(value))
-            ? size
-            : best
-        );
-        return `≈ ${closest.label} (${value} mm²)`;
-      };
-      const renderUnit = () => {
-        [a, b].forEach((select) => {
-          Array.from(select.options).forEach((option) => {
-            if (option.value) option.textContent = formatSize(option.value);
-          });
-        });
-        root.querySelectorAll<HTMLElement>("[data-unit-label]").forEach((label) => {
-          label.textContent = unit === "metric" ? "mm²" : "AWG / kcmil";
-        });
-        unitButtons.forEach((button) =>
-          button.setAttribute("aria-pressed", String(button.dataset.unit === unit))
-        );
-      };
-      unitButtons.forEach((button) =>
-        button.addEventListener("click", () => {
-          unit = button.dataset.unit === "imperial" ? "imperial" : "metric";
-          renderUnit();
-        })
-      );
-
       const updateModel = () => {
         const match = options.find((option) => option.a === a.value && option.b === b.value);
         model.value = match?.model || "";
@@ -273,7 +200,7 @@ const sizes = config
           ...new Set(options.filter((option) => option.a === a.value).map((option) => option.b)),
         ].sort((left, right) => Number(left) - Number(right));
         b.replaceChildren(new Option(a.value ? root.dataset.choose : root.dataset.chooseA, ""));
-        sizes.forEach((size) => b.add(new Option(formatSize(size), size)));
+        sizes.forEach((size) => b.add(new Option(`${size} mm²`, size)));
         b.disabled = !a.value;
         b.value = sizes.includes(previous) ? previous : "";
         updateModel();
@@ -337,27 +264,6 @@ const sizes = config
   .mold-selector-controls {
     min-width: 0;
   }
-  .unit-switch {
-    display: inline-flex;
-    gap: 0.25rem;
-    padding: 0.35rem;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    max-width: 100%;
-  }
-  .unit-switch button {
-    background: transparent;
-    color: var(--color-text-strong);
-    border-radius: 999px;
-    min-height: 2.25rem;
-    padding: 0.35rem 1.25rem;
-  }
-  .unit-switch button[aria-pressed="true"] {
-    background: #c82032;
-    color: #fff;
-  }
-  .conversion-note,
   .mold-selector-download p {
     color: var(--color-text-muted);
     font-size: 0.875rem;

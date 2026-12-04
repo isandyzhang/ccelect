@@ -28,6 +28,8 @@ pageSections:
       - Suitable for grounding, bonding, and copper splices
       - Confirm final specs with sales
     specifications:
+      - label: Source
+        value: 140828 revised W-G-S-R catalog, p. 31
       - label: Series
         value: W
       - label: Model

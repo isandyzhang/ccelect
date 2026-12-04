@@ -32,6 +32,8 @@ pageSections:
       - 適合接地、等電位與銅導體接續工程
       - 正式規格請洽業務確認
     specifications:
+      - label: 資料來源
+        value: 《140828-修正W-G-S-R系列完整版》第 23-24 頁
       - label: 系列
         value: W
       - label: 型號

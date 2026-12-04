@@ -28,6 +28,8 @@ pageSections:
       - 接地・等電位・銅導体接続工事に適用
       - 正式仕様は営業へ確認
     specifications:
+      - label: 出典
+        value: 140828 改訂 W・G・S・R カタログ p. 27-29
       - label: シリーズ
         value: W
       - label: 型番

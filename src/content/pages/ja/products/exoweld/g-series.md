@@ -64,46 +64,46 @@ pageSections:
       - id: gee
         category: Exoweld ／ G シリーズ
         title: GEE
-        description: GEE 接点型番。溶模と導体仕様は営業へご確認ください。
+        description: 接地棒と導体の直線接続
         image: /src/assets/images/ccelect/products/gee/cutout.png
         imageAlt: GEE (AI product illustration)
         specifications:
           - GEE
-        href: /ja/contact/
+        href: /ja/products/exoweld/g-series/gee/
       - id: get
         category: Exoweld ／ G シリーズ
         title: GET
-        description: GET 接点型番。溶模と導体仕様は営業へご確認ください。
+        description: 接地棒と導体の T 字接続
         image: /src/assets/images/ccelect/products/get/cutout.png
         imageAlt: GET (AI product illustration)
         specifications:
           - GET
-        href: /ja/contact/
+        href: /ja/products/exoweld/g-series/get/
       - id: gst
         category: Exoweld ／ G シリーズ
         title: GST
-        description: GST 接点型番。溶模と導体仕様は営業へご確認ください。
+        description: 接地棒と導体の斜め T 字接続
         image: /src/assets/images/ccelect/products/gst/cutout.png
         imageAlt: GST (AI product illustration)
         specifications:
           - GST
-        href: /ja/contact/
+        href: /ja/products/exoweld/g-series/gst/
       - id: gey
         category: Exoweld ／ G シリーズ
         title: GEY
-        description: GEY 接点型番。溶模と導体仕様は営業へご確認ください。
+        description: 接地棒と導体の Y 字接続
         image: /src/assets/images/ccelect/products/gey/cutout.png
         imageAlt: GEY (AI product illustration)
         specifications:
           - GEY
-        href: /ja/contact/
+        href: /ja/products/exoweld/g-series/gey/
       - id: gep
         category: Exoweld ／ G シリーズ
         title: GEP
-        description: GEP 接点型番。溶模と導体仕様は営業へご確認ください。
+        description: 接地棒と導体の平行接続
         image: /src/assets/images/ccelect/products/gep/cutout.png
         imageAlt: GEP (AI product illustration)
         specifications:
           - GEP
-        href: /ja/contact/
+        href: /ja/products/exoweld/g-series/gep/
 ---

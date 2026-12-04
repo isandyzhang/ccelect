@@ -67,9 +67,6 @@ const regionLabel = label || copy.products;
                   ]}
                 >
                   {column.name}
-                  {columnDraft ? (
-                    <span class="products-mega-menu__draft-badge">{copy.planned}</span>
-                  ) : null}
                 </p>
               )}
               <ul class="products-mega-menu__list">
@@ -80,9 +77,11 @@ const regionLabel = label || copy.products;
                       return (
                         <li>
                           {childDraft ? (
-                            <span class="products-mega-menu__link products-mega-menu__link--draft">
+                            <span
+                              class="products-mega-menu__link products-mega-menu__link--draft"
+                              title={copy.planned}
+                            >
                               <span class="products-mega-menu__link-name">{child.name}</span>
-                              <span class="products-mega-menu__draft-badge">{copy.planned}</span>
                             </span>
                           ) : (
                             <a
@@ -100,9 +99,11 @@ const regionLabel = label || copy.products;
                     })
                   : columnDraft ? (
                       <li>
-                        <span class="products-mega-menu__link products-mega-menu__link--draft products-mega-menu__link--browse">
+                        <span
+                          class="products-mega-menu__link products-mega-menu__link--draft products-mega-menu__link--browse"
+                          title={copy.planned}
+                        >
                           {browseLabel}
-                          <span class="products-mega-menu__draft-badge">{copy.planned}</span>
                         </span>
                       </li>
                     ) : (
@@ -276,15 +277,6 @@ const regionLabel = label || copy.products;
     .products-mega-menu__link--draft {
       color: color-mix(in srgb, var(--color-text-strong, #1d1d1f) 48%, transparent);
       cursor: default;
-    }
-
-    .products-mega-menu__draft-badge {
-      color: #bf4800;
-      font-size: 0.75em;
-      font-weight: 500;
-      letter-spacing: 0;
-      margin-inline-start: 0.4em;
-      white-space: nowrap;
     }
 
     /* ~Apple medium desktop: tighten band, keep 5 cols if possible */

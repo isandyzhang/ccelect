@@ -9,7 +9,11 @@ import {
 } from "@i18n/config";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { isPublished } from "../utils/published";
-import { isProductAllListingKey } from "../utils/productVisibility";
+import {
+  exoweldListingHref,
+  exoweldSeriesKey,
+  isProductAllListingKey,
+} from "../utils/productVisibility";
 
 export interface Props {
   page: CollectionEntry<"pages">;
@@ -59,16 +63,15 @@ export async function getStaticPaths() {
     });
 }
 
-const {
-  page,
-  locale = defaultLocale,
-  pageKey = "",
-  showAllProducts = false,
-} = Astro.props;
+const { page, locale = defaultLocale, pageKey = "", showAllProducts = false } = Astro.props;
+if (/^products\/exoweld\/(?:[a-z]-series|all)$/.test(pageKey) || pageKey === "products/exoweld") {
+  return Astro.redirect(
+    exoweldListingHref(locale, exoweldSeriesKey(pageKey), showAllProducts || page.data.draft),
+    301
+  );
+}
 const { Content } = await render(page);
-const frontmatter = showAllProducts
-  ? { ...page.data, noindex: true }
-  : page.data;
+const frontmatter = showAllProducts ? { ...page.data, noindex: true } : page.data;
 ---
 
 <Page

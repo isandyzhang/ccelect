@@ -84,6 +84,9 @@ export default defineConfig({
     }),
     sitemap({
       filter: (page) => {
+        if (/\/products\/exoweld(?:\/(?:[a-z]-series|all))?\/?$/.test(new URL(page).pathname)) {
+          return false;
+        }
         if (page.endsWith("/404") || page.endsWith("/404.html")) {
           return false;
         }
