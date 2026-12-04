@@ -1,5 +1,11 @@
 import type { Locale } from "./config";
-import { defaultLocale, isLocale, localizedHref, pageKeyFromContentId, parseLocaleId } from "./config";
+import {
+  defaultLocale,
+  isLocale,
+  localizedHref,
+  pageKeyFromContentId,
+  parseLocaleId,
+} from "./config";
 import { getCollection } from "astro:content";
 
 import footerEn from "@data/en/footer.json";
@@ -15,7 +21,12 @@ import seoZh from "@data/zh-tw/seo.json";
 import productsNavEn from "@data/en/productsNav.json";
 import productsNavJa from "@data/ja/productsNav.json";
 import siteConfig from "@data/site.json";
-import { getProductLinkVisibility } from "../utils/productVisibility";
+import {
+  exoweldListingHref,
+  exoweldSeriesKey,
+  getProductLinkVisibility,
+  normalizeProductPath,
+} from "../utils/productVisibility";
 
 const seoMap = {
   "zh-tw": seoZh,
@@ -71,11 +82,19 @@ export async function getProductsNav(
   const mapNav = (items: ProductNavItem[]): ProductNavItem[] =>
     items
       .filter(({ path }) => includeDrafts || isVisible(path))
-      .map((item) => ({
-        ...item,
-        draft: !isVisible(item.path),
-        children: mapNav(item.children ?? []),
-      }));
+      .map((item) => {
+        const draft = !isVisible(item.path);
+        const series = exoweldSeriesKey(item.path);
+        const overview =
+          normalizeProductPath(item.path) === localizedHref(locale, "products/exoweld");
+
+        return {
+          ...item,
+          path: !draft && (series || overview) ? exoweldListingHref(locale, series) : item.path,
+          draft,
+          children: mapNav(item.children ?? []),
+        };
+      });
 
   return { navData: mapNav(navData as ProductNavItem[]) };
 }
@@ -102,7 +121,14 @@ export async function getMobileProductGroups(groups: ProductNavItem[]) {
       ...group,
       children: items.flatMap((item) =>
         typeof item.id === "string" && typeof item.title === "string"
-          ? [{ name: item.title, path: `${group.path}#${item.id}`, draft: group.draft, children: [] }]
+          ? [
+              {
+                name: item.title,
+                path: `${group.path}#${item.id}`,
+                draft: group.draft,
+                children: [],
+              },
+            ]
           : []
       ),
     };

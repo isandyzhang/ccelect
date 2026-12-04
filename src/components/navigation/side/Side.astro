@@ -1,8 +1,6 @@
 ---
 import Icon from "@core-elements/icon/Icon.astro";
 import { itemHasSplitNavLink } from "@component-utils/navSplitLink";
-import { defaultLocale } from "@i18n/config";
-import { experienceText, localeFromPath } from "@i18n/experience";
 
 const {
   navData = [],
@@ -12,9 +10,6 @@ const {
   _component,
   ...htmlAttributes
 } = Astro.props;
-
-const locale = localeFromPath(Astro.url.pathname);
-const copy = experienceText[locale] ?? experienceText[defaultLocale];
 
 // Generate a unique ID for this navigation instance to scope radio buttons
 const navInstanceId = crypto.randomUUID();
@@ -106,7 +101,6 @@ function navFullName(item) {
                   <span class="nav-item-label">
                     {item.name}
                     {item.hint ? <span class="nav-item-hint">{item.hint}</span> : null}
-                    {item.draft ? <span class="nav-item-draft-badge">{copy.planned}</span> : null}
                   </span>
                   <span class="nav-item-icon">
                     <Icon
@@ -191,9 +185,6 @@ function navFullName(item) {
                                 {child.hint ? (
                                   <span class="nav-item-hint">{child.hint}</span>
                                 ) : null}
-                                {child.draft ? (
-                                  <span class="nav-item-draft-badge">{copy.planned}</span>
-                                ) : null}
                               </span>
                               <span class="nav-item-icon">
                                 <Icon
@@ -230,7 +221,6 @@ function navFullName(item) {
                                             {grandChild.hint ? (
                                               <span class="nav-item-hint">{grandChild.hint}</span>
                                             ) : null}
-                                            <span class="nav-item-draft-badge">{copy.planned}</span>
                                           </span>
                                         </span>
                                       ) : (
@@ -271,7 +261,6 @@ function navFullName(item) {
                                 {child.hint ? (
                                   <span class="nav-item-hint">{child.hint}</span>
                                 ) : null}
-                                <span class="nav-item-draft-badge">{copy.planned}</span>
                               </span>
                             </span>
                           ) : (
@@ -307,7 +296,6 @@ function navFullName(item) {
                   <span class="nav-item-label">
                     {item.name}
                     {item.hint ? <span class="nav-item-hint">{item.hint}</span> : null}
-                    <span class="nav-item-draft-badge">{copy.planned}</span>
                   </span>
                 </span>
               ) : (
@@ -472,13 +460,6 @@ function navFullName(item) {
           background-color: transparent;
           color: color-mix(in srgb, var(--color-text-strong) 52%, transparent);
         }
-      }
-
-      .nav-item-draft-badge {
-        color: #bf4800;
-        font-size: 0.75em;
-        font-weight: 500;
-        margin-inline-start: 0.35em;
       }
 
       .nav-item > .nav-item-trigger:not(.nav-item-toggle-btn) {

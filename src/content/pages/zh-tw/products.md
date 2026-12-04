@@ -20,7 +20,7 @@ pageSections:
             image: /images/ccelect/products/we/diagram.svg
             href: /products/exoweld/w-series/
           - title: G 系列
-            image: /src/assets/images/ccelect/products/gee/diagram.jpg
+            image: /src/assets/images/ccelect/products/gee/diagram-140828.png
             href: /products/exoweld/g-series/
           - title: S 系列
             image: /src/assets/images/ccelect/products/shea/diagram.jpg

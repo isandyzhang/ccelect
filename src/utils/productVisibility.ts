@@ -1,5 +1,15 @@
 import { getCollection } from "astro:content";
-import { localizedHref, pageKeyFromContentId, parseLocaleId } from "@i18n/config";
+import { localizedHref, pageKeyFromContentId, parseLocaleId, type Locale } from "@i18n/config";
+
+export function exoweldSeriesKey(path?: string): string | undefined {
+  return path?.match(/(?:^|\/)products\/exoweld\/([a-z])-series(?:\/|$)/)?.[1];
+}
+
+export function exoweldListingHref(locale: Locale, series?: string, showAll = false): string {
+  const path = localizedHref(locale, showAll ? "products/all" : "products");
+
+  return series ? `${path}?series=${encodeURIComponent(series)}` : `${path}#exoweld`;
+}
 
 /** Listing pages that get a twin `/all` demo route. */
 export const PRODUCT_ALL_LISTING_KEYS = ["products", "products/exoweld"] as const;
@@ -38,14 +48,19 @@ export function toPublicProductsHref(pathname: string): string {
 }
 
 /** Rewrite published listing links so `/all` demos stay in complete mode. */
-export function maybeAllListingHref(href: string | undefined, showAll: boolean): string | undefined {
+export function maybeAllListingHref(
+  href: string | undefined,
+  showAll: boolean
+): string | undefined {
   if (!href || !showAll) return href;
 
   const path = normalizeProductPath(href);
   if (!path) return href;
 
   if (/(?:^|\/)products\/$/.test(path) || /(?:^|\/)products\/exoweld\/$/.test(path)) {
-    return toAllProductsHref(path);
+    const suffix = href.match(/[?#].*$/)?.[0] ?? "";
+
+    return toAllProductsHref(path) + suffix;
   }
 
   return href;

@@ -5,6 +5,7 @@ const messages = experienceText[localeFromPath(Astro.url.pathname)];
 
 import Image from "@core-elements/image/Image.astro";
 import Icon from "@core-elements/icon/Icon.astro";
+import { exoweldListingHref, exoweldSeriesKey } from "../../../../utils/productVisibility";
 import MoldSelector from "../MoldSelector.astro";
 import type {
   ProductDetailCta,
@@ -58,6 +59,10 @@ const {
 } = Astro.props as Props;
 
 const localizedContact = (href: string) => contactHref(Astro.url.pathname, href);
+const series = exoweldSeriesKey(Astro.url.pathname);
+const secondaryHref = series
+  ? exoweldListingHref(localeFromPath(Astro.url.pathname), series)
+  : secondaryCta && localizedContact(secondaryCta.href);
 ---
 
 <section
@@ -111,12 +116,12 @@ const localizedContact = (href: string) => contactHref(Astro.url.pathname, href)
             />
           </a>
           {
-            secondaryCta && (
+            secondaryHref && (
               <a
                 class="product-cta-secondary"
-                href={localizedContact(secondaryCta.href)}
+                href={secondaryHref}
               >
-                {secondaryCta.text}
+                {secondaryCta?.text ?? messages.products}
               </a>
             )
           }

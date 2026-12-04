@@ -90,6 +90,11 @@ const {
     .footer {
       container-type: inline-size;
 
+      /* Match main-nav mobile breakpoint: hide page footer on small screens. */
+      @media (max-width: 64rem) {
+        display: none;
+      }
+
       .button-group {
         &.align-end {
           @container (max-width: 599px) {

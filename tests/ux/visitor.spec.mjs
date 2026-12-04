@@ -50,34 +50,53 @@ for (const prefix of ["", "/en", "/ja"]) {
     expect(errors).toEqual([]);
   });
 
-  test(`${prefix || "zh-tw"}: product, keyboard tabs, breadcrumb and localized contact`, async ({
+  test(`${prefix || "zh-tw"}: CAD filters, product details and localized contact`, async ({
     page,
   }, testInfo) => {
     const errors = [];
 
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(`${prefix}/products/exoweld/w-series/`);
-    const gallery = page.locator("[data-series-gallery]").first();
+    await expect(page).toHaveURL(`${prefix}/products/?series=w`);
+    const w = page.locator('[data-series-gallery="w"]');
+    const g = page.locator('[data-series-gallery="g"]');
+    const gFilter = page.locator('[data-series-filter="g"]');
 
-    if ((await gallery.locator("[data-series-dots] button").count()) > 1) {
-      await gallery.focus();
-      await page.keyboard.press("ArrowRight");
-      await expect(gallery.locator("[data-series-dots] button").nth(1)).toHaveAttribute(
-        "aria-pressed",
-        "true"
-      );
-    }
-    const tabs = page.locator('[data-series-tabs] [role="tab"]');
-
-    await tabs.first().focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(tabs.nth(1)).toBeFocused();
-    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-    await page.keyboard.press("Home");
-    await expect(tabs.first()).toBeFocused();
-    await page.locator('.series-products a[href$="/we/"]').first().click();
+    await expect(w).toBeVisible();
+    await gFilter.press("Enter");
+    await expect(page).toHaveURL(`${prefix}/products/?series=g`);
+    await expect(gFilter).toHaveAttribute("aria-current", "true");
+    await expect(w).toBeHidden();
+    await expect(g.locator(".product-lineup__card-title")).toHaveText([
+      "GEE",
+      "GET",
+      "GST",
+      "GEY",
+      "GEP",
+    ]);
+    await g.locator('a[href$="/gee/"]').click();
+    await expect(page.locator("h1")).toHaveText("GEE");
+    await expect(page.locator(".product-specs")).toContainText("140828");
+    await expect(page.locator(".product-specs")).toContainText("22-325 mm²");
+    await page.locator(".product-cta-secondary").click();
+    await expect(g).toBeVisible();
+    await page.locator('[data-series-filter="w"]').click();
+    await w.locator('a[href$="/we/"]').click();
     await expect(page.locator("h1")).toHaveText("WE");
-    await expect(page.locator('.product-breadcrumb a[href$="/w-series/"]')).toBeVisible();
+    const selector = page.locator("[data-mold-selector]");
+
+    await expect(selector.getByRole("button", { name: "Imperial" })).toHaveCount(0);
+    await selector.locator("[data-conductor-a]").selectOption("100");
+    await expect(selector.locator('[data-conductor-b] option[value="100"]')).toHaveText("100 mm²");
+    await selector.locator("[data-conductor-b]").selectOption("100");
+    await expect(selector.locator("[data-model]")).toHaveValue("WE-100/100");
+    const csv = await page.request.get("/downloads/we-mold-combinations-demo.csv");
+
+    expect(await csv.text()).not.toMatch(/AWG|kcmil|nearest US/i);
+    await expect(page.locator(".product-cta-secondary")).toHaveAttribute(
+      "href",
+      `${prefix}/products/?series=w`
+    );
     await expect(page.locator(".product-cta-primary")).toHaveAttribute(
       "href",
       `${prefix}/contact/`

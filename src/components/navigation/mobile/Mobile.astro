@@ -160,7 +160,6 @@ function createNavItemData(item, level, parentGroupId) {
                 {itemData.draft ? (
                   <span class="nav-item-draft">
                     {itemData.name}
-                    <span class="nav-item-draft-badge">{messages.planned}</span>
                   </span>
                 ) : (
                   <a
@@ -220,9 +219,6 @@ function createNavItemData(item, level, parentGroupId) {
                   aria-current={itemData.isCurrent ? "page" : undefined}
                 >
                   {itemData.name}
-                  {itemData.draft ? (
-                    <span class="nav-item-draft-badge">{messages.planned}</span>
-                  ) : null}
                   <span class="nav-item-icon">
                     <Icon
                       name="chevron-right"
@@ -249,7 +245,6 @@ function createNavItemData(item, level, parentGroupId) {
                           {childData.draft ? (
                             <span class="nav-item-draft">
                               {childData.name}
-                              <span class="nav-item-draft-badge">{messages.planned}</span>
                             </span>
                           ) : (
                             <a
@@ -309,9 +304,6 @@ function createNavItemData(item, level, parentGroupId) {
                             aria-current={childData.isCurrent ? "page" : undefined}
                           >
                             {childData.name}
-                            {childData.draft ? (
-                              <span class="nav-item-draft-badge">{messages.planned}</span>
-                            ) : null}
                             <span class="nav-item-icon">
                               <Icon
                                 name="chevron-right"
@@ -341,7 +333,6 @@ function createNavItemData(item, level, parentGroupId) {
                                   {grandChildData.draft ? (
                                     <span class="nav-item-draft">
                                       {grandChildData.name}
-                                      <span class="nav-item-draft-badge">{messages.planned}</span>
                                     </span>
                                   ) : (
                                     <a
@@ -374,92 +365,106 @@ function createNavItemData(item, level, parentGroupId) {
             class="mobile-panel mobile-products-panel mobile-categories-panel"
             aria-hidden="true"
             inert
+            aria-label={productsItem.name}
           >
-            <button
-              type="button"
-              class="mobile-products-back"
-              data-mobile-panel-target={mainPanelId}
-            >
-              <span aria-hidden="true">←</span> {messages.backToMenu}
-            </button>
-            <h2>{productsItem.name}</h2>
-            <a
-              class="mobile-products-overview"
-              href={productsItem.path}
-            >
-              {messages.productOverview}
-            </a>
-            <ul class="mobile-category-list">
-              {productsItem.children.map((group, index) => (
-                <li class="nav-item">
-                  <button
-                    type="button"
-                    class="mobile-category-trigger"
-                    aria-controls={categoryPanelId(index)}
-                    aria-expanded="false"
-                    data-mobile-panel-target={categoryPanelId(index)}
-                  >
-                    <span>
-                      {group.name}{" "}
-                      {group.draft && <span class="nav-item-draft-badge">{messages.planned}</span>}
-                    </span>
-                    <span
-                      class="nav-item-icon"
-                      aria-hidden="true"
-                    >
-                      <Icon
-                        name="chevron-right"
-                        size="none"
-                      />
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-          {productsItem.children.map((group, index) => (
-            <section
-              id={categoryPanelId(index)}
-              class="mobile-panel mobile-products-panel mobile-category-panel"
-              aria-hidden="true"
-              inert
-            >
-              <button
-                type="button"
-                class="mobile-products-back"
-                data-mobile-panel-target={productsPanelId}
-              >
-                <span aria-hidden="true">←</span> {messages.backToProductCategories}
-              </button>
-              <h2>{group.name}</h2>
-              {!group.draft && (
-                <a
-                  class="mobile-products-overview"
-                  href={group.path}
-                >
-                  {messages.browseAll.replace("{name}", group.name)}
-                </a>
-              )}
-              <ul class="mobile-category-items">
-                {group.children.map((child) => (
-                  <li>
-                    {child.draft ? (
-                      <span>
-                        {child.name} <span class="nav-item-draft-badge">{messages.planned}</span>
-                      </span>
+            <ul class="mobile-category-list mobile-category-list--root">
+              {productsItem.children.map((group, index) => {
+                const hasProducts = Array.isArray(group.children) && group.children.length > 0;
+
+                return (
+                  <li class="nav-item">
+                    {hasProducts ? (
+                      <button
+                        type="button"
+                        class="mobile-category-trigger"
+                        aria-controls={categoryPanelId(index)}
+                        aria-expanded="false"
+                        data-mobile-panel-target={categoryPanelId(index)}
+                      >
+                        <span>{group.name}</span>
+                        <span
+                          class="nav-item-icon"
+                          aria-hidden="true"
+                        >
+                          <Icon
+                            name="chevron-right"
+                            size="none"
+                          />
+                        </span>
+                      </button>
+                    ) : group.draft ? (
+                      <span class="mobile-category-draft">{group.name}</span>
                     ) : (
                       <a
-                        href={child.path}
-                        aria-current={isCurrentPage(child) ? "page" : undefined}
+                        class="mobile-category-trigger"
+                        href={group.path}
                       >
-                        {child.name}
+                        <span>{group.name}</span>
                       </a>
                     )}
                   </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+                );
+              })}
+            </ul>
+          </section>
+          {productsItem.children.map((group, index) => {
+            const products = Array.isArray(group.children) ? group.children : [];
+            if (products.length === 0) return null;
+
+            return (
+              <section
+                id={categoryPanelId(index)}
+                class="mobile-panel mobile-products-panel mobile-category-panel"
+                aria-hidden="true"
+                inert
+              >
+                <button
+                  type="button"
+                  class="mobile-products-back"
+                  data-mobile-panel-target={productsPanelId}
+                >
+                  <span aria-hidden="true">←</span> {messages.backToProductCategories}
+                </button>
+                <h2>{group.name}</h2>
+                {group.draft ? (
+                  <span
+                    class="mobile-products-overview nav-item-draft"
+                    title={messages.planned}
+                  >
+                    {messages.browseAll.replace("{name}", group.name)}
+                  </span>
+                ) : (
+                  <a
+                    class="mobile-products-overview"
+                    href={group.path}
+                  >
+                    {messages.browseAll.replace("{name}", group.name)}
+                  </a>
+                )}
+                <ul class="mobile-category-items">
+                  {products.map((child) => (
+                    <li>
+                      {child.draft ? (
+                        <span
+                          class="nav-item-draft"
+                          title={messages.planned}
+                        >
+                          {child.name}
+                        </span>
+                      ) : (
+                        <a
+                          href={child.path}
+                          aria-current={isCurrentPage(child) ? "page" : undefined}
+                        >
+                          {child.name}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
         </>
       )
     }
@@ -549,7 +554,11 @@ function createNavItemData(item, level, parentGroupId) {
           panelTriggers.find(
             (trigger) =>
               next.contains(trigger) && trigger.getAttribute("aria-controls") === previous?.id
-          ) ?? next.querySelector<HTMLElement>(".mobile-products-back");
+          ) ??
+          next.querySelector<HTMLElement>(".mobile-products-back") ??
+          next.querySelector<HTMLElement>(
+            ".mobile-category-trigger, .mobile-category-items a, .mobile-close"
+          );
         requestAnimationFrame(() => {
           if (toggle?.checked && activePanel === next) focusTarget?.focus({ preventScroll: true });
         });
@@ -914,16 +923,27 @@ function createNavItemData(item, level, parentGroupId) {
         justify-content: space-between;
       }
 
-      .nav-item-icon {
+      /* Accordion chevrons stay hover-only; product drill-in chevrons stay visible. */
+      .nav-item-trigger .nav-item-icon,
+      .nav-item-split .nav-item-icon {
         opacity: 0;
       }
 
+      .mobile-products-trigger .nav-item-icon,
+      .mobile-category-trigger .nav-item-icon {
+        color: var(--color-text-muted);
+        opacity: 1;
+      }
+
       @media (hover: hover) and (pointer: fine) {
-        .mobile-products-trigger:hover .nav-item-icon,
-        .mobile-category-trigger:hover .nav-item-icon,
         .nav-item-trigger:hover .nav-item-icon,
         .nav-item-split:hover .nav-item-icon {
           opacity: 1;
+        }
+
+        .mobile-products-trigger:hover .nav-item-icon,
+        .mobile-category-trigger:hover .nav-item-icon {
+          color: var(--color-text-strong);
         }
       }
 
@@ -1004,11 +1024,29 @@ function createNavItemData(item, level, parentGroupId) {
         margin-top: var(--spacing-sm);
       }
 
-      .mobile-category-items > li > span {
+      .mobile-category-list--root {
+        border-top: 0;
+        margin-top: 0;
+      }
+
+      .mobile-categories-panel {
+        padding-top: var(--spacing-sm);
+      }
+
+      .mobile-category-items > li > span,
+      .mobile-category-draft,
+      .mobile-products-overview.nav-item-draft {
         align-items: center;
         display: inline-flex;
         gap: 0.4rem;
         min-height: 2.75rem;
+      }
+
+      .mobile-category-draft,
+      .mobile-products-overview.nav-item-draft,
+      .mobile-category-items > li > .nav-item-draft {
+        color: color-mix(in srgb, var(--color-text-strong) 52%, transparent);
+        cursor: default;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1085,12 +1123,6 @@ function createNavItemData(item, level, parentGroupId) {
           background: transparent;
           color: color-mix(in srgb, var(--color-text-strong) 52%, transparent);
         }
-      }
-
-      .nav-item-draft-badge {
-        color: #bf4800;
-        font-size: 0.75em;
-        font-weight: 500;
       }
 
       .nav-item > .nav-item-trigger:not(.nav-item-toggle-btn) {
