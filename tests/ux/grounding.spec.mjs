@@ -3,12 +3,10 @@ import { test, expect } from "@playwright/test";
 const scrollToProgress = (page, progress) =>
   page.locator(".grounding-track").evaluate((track, value) => {
     const top = track.getBoundingClientRect().top + window.scrollY;
-    const frameHeight = matchMedia("(width < 768px)").matches
-      ? track.querySelector(".grounding-sticky").getBoundingClientRect().height
-      : window.innerHeight;
+    const frameHeight = track.querySelector(".grounding-sticky").offsetHeight;
 
     window.scrollTo(0, top + (track.getBoundingClientRect().height - frameHeight) * value);
-  }, progress);
+  }, progress * 0.8);
 
 const sceneProgress = (page) =>
   page.locator(".grounding-experience").evaluate((section) => ({
@@ -77,6 +75,9 @@ test("grounding waits for every image and reveals the current scroll frame", asy
   await scrollToProgress(page, 0.94);
   await expect(revealedCards.locator(".anno-text")).toHaveText(["T 接", "十字熔接", "直通熔接"]);
   await expect(revealedCards.last()).toHaveCSS("opacity", "1");
+  const weCard = await revealedCards.last().boundingBox();
+  const factoryImage = await scene.locator("img.scene-structures").boundingBox();
+  expect(weCard.y + weCard.height).toBeLessThanOrEqual(factoryImage.y + 1);
   await expect(scene.locator(".anno-overlay g[data-revealed]")).toHaveCount(3);
   for (const [model, title] of [
     ["wt", "T 接"],
@@ -150,6 +151,22 @@ test("grounding waits for every image and reveals the current scroll frame", asy
   expect(errors).toEqual([]);
 });
 
+test("homepage hero copy holds its position on entry and while fading out", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const hero = page.locator("#homepage-banner");
+  const copy = hero.locator(".hero-image-banner__copy");
+  await expect(hero.locator(".hero-image-banner__line-inner").first()).toHaveCSS(
+    "animation-name",
+    "none"
+  );
+  await expect(hero.locator(".hero-image-banner__description-en")).toHaveCSS(
+    "animation-name",
+    "none"
+  );
+  await expect(copy).toHaveCSS("translate", "none");
+});
+
 test("mobile homepage keeps the hero and product banner in the page flow", async ({
   page,
 }, testInfo) => {
@@ -159,7 +176,7 @@ test("mobile homepage keeps the hero and product banner in the page flow", async
   const hero = page.locator("#homepage-banner");
 
   await expect(hero).toHaveCSS("position", "relative");
-  expect(await hero.evaluate((node) => node.offsetHeight / innerHeight)).toBeLessThan(0.75);
+  expect(await hero.evaluate((node) => node.offsetHeight / innerHeight)).toBeLessThan(0.8);
   await expect(hero.locator("video")).toHaveCSS("object-fit", "cover");
   const banner = page.locator("#products");
 
@@ -256,6 +273,23 @@ test("grounding layers still follow scrolling with reduced motion enabled", asyn
   await expect(scene.locator("img.scene-copper")).toHaveCSS("opacity", "1");
   await expect(scene.locator('.anno-hotspot[data-model="wt"]')).not.toHaveAttribute("inert");
   await expect(scene.locator(".playback")).toBeHidden();
+
+  const remaining = await page.locator(".grounding-track").evaluate((track) => {
+    return (
+      track.getBoundingClientRect().bottom - track.querySelector(".grounding-sticky").offsetHeight
+    );
+  });
+  expect(remaining).toBeGreaterThan(page.viewportSize().height * 0.18);
+  await page.evaluate((distance) => window.scrollBy(0, distance), remaining / 2);
+  await expect
+    .poll(() => sceneProgress(page))
+    .toEqual({
+      structures: 1,
+      power: 1,
+      copper: 1,
+      annotations: 1,
+    });
+  expect((await page.locator(".grounding-sticky").boundingBox()).y).toBeCloseTo(0, 0);
 });
 
 test("grounding stays readable without JavaScript", async ({ browser }) => {

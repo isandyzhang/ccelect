@@ -405,7 +405,17 @@ const actionsEnterIndex = tagsEnterIndex + (tags.length ? 1 : 0);
 
         > .hero-image-banner__copy {
           opacity: calc(1 - var(--hero-copy));
-          translate: 0 calc(var(--hero-copy) * -36px);
+        }
+
+        :is(
+          .hero-image-banner__line-inner,
+          .hero-image-banner__eyebrow,
+          .hero-image-banner__description,
+          .hero-image-banner__description-en,
+          .hero-image-banner__tags,
+          .hero-image-banner__actions
+        ) {
+          animation: none;
         }
       }
 

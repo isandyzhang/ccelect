@@ -33,7 +33,7 @@ pageSections:
       - Portable equipment, no external power
       - Confirm final specs with sales
     productsHeading: Products
-    countLabel: {count} products
+    countLabel: "{count} products"
     helpHeading: Not sure which series to choose?
     helpText: Share conductor material, size, joint type, quantity, and site conditions. We will help confirm the right product.
     primaryCta:

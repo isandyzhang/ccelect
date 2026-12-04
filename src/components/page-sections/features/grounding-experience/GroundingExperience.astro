@@ -49,8 +49,7 @@ const annotations = [
     x: 830,
     y: 435,
     marks: "M797 428L863 443",
-    leader: "M830 435L874 350",
-    card: "left: 68.28125%; top: 48.611%;",
+    leader: "M830 435L1062 0",
   },
 ];
 ---
@@ -266,7 +265,9 @@ const annotations = [
   }
   .grounding-track {
     position: relative;
-    min-height: 300vh;
+  }
+  .grounding-track[data-scroll-reveal] {
+    min-height: 420svh;
   }
   .grounding-sticky {
     position: sticky;
@@ -600,8 +601,18 @@ const annotations = [
     display: block;
   }
   @media (width >= 768px) {
-    .grounding-heading {
-      margin-bottom: -1.15rem;
+    grounding-flow[data-interactive] {
+      width: min(100%, 1440px, calc((100svh - 15rem) * 16 / 9));
+      min-width: min(100%, 28rem);
+    }
+    grounding-flow[data-interactive] .grounding-map {
+      --we-card-space: 7rem;
+      padding-top: var(--we-card-space);
+    }
+    grounding-flow[data-interactive] .anno-labels {
+      position: absolute;
+      inset: var(--we-card-space) 0 0;
+      pointer-events: none;
     }
     grounding-flow[data-interactive] .anno-label {
       position: absolute;
@@ -609,6 +620,7 @@ const annotations = [
       width: max-content;
       max-width: 31%;
       visibility: hidden;
+      pointer-events: auto;
       opacity: 0;
       translate: 0 4px;
       transition:
@@ -617,7 +629,13 @@ const annotations = [
         visibility 160ms;
     }
     grounding-flow[data-interactive] .anno-label--we {
-      transform: translateY(-100%);
+      right: 2%;
+      bottom: 100%;
+      width: min(20rem, 55%);
+      max-width: none;
+    }
+    .anno-label--we .anno-photo {
+      width: 3.75rem;
     }
     grounding-flow[data-interactive] .anno-label[data-active],
     grounding-flow[data-interactive] .anno-label[data-revealed] {
@@ -636,7 +654,7 @@ const annotations = [
       padding-block: 1.5rem;
     }
     .grounding-track[data-scroll-reveal] {
-      min-height: calc(100svh + clamp(20rem, 55svh, 32rem));
+      min-height: calc(100svh + clamp(34rem, 90svh, 50rem));
     }
     .grounding-track[data-scroll-reveal] .grounding-sticky {
       min-height: 100svh;

@@ -8,6 +8,7 @@ const PULSE_GAP = 260;
 const PULSE_WIDTH = 46;
 const PULSE_SPEED = 150;
 const CALLOUT_THRESHOLDS = [0.82, 0.86, 0.9];
+const REVEAL_SCROLL_SHARE = 0.8;
 
 type CopperField = {
   index: Uint32Array;
@@ -540,10 +541,7 @@ class GroundingFlow extends HTMLElement {
 
     const trackScroll = () => {
       const rect = track.getBoundingClientRect();
-      const frameHeight = compactLayout.matches
-        ? sticky.getBoundingClientRect().height
-        : window.innerHeight;
-      const travel = Math.max(1, rect.height - frameHeight);
+      const travel = Math.max(1, rect.height - sticky.offsetHeight);
 
       return { travel, scrolled: clamp(-rect.top, 0, travel) };
     };
@@ -555,7 +553,8 @@ class GroundingFlow extends HTMLElement {
       }
       const { travel, scrolled } = trackScroll();
 
-      apply(scrolled / travel);
+      // Keep the fully revealed scene in view for the final part of the sticky scroll.
+      apply(remap(scrolled, 0, travel * REVEAL_SCROLL_SHARE));
     };
 
     const onScroll = () => {
