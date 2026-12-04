@@ -14,78 +14,62 @@ pageSections:
     helpLinkText: Contact sales
     items:
       - id: molds
-        category: Molds
-        title: Molds & split molds
-        description: Graphite molds, split molds, and wear plates.
+        title: Graphite mold
+        description: A graphite mold selected to match the joint type and conductor sizes.
         image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
-        imageAlt: Graphite mold product photo (WE type)
-        images:
-          - image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
-            imageAlt: Graphite mold product photo (WE type)
-          - image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
-            imageAlt: Split mold diagram
-        specifications:
-          - Graphite molds
-          - Split molds
-          - Wear plates
-        href: /en/contact/
+        href: /en/products/welding-tools/molds/
+      - id: split-mold
+        title: Split mold
+        description: A separable mold for positioning conductors at the joint.
+        image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
+        illustration: true
+        href: /en/products/welding-tools/split-mold/
+      - id: wear-plate
+        title: Wear plate
+        description: A wear-resistant accessory used with a graphite mold.
+        image: /src/assets/images/ccelect/accessories/wear-plate/diagram.jpg
+        illustration: true
+        href: /en/products/welding-tools/wear-plate/
       - id: powder
-        category: Consumables
-        title: Powder & cleaning
-        description: Foil-packed powder, igniters, cleaning plates, and brushes.
+        title: Foil-packed weld metal
+        description: 'Foil-packed weld metal for compatible molds. Shown in the #45 pack.'
         image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
-        imageAlt: Foil-packed weld metal
-        images:
-          - image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
-            imageAlt: EXOWELD #45 foil-packed weld metal product photo
-          - image: /src/assets/images/ccelect/accessories/foil-pack/diagram.jpg
-            imageAlt: Foil-packed weld metal
-        specifications:
-          - Powder
-          - Igniter
-          - Cleaning tools
-        href: /en/contact/
-      - id: clamps
-        category: Clamps
-        title: Mold clamps
-        description: Universal clamps, chain clamps, and ML-3 clamps.
-        image: /src/assets/images/ccelect/accessories/handle/cutout.png
-        imageAlt: Black mold clamp with two handles photograph
-        specifications:
-          - Universal
-          - Chain
-          - ML-3
-        href: /en/contact/
-      - id: field-tools
-        category: Field tools
-        title: Accessories
-        description: Cable cutters, cartridge torches, and tool kits.
-        image: /src/assets/images/ccelect/accessories/field-tools.jpg
-        imageAlt: EXOWELD field welding tool kit
-        specifications:
-          - Cutters
-          - Torches
-          - Tool kits
-        href: /en/contact/
+        href: /en/products/welding-tools/powder/
       - id: igniter
-        category: Ignition tools
-        title: Igniter
-        description: Handheld ignition tool for exothermic welding.
+        title: Handheld igniter
+        description: A handheld ignition tool for exothermic welding.
         image: /src/assets/images/ccelect/accessories/lighter/cutout.png
-        imageAlt: Metal handheld igniter photograph
-        href: /en/contact/
+        href: /en/products/welding-tools/igniter/
+      - id: clamps
+        title: Two-handle mold clamp
+        description: A two-handle clamp that holds mold halves together.
+        image: /src/assets/images/ccelect/accessories/handle/cutout.png
+        href: /en/products/welding-tools/clamps/
+      - id: clamp-chain
+        title: Chain mold clamp
+        description: A chain-style mold clamp available in CL-3CH and CL-3CV models.
+        image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
+        illustration: true
+        href: /en/products/welding-tools/clamp-chain/
+      - id: clamp-ml3
+        title: ML-3 mold clamp
+        description: The ML-3 clamp is used to hold the mold in position.
+        image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
+        illustration: true
+        href: /en/products/welding-tools/clamp-ml3/
       - id: brush
-        category: Cleaning tools
-        title: Cleaning brush
-        description: Wooden-handled brush for mold cleaning.
+        title: Mold cleaning brush
+        description: A wooden-handled brush for cleaning molds.
         image: /src/assets/images/ccelect/accessories/brush/cutout.png
-        imageAlt: Wooden-handled cleaning brush photograph
-        href: /en/contact/
+        href: /en/products/welding-tools/brush/
       - id: scraper
-        category: Cleaning tools
         title: Mold scraper
-        description: Scraper for mold cleaning.
+        description: A curved-handle scraper for cleaning molds.
         image: /src/assets/images/ccelect/accessories/clean-shave/cutout.png
-        imageAlt: Black mold scraper photograph
-        href: /en/contact/
+        href: /en/products/welding-tools/scraper/
+      - id: field-tools
+        title: Field tool kit
+        description: A kit for on-site preparation and work, including cable cutters, a cartridge torch, and a tool case.
+        image: /src/assets/images/ccelect/accessories/field-tools.jpg
+        href: /en/products/welding-tools/field-tools/
 ---

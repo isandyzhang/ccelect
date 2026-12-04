@@ -110,66 +110,66 @@ pageSections:
             description: 接点形式に合わせて選ぶ黒鉛の火泥溶模。
             image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
             imageAlt: 火泥溶模
-            href: /ja/products/welding-tools/#molds
+            href: /ja/products/welding-tools/molds/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: アルミ箔包溶接剤
             description: 溶模と点火器と併用するアルミ箔包溶接剤。
             image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
             imageAlt: アルミ箔包溶接剤
-            href: /ja/products/welding-tools/#powder
+            href: /ja/products/welding-tools/powder/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: 点火器
             description: 発熱溶接作業に使用する手持ち式点火器。
             image: /src/assets/images/ccelect/accessories/lighter/cutout.png
-            href: /ja/products/welding-tools/#igniter
+            href: /ja/products/welding-tools/igniter/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: 金型クランプ
             description: 金型を固定する両ハンドル式クランプ。
             image: /src/assets/images/ccelect/accessories/handle/cutout.png
-            href: /ja/products/welding-tools/#clamps
+            href: /ja/products/welding-tools/clamps/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: 清掃ブラシ
             description: 金型の清掃に使用する木柄ブラシ。
             image: /src/assets/images/ccelect/accessories/brush/cutout.png
-            href: /ja/products/welding-tools/#brush
+            href: /ja/products/welding-tools/brush/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: 金型スクレーパー
             description: 金型の清掃に使用する曲がり柄スクレーパー。
             image: /src/assets/images/ccelect/accessories/clean-shave/cutout.png
-            href: /ja/products/welding-tools/#scraper
+            href: /ja/products/welding-tools/scraper/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: 分割型溶模
             description: 接点形式に応じて開閉できる分割型溶模。
             image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
             imageAlt: 分割型溶模
-            href: /ja/products/welding-tools/#molds
+            href: /ja/products/welding-tools/split-mold/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: 耐磨板
             description: 黒鉛溶模と併用する耐磨板。
             image: /src/assets/images/ccelect/accessories/wear-plate/diagram.jpg
             imageAlt: 耐磨板
-            href: /ja/products/welding-tools/#molds
+            href: /ja/products/welding-tools/wear-plate/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: チェーン模夾
             description: チェーン模夾。CL-3CH、CL-3CV を含みます。
             image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
             imageAlt: チェーン模夾
-            href: /ja/products/welding-tools/#clamps
+            href: /ja/products/welding-tools/clamp-chain/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: ML-3 模夾
             description: 溶模を固定する ML-3 模夾。
             image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
             imageAlt: ML-3 模夾
-            href: /ja/products/welding-tools/#clamps
+            href: /ja/products/welding-tools/clamp-ml3/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
       - id: grounding-components

@@ -14,78 +14,62 @@ pageSections:
     helpLinkText: 営業へ連絡
     items:
       - id: molds
-        category: 金型
-        title: 溶模と分割型溶模
-        description: 火泥溶模、分割型溶模、耐磨板などの黒鉛金型関連品。
+        title: 黒鉛モールド
+        description: 接続形状と導体サイズに合わせて選ぶ黒鉛製のモールドです。
         image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
-        imageAlt: 黒鉛鋳型の製品写真（WE型）
-        images:
-          - image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
-            imageAlt: 黒鉛鋳型の製品写真（WE型）
-          - image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
-            imageAlt: 分割型鋳型の図
-        specifications:
-          - 火泥溶模
-          - 分割型溶模
-          - 耐磨板
-        href: /ja/contact/
+        href: /ja/products/welding-tools/molds/
+      - id: split-mold
+        title: 分割型モールド
+        description: モールドを分割でき、接続箇所に導体を配置しやすいタイプです。
+        image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
+        illustration: true
+        href: /ja/products/welding-tools/split-mold/
+      - id: wear-plate
+        title: 耐摩耗板
+        description: 黒鉛モールドと組み合わせて使用する耐摩耗部品です。
+        image: /src/assets/images/ccelect/accessories/wear-plate/diagram.jpg
+        illustration: true
+        href: /ja/products/welding-tools/wear-plate/
       - id: powder
-        category: 消耗品
-        title: 溶接剤と点火・清模
-        description: アルミ箔包溶接剤、点火機、清模板、ブラシなど。
+        title: アルミ箔包溶接剤
+        description: '対応するモールドに使用するアルミ箔包溶接剤です。写真は #45 の包装です。'
         image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
-        imageAlt: アルミ箔包溶接剤
-        images:
-          - image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
-            imageAlt: EXOWELD #45 アルミ箔包溶接剤の製品写真
-          - image: /src/assets/images/ccelect/accessories/foil-pack/diagram.jpg
-            imageAlt: アルミ箔包溶接剤
-        specifications:
-          - 溶接剤
-          - 点火機
-          - 清模工具
-        href: /ja/contact/
-      - id: clamps
-        category: 固定工具
-        title: 模夾
-        description: 汎用模夾、チェーン模夾、ML-3 模夾など。
-        image: /src/assets/images/ccelect/accessories/handle/cutout.png
-        imageAlt: 黒い金型クランプの実物写真
-        specifications:
-          - 汎用模夾
-          - チェーン模夾
-          - ML-3
-        href: /ja/contact/
-      - id: field-tools
-        category: 現場用品
-        title: 施工付属工具
-        description: ケーブルカッター、カセットトーチ、工具箱など。
-        image: /src/assets/images/ccelect/accessories/field-tools.jpg
-        imageAlt: EXOWELD 現場施工工具セット
-        specifications:
-          - カッター
-          - トーチ
-          - 工具箱
-        href: /ja/contact/
+        href: /ja/products/welding-tools/powder/
       - id: igniter
-        category: 点火工具
-        title: 点火器
-        description: 発熱溶接作業に使用する手持ち式点火器。
+        title: 手持ち式点火器
+        description: 発熱溶接作業に使用する手持ち式の点火工具です。
         image: /src/assets/images/ccelect/accessories/lighter/cutout.png
-        imageAlt: 手持ち式金属点火器の実物写真
-        href: /ja/contact/
+        href: /ja/products/welding-tools/igniter/
+      - id: clamps
+        title: 両手持ちモールドクランプ
+        description: 2 本のハンドルでモールドを閉じて固定するクランプです。
+        image: /src/assets/images/ccelect/accessories/handle/cutout.png
+        href: /ja/products/welding-tools/clamps/
+      - id: clamp-chain
+        title: チェーン式モールドクランプ
+        description: モールドを固定するチェーン式クランプです。CL-3CH と CL-3CV があります。
+        image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
+        illustration: true
+        href: /ja/products/welding-tools/clamp-chain/
+      - id: clamp-ml3
+        title: ML-3 モールドクランプ
+        description: モールドを所定の位置に固定する ML-3 型クランプです。
+        image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
+        illustration: true
+        href: /ja/products/welding-tools/clamp-ml3/
       - id: brush
-        category: 清掃工具
-        title: 清掃ブラシ
-        description: 金型の清掃に使用する木柄ブラシ。
+        title: モールド清掃ブラシ
+        description: モールドの清掃に使用する木柄のブラシです。
         image: /src/assets/images/ccelect/accessories/brush/cutout.png
-        imageAlt: 木柄清掃ブラシの実物写真
-        href: /ja/contact/
+        href: /ja/products/welding-tools/brush/
       - id: scraper
-        category: 清掃工具
-        title: 金型スクレーパー
-        description: 金型の清掃に使用するスクレーパー。
+        title: モールドスクレーパー
+        description: モールドの清掃に使用するスクレーパーです。
         image: /src/assets/images/ccelect/accessories/clean-shave/cutout.png
-        imageAlt: 黒い金型スクレーパーの実物写真
-        href: /ja/contact/
+        href: /ja/products/welding-tools/scraper/
+      - id: field-tools
+        title: 現場施工工具セット
+        description: 現場の準備・作業用の工具セットです。ケーブルカッター、カセットトーチ、工具箱などを含みます。
+        image: /src/assets/images/ccelect/accessories/field-tools.jpg
+        href: /ja/products/welding-tools/field-tools/
 ---

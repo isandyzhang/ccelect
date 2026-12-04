@@ -5,14 +5,49 @@ draft: true
 title: B series
 description: BE, BEH, BT, BTV, BS, BX, and BVES joint forms.
 pageSections:
-  - _component: page-sections/products/product-catalog
-    eyebrowText: Exoweld / B series
-    heading: B series models
-    subtext: Choose a B series joint model to view product details or contact sales.
+  - _component: page-sections/products/product-series
+    eyebrowText: Exoweld exothermic welding
+    heading: B series
+    summary: Choose a B series joint model to view product details or contact sales.
+    images:
+      - image: /images/ccelect/products/be/diagram.svg
+        imageAlt: BE connection diagram
+        caption: BE
+      - image: /images/ccelect/products/beh/diagram.svg
+        imageAlt: BEH connection diagram
+        caption: BEH
+      - image: /images/ccelect/products/bt/diagram.svg
+        imageAlt: BT connection diagram
+        caption: BT
+      - image: /images/ccelect/products/btv/diagram.svg
+        imageAlt: BTV connection diagram
+        caption: BTV
+      - image: /images/ccelect/products/bs/diagram.svg
+        imageAlt: BS connection diagram
+        caption: BS
+      - image: /images/ccelect/products/bx/diagram.svg
+        imageAlt: BX connection diagram
+        caption: BX
+      - image: /images/ccelect/products/bves/diagram.svg
+        imageAlt: BVES connection diagram
+        caption: BVES
+    featuresHeading: Features
+    detailsLabel: Details
+    features:
+      - Forms a permanent low-resistance connection
+      - Molecular weld bond
+      - Portable equipment, no external power
+      - Confirm final specs with sales
+    productsHeading: Products
+    countLabel: {count} products
     helpHeading: Not sure which series to choose?
     helpText: Share conductor material, size, joint type, quantity, and site conditions. We will help confirm the right product.
-    helpLink: /en/contact/
-    helpLinkText: Contact sales
+    primaryCta:
+      text: Contact us
+      href: /en/contact/
+    secondaryCta:
+      text: Back to Exoweld
+      href: /en/products/exoweld/
     items:
       - id: be
         category: Exoweld / B series

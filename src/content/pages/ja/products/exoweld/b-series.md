@@ -5,14 +5,49 @@ draft: true
 title: B シリーズ
 description: BE、BEH、BT、BTV、BS、BX、BVES シリーズ接点形式。
 pageSections:
-  - _component: page-sections/products/product-catalog
-    eyebrowText: Exoweld ／ B シリーズ
-    heading: B シリーズ型番
-    subtext: B シリーズの接点型番を選択し、製品情報を確認するか営業へご連絡ください。
+  - _component: page-sections/products/product-series
+    eyebrowText: Exoweld エクソサーミック溶接
+    heading: B シリーズ
+    summary: B シリーズの接点型番を選択し、製品情報を確認するか営業へご連絡ください。
+    images:
+      - image: /images/ccelect/products/be/diagram.svg
+        imageAlt: BE 接続図
+        caption: BE
+      - image: /images/ccelect/products/beh/diagram.svg
+        imageAlt: BEH 接続図
+        caption: BEH
+      - image: /images/ccelect/products/bt/diagram.svg
+        imageAlt: BT 接続図
+        caption: BT
+      - image: /images/ccelect/products/btv/diagram.svg
+        imageAlt: BTV 接続図
+        caption: BTV
+      - image: /images/ccelect/products/bs/diagram.svg
+        imageAlt: BS 接続図
+        caption: BS
+      - image: /images/ccelect/products/bx/diagram.svg
+        imageAlt: BX 接続図
+        caption: BX
+      - image: /images/ccelect/products/bves/diagram.svg
+        imageAlt: BVES 接続図
+        caption: BVES
+    featuresHeading: 特長
+    detailsLabel: 詳細
+    features:
+      - 永久的な低抵抗接続を形成
+      - 分子レベルの溶融接合
+      - 外部電源不要の可搬設備
+      - 正式仕様は営業へご確認ください
+    productsHeading: 製品一覧
+    countLabel: 全 {count} 製品
     helpHeading: どのシリーズを選ぶか迷っていますか？
     helpText: 導体材質、線径、接点形式、数量、施工環境をお知らせください。製品選定をお手伝いします。
-    helpLink: /ja/contact/
-    helpLinkText: 営業へ連絡
+    primaryCta:
+      text: お問い合わせ
+      href: /ja/contact/
+    secondaryCta:
+      text: Exoweld に戻る
+      href: /ja/products/exoweld/
     items:
       - id: be
         category: Exoweld ／ B シリーズ

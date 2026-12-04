@@ -112,66 +112,66 @@ pageSections:
             description: 火泥熔模，配合接點形式選用的石墨模具。
             image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
             imageAlt: 火泥熔模
-            href: /products/welding-tools/#molds
+            href: /products/welding-tools/molds/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 鋁箔包熔接劑
             description: 鋁箔包熔接劑，配合熔模與點火工具使用。
             image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
             imageAlt: 鋁箔包熔接劑
-            href: /products/welding-tools/#powder
+            href: /products/welding-tools/powder/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 點火機
             description: 手持式點火工具，供熱熔接作業使用。
             image: /src/assets/images/ccelect/accessories/lighter/cutout.png
-            href: /products/welding-tools/#igniter
+            href: /products/welding-tools/igniter/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 模夾
             description: 雙把手模夾，協助固定熔模。
             image: /src/assets/images/ccelect/accessories/handle/cutout.png
-            href: /products/welding-tools/#clamps
+            href: /products/welding-tools/clamps/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 毛刷
             description: 木柄毛刷，供模具清潔作業使用。
             image: /src/assets/images/ccelect/accessories/brush/cutout.png
-            href: /products/welding-tools/#brush
+            href: /products/welding-tools/brush/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 清模鏟
             description: 彎柄清模鏟，供模具清理作業使用。
             image: /src/assets/images/ccelect/accessories/clean-shave/cutout.png
-            href: /products/welding-tools/#scraper
+            href: /products/welding-tools/scraper/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 分割型熔模
             description: 分割型熔模，可依接點形式拆開使用。
             image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
             imageAlt: 分割型熔模
-            href: /products/welding-tools/#molds
+            href: /products/welding-tools/split-mold/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 耐磨板
             description: 耐磨板，配合石墨熔模使用。
             image: /src/assets/images/ccelect/accessories/wear-plate/diagram.jpg
             imageAlt: 耐磨板
-            href: /products/welding-tools/#molds
+            href: /products/welding-tools/wear-plate/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 鏈條模夾
             description: 鏈條模夾，型號包含 Chain CL-3CH、CL-3CV。
             image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
             imageAlt: 鏈條模夾
-            href: /products/welding-tools/#clamps
+            href: /products/welding-tools/clamp-chain/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 模夾 ML-3
             description: ML-3 模夾，供熔模固定使用。
             image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
             imageAlt: 模夾 ML-3
-            href: /products/welding-tools/#clamps
+            href: /products/welding-tools/clamp-ml3/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
       - id: grounding-components

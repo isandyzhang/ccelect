@@ -1,0 +1,132 @@
+---
+import Image from "@core-elements/image/Image.astro";
+import { localizedHref, type Locale } from "@i18n/config";
+import { experienceText } from "@i18n/experience";
+import { weldingToolsKey, type WeldingToolItem } from "../../../../utils/weldingTools";
+
+interface Props {
+  item: WeldingToolItem;
+  locale: Locale;
+}
+
+const { item, locale } = Astro.props;
+const backLabels = {
+  "zh-tw": "返回熱熔接材料工具",
+  en: "Back to welding materials and tools",
+  ja: "溶接材料・工具に戻る",
+};
+const illustrationLabels = {
+  "zh-tw": "型錄示意圖",
+  en: "Catalog illustration",
+  ja: "カタログイラスト",
+};
+---
+
+<section
+  class="tool-detail"
+  data-theme="light"
+>
+  <a
+    class="tool-back"
+    href={`${localizedHref(locale, weldingToolsKey)}#${item.id}`}
+  >
+    <span aria-hidden="true">←</span>
+    {backLabels[locale]}
+  </a>
+  <div class="tool-layout">
+    <figure class="tool-media">
+      <Image
+        source={item.image}
+        alt={item.imageAlt || item.title}
+        sizes="(max-width: 44rem) 100vw, 48rem"
+        priority={true}
+      />
+      {item.illustration && <figcaption>{illustrationLabels[locale]}</figcaption>}
+    </figure>
+    <div class="tool-copy">
+      {item.category && <p class="tool-category">{item.category}</p>}
+      <h1>{item.title}</h1>
+      <p class="tool-description">{item.description}</p>
+      <a
+        class="tool-contact"
+        href={localizedHref(locale, "contact")}
+      >
+        {experienceText[locale].contact}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tool-detail {
+    max-width: 69rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) clamp(3rem, 8vw, 6rem);
+    color: var(--color-text-strong);
+    background: var(--color-bg-surface);
+  }
+  .tool-back,
+  .tool-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    color: var(--color-link);
+    text-underline-offset: 0.2em;
+  }
+  .tool-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.25rem, 5vw, 4rem);
+    margin-block-start: 1rem;
+  }
+  .tool-media {
+    display: grid;
+    place-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: 0.75rem;
+    background: var(--color-bg);
+  }
+  .tool-media :global(.image) {
+    width: 100%;
+    margin-top: 0;
+  }
+  .tool-media :global(img) {
+    width: 100%;
+    height: auto;
+    max-height: min(52vh, 28rem);
+    object-fit: contain;
+  }
+  .tool-media figcaption,
+  .tool-category {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+  .tool-category {
+    margin: 0 0 0.55rem;
+  }
+  .tool-copy h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.15;
+  }
+  .tool-description {
+    margin: 0.85rem 0 0;
+    line-height: 1.7;
+  }
+  .tool-contact {
+    margin-top: 0.7rem;
+  }
+  @media (max-width: 44rem) {
+    .tool-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tool-copy {
+      grid-row: 1;
+    }
+  }
+</style>

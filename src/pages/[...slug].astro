@@ -1,5 +1,6 @@
 ---
 import Page from "@layouts/Page.astro";
+import WeldingToolDetail from "../components/page-sections/products/product-catalog/WeldingToolDetail.astro";
 import {
   defaultLocale,
   pageKeyFromContentId,
@@ -9,17 +10,15 @@ import {
 } from "@i18n/config";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { isPublished } from "../utils/published";
-import {
-  exoweldListingHref,
-  exoweldSeriesKey,
-  isProductAllListingKey,
-} from "../utils/productVisibility";
+import { isProductAllListingKey } from "../utils/productVisibility";
+import { weldingToolItems, weldingToolsKey, type WeldingToolItem } from "../utils/weldingTools";
 
 export interface Props {
   page: CollectionEntry<"pages">;
   locale: Locale;
   pageKey: string;
   showAllProducts?: boolean;
+  tool?: WeldingToolItem;
 }
 
 export async function getStaticPaths() {
@@ -38,12 +37,22 @@ export async function getStaticPaths() {
       const { locale, rest } = parseLocaleId(page.id);
       const pageKey = pageKeyFromContentId(rest);
       const slug = pageSlugParam(locale, rest);
-      const paths = [
+      const paths: { params: { slug: string | undefined }; props: Props }[] = [
         {
           params: { slug },
           props: { page, locale, pageKey, showAllProducts: false },
         },
       ];
+
+      if (pageKey === weldingToolsKey) {
+        for (const tool of weldingToolItems(page.data.pageSections)) {
+          const toolKey = `${weldingToolsKey}/${tool.id}`;
+          paths.push({
+            params: { slug: pageSlugParam(locale, toolKey) },
+            props: { page, locale, pageKey: toolKey, tool },
+          });
+        }
+      }
 
       // Demo twin: same content, unfiltered product listings at `/all/`.
       if (isProductAllListingKey(pageKey)) {
@@ -63,15 +72,14 @@ export async function getStaticPaths() {
     });
 }
 
-const { page, locale = defaultLocale, pageKey = "", showAllProducts = false } = Astro.props;
-if (/^products\/exoweld\/(?:[a-z]-series|all)$/.test(pageKey) || pageKey === "products/exoweld") {
-  return Astro.redirect(
-    exoweldListingHref(locale, exoweldSeriesKey(pageKey), showAllProducts || page.data.draft),
-    301
-  );
-}
-const { Content } = await render(page);
-const frontmatter = showAllProducts ? { ...page.data, noindex: true } : page.data;
+const { page, locale = defaultLocale, pageKey = "", showAllProducts = false, tool } = Astro.props;
+const rendered = tool ? undefined : await render(page);
+const Content = rendered?.Content;
+const frontmatter = tool
+  ? { title: tool.title, description: tool.description }
+  : showAllProducts
+    ? { ...page.data, noindex: true }
+    : page.data;
 ---
 
 <Page
@@ -82,5 +90,14 @@ const frontmatter = showAllProducts ? { ...page.data, noindex: true } : page.dat
   disablePagefind={showAllProducts}
   noindex={showAllProducts || Boolean(page.data.noindex)}
 >
-  <Content />
+  {
+    tool ? (
+      <WeldingToolDetail
+        item={tool}
+        locale={locale}
+      />
+    ) : (
+      Content && <Content />
+    )
+  }
 </Page>

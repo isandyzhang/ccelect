@@ -50,38 +50,38 @@ for (const prefix of ["", "/en", "/ja"]) {
     expect(errors).toEqual([]);
   });
 
-  test(`${prefix || "zh-tw"}: CAD filters, product details and localized contact`, async ({
+  test(`${prefix || "zh-tw"}: series pages, product details and localized contact`, async ({
     page,
   }, testInfo) => {
     const errors = [];
+    const wSeries = `${prefix}/products/exoweld/w-series/`;
+    const gSeries = `${prefix}/products/exoweld/g-series/`;
 
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(`${prefix}/products/exoweld/w-series/`);
-    await expect(page).toHaveURL(`${prefix}/products/?series=w`);
-    const w = page.locator('[data-series-gallery="w"]');
-    const g = page.locator('[data-series-gallery="g"]');
-    const gFilter = page.locator('[data-series-filter="g"]');
 
-    await expect(w).toBeVisible();
-    await gFilter.press("Enter");
-    await expect(page).toHaveURL(`${prefix}/products/?series=g`);
-    await expect(gFilter).toHaveAttribute("aria-current", "true");
-    await expect(w).toBeHidden();
-    await expect(g.locator(".product-lineup__card-title")).toHaveText([
+    // Legacy showcase bookmarks soft-redirect to the series page.
+    await page.goto(`${prefix}/products/?series=w`);
+    await expect(page).toHaveURL(wSeries);
+
+    await page.goto(gSeries);
+    await expect(page).toHaveURL(gSeries);
+    await expect(page.locator(".product-series")).toBeVisible();
+    await expect(page.locator(".catalog-card-body h2")).toHaveText([
       "GEE",
       "GET",
       "GST",
       "GEY",
       "GEP",
     ]);
-    await g.locator('a[href$="/gee/"]').click();
+    await page.locator('a[href$="/gee/"]').click();
     await expect(page.locator("h1")).toHaveText("GEE");
     await expect(page.locator(".product-specs")).toContainText("140828");
     await expect(page.locator(".product-specs")).toContainText("22-325 mm²");
     await page.locator(".product-cta-secondary").click();
-    await expect(g).toBeVisible();
-    await page.locator('[data-series-filter="w"]').click();
-    await w.locator('a[href$="/we/"]').click();
+    await expect(page).toHaveURL(gSeries);
+
+    await page.goto(wSeries);
+    await page.locator('a[href$="/we/"]').click();
     await expect(page.locator("h1")).toHaveText("WE");
     const selector = page.locator("[data-mold-selector]");
 
@@ -93,10 +93,7 @@ for (const prefix of ["", "/en", "/ja"]) {
     const csv = await page.request.get("/downloads/we-mold-combinations-demo.csv");
 
     expect(await csv.text()).not.toMatch(/AWG|kcmil|nearest US/i);
-    await expect(page.locator(".product-cta-secondary")).toHaveAttribute(
-      "href",
-      `${prefix}/products/?series=w`
-    );
+    await expect(page.locator(".product-cta-secondary")).toHaveAttribute("href", wSeries);
     await expect(page.locator(".product-cta-primary")).toHaveAttribute(
       "href",
       `${prefix}/contact/`
@@ -111,9 +108,36 @@ for (const prefix of ["", "/en", "/ja"]) {
     await expect(page).toHaveURL(new RegExp(`${prefix}/contact/$`));
     expect(errors).toEqual([]);
   });
+
+  test(`${prefix || "zh-tw"}: welding tools open their own photo and description`, async ({
+    page,
+  }) => {
+    const catalog = `${prefix}/products/welding-tools/`;
+
+    await page.goto(`${catalog}#molds`);
+    await expect(page.locator(".catalog-card-hit")).toHaveCount(11);
+    const mold = page.locator("#molds");
+    const title = (await mold.locator("h2").textContent())?.trim();
+
+    await mold.locator(".catalog-card-hit").click();
+    await expect(page).toHaveURL(`${catalog}molds/`);
+    const detail = page.locator(".tool-detail");
+
+    await expect(detail.locator("h1")).toHaveText(title ?? "");
+    await expect(detail.locator(".tool-description")).not.toBeEmpty();
+    await expect(detail.locator("img")).toHaveCount(1);
+    await detail.locator("img").evaluate((img) => img.decode());
+    await expect(page.locator("[data-mold-selector]")).toHaveCount(0);
+    await detail.locator(".tool-back").click();
+    await expect(page).toHaveURL(`${catalog}#molds`);
+
+    await page.locator("#split-mold .catalog-card-hit").click();
+    await expect(page).toHaveURL(`${catalog}split-mold/`);
+    await expect(detail.locator("figcaption")).toBeVisible();
+  });
 }
 
-test("both product listings use the same CAD filters and mark drafts with a triangle", async ({
+test("both product listings mark draft series and link published series pages", async ({
   page,
 }) => {
   const labels = [];
@@ -125,24 +149,18 @@ test("both product listings use the same CAD filters and mark drafts with a tria
     const g = page.locator('[data-series-filter="g"]');
 
     await expect(filters).toHaveCount(8);
+    await expect(draft).toHaveJSProperty("tagName", "SPAN");
     await expect(draft.getByRole("img", { name: "規劃中", exact: true })).toBeVisible();
+    await expect(g).toHaveAttribute("href", "/products/exoweld/g-series/");
     await expect(g.locator("img")).not.toHaveAttribute("src", /140828/);
     await expect(g.locator(".product-lineup__draft-marker")).toHaveCount(0);
     labels.push(await filters.allTextContents());
-    await draft.click();
-    await expect(draft).toHaveAttribute("aria-current", "true");
-    const draftCards = page.locator('[data-series-gallery="s"] .product-lineup__card');
-
-    await expect(draftCards.locator(".product-lineup__card-title")).toHaveText([
-      "SHEA",
-      "SHEB",
-      "SVES",
-    ]);
-    await expect(draftCards.locator(".product-lineup__draft-marker")).toHaveCount(3);
-    await expect(draftCards.locator(".product-lineup__card-primary")).toHaveCount(0);
   }
 
   expect(labels[0]).toEqual(labels[1]);
+
+  await page.locator('[data-series-filter="g"]').click();
+  await expect(page).toHaveURL("/products/exoweld/g-series/");
 });
 
 test("search module download failure can be retried", async ({ page }) => {

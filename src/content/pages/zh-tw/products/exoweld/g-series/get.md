@@ -13,7 +13,7 @@ pageSections:
     imageHint: 型錄接點示意圖
     secondaryCta:
       text: 返回 G 系列型號
-      href: /products/?series=g
+      href: /products/exoweld/g-series/
     specifications:
       - label: 接點形式
         value: 接地棒對線 T 接

@@ -10,11 +10,10 @@ import {
 import { experienceText, localeFromPath } from "@i18n/experience";
 import { getCollection } from "astro:content";
 import {
-  exoweldListingHref,
+  exoweldSeriesHref,
   exoweldSeriesKey,
   getDraftProductPaths,
   isDraftHref,
-  isShowAllProductsPath,
 } from "../../../../utils/productVisibility";
 
 interface NavItem {
@@ -68,7 +67,6 @@ const locale = localeFromPath(Astro.url.pathname) as Locale;
 const copy = experienceText[locale] ?? experienceText[defaultLocale];
 
 const { families = [], helpHeading = "", helpTiles = [], class: className } = Astro.props as Props;
-const showAllProducts = isShowAllProductsPath(Astro.url.pathname);
 const draftPaths = await getDraftProductPaths();
 
 function markDraft<T extends { href: string; draft?: boolean }>(item: T, inherited: boolean) {
@@ -176,16 +174,16 @@ const seriesItems = new Map(
             >
               <ul class="product-lineup__chapternav-list">
                 {navItems.map((item) => {
-                  const Tile = item.draft && !item.series ? "span" : "a";
+                  const Tile = item.draft ? "span" : "a";
                   return (
                     <li>
                       <Tile
                         class="product-lineup__chapternav-item"
                         href={
-                          item.series
-                            ? exoweldListingHref(locale, item.series, showAllProducts)
-                            : item.draft
-                              ? undefined
+                          item.draft
+                            ? undefined
+                            : item.series
+                              ? exoweldSeriesHref(locale, item.series)
                               : item.href
                         }
                         data-series-filter={item.series}
@@ -348,39 +346,21 @@ const seriesItems = new Map(
 
       if (!fallback) continue;
 
-      const select = () => {
-        const requested = new URL(window.location.href).searchParams.get("series") ?? "";
-        const active = available.has(requested) ? requested : fallback;
-
-        for (const panel of panels) panel.hidden = panel.dataset.seriesGallery !== active;
-        for (const filter of filters) {
-          if (filter.dataset.seriesFilter === active) filter.setAttribute("aria-current", "true");
-          else filter.removeAttribute("aria-current");
+      // Legacy `/products/?series=w` bookmarks → canonical series page.
+      const requested = new URL(window.location.href).searchParams.get("series") ?? "";
+      if (requested && available.has(requested)) {
+        const match = filters.find((filter) => filter.dataset.seriesFilter === requested);
+        if (match?.href) {
+          window.location.replace(match.href);
+          continue;
         }
-      };
-
-      for (const filter of filters) {
-        filter.addEventListener(
-          "click",
-          (event) => {
-            if (
-              event.button !== 0 ||
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey
-            )
-              return;
-            event.preventDefault();
-            history.replaceState(history.state, "", filter.href);
-            select();
-          },
-          { signal }
-        );
       }
 
-      window.addEventListener("popstate", select, { signal });
-      select();
+      for (const panel of panels) panel.hidden = panel.dataset.seriesGallery !== fallback;
+      for (const filter of filters) {
+        if (filter.dataset.seriesFilter === fallback) filter.setAttribute("aria-current", "true");
+        else filter.removeAttribute("aria-current");
+      }
     }
 
     for (const gallery of galleries) {

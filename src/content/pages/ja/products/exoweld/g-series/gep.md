@@ -13,7 +13,7 @@ pageSections:
     imageHint: カタログの接続図
     secondaryCta:
       text: G シリーズの型番一覧に戻る
-      href: /ja/products/?series=g
+      href: /ja/products/exoweld/g-series/
     specifications:
       - label: 接続形式
         value: 接地棒と導体の平行接続

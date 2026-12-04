@@ -5,14 +5,37 @@ draft: true
 title: S シリーズ
 description: SHEA、SHEB、SVES など特殊接点形式。
 pageSections:
-  - _component: page-sections/products/product-catalog
-    eyebrowText: Exoweld ／ S シリーズ
-    heading: S シリーズ型番
-    subtext: S シリーズの接点型番を選択し、製品情報を確認するか営業へご連絡ください。
+  - _component: page-sections/products/product-series
+    eyebrowText: Exoweld エクソサーミック溶接
+    heading: S シリーズ
+    summary: S シリーズの接点型番を選択し、製品情報を確認するか営業へご連絡ください。
+    images:
+      - image: /src/assets/images/ccelect/products/shea/cutout.png
+        imageAlt: SHEA (AI product illustration)
+        caption: SHEA
+      - image: /src/assets/images/ccelect/products/sheb/cutout.png
+        imageAlt: SHEB (AI product illustration)
+        caption: SHEB
+      - image: /src/assets/images/ccelect/products/sves/cutout.png
+        imageAlt: SVES (AI product illustration)
+        caption: SVES
+    featuresHeading: 特長
+    detailsLabel: 詳細
+    features:
+      - 永久的な低抵抗接続を形成
+      - 分子レベルの溶融接合
+      - 外部電源不要の可搬設備
+      - 正式仕様は営業へご確認ください
+    productsHeading: 製品一覧
+    countLabel: 全 {count} 製品
     helpHeading: どのシリーズを選ぶか迷っていますか？
     helpText: 導体材質、線径、接点形式、数量、施工環境をお知らせください。製品選定をお手伝いします。
-    helpLink: /ja/contact/
-    helpLinkText: 営業へ連絡
+    primaryCta:
+      text: お問い合わせ
+      href: /ja/contact/
+    secondaryCta:
+      text: Exoweld に戻る
+      href: /ja/products/exoweld/
     items:
       - id: shea
         category: Exoweld ／ S シリーズ

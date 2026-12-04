@@ -5,14 +5,43 @@ draft: true
 title: C 系列
 description: CSHEA、CSHTA、CSVES、CWL、CWE 系列接點形式。
 pageSections:
-  - _component: page-sections/products/product-catalog
-    eyebrowText: Exoweld ／ C 系列
-    heading: C 系列型號
-    subtext: 選擇 C 系列接點型號，查看產品資訊或聯絡業務確認規格。
+  - _component: page-sections/products/product-series
+    eyebrowText: Exoweld 熱熔接
+    heading: C 系列
+    summary: 選擇 C 系列接點型號，查看產品資訊或聯絡業務確認規格。
+    images:
+      - image: /images/ccelect/products/cshea/diagram.svg
+        imageAlt: CSHEA 接點示意圖
+        caption: CSHEA
+      - image: /images/ccelect/products/cshta/diagram.svg
+        imageAlt: CSHTA 接點示意圖
+        caption: CSHTA
+      - image: /images/ccelect/products/csves/diagram.svg
+        imageAlt: CSVES 接點示意圖
+        caption: CSVES
+      - image: /images/ccelect/products/cwl/diagram.svg
+        imageAlt: CWL 接點示意圖
+        caption: CWL
+      - image: /images/ccelect/products/cwe/diagram.svg
+        imageAlt: CWE 接點示意圖
+        caption: CWE
+    featuresHeading: 功能
+    detailsLabel: 詳情
+    features:
+      - 形成永久性低電阻連接
+      - 提供分子級熔接
+      - 便攜安裝設備，無需外部電源
+      - 正式規格請洽業務確認
+    productsHeading: 商品列表
+    countLabel: 共 {count} 個商品
     helpHeading: 不確定該選哪一系列？
     helpText: 提供導體材質、線徑、接點形式、需求數量及施工環境，我們會協助確認產品與報價。
-    helpLink: /contact/
-    helpLinkText: 聯絡工程業務
+    primaryCta:
+      text: 聯絡我們
+      href: /contact/
+    secondaryCta:
+      text: 返回 Exoweld
+      href: /products/exoweld/
     items:
       - id: cshea
         category: Exoweld ／ C 系列

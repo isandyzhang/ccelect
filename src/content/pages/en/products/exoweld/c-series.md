@@ -5,14 +5,43 @@ draft: true
 title: C series
 description: CSHEA, CSHTA, CSVES, CWL, CWE joint forms.
 pageSections:
-  - _component: page-sections/products/product-catalog
-    eyebrowText: Exoweld / C series
-    heading: C series models
-    subtext: Choose a C series joint model to view product details or contact sales.
+  - _component: page-sections/products/product-series
+    eyebrowText: Exoweld exothermic welding
+    heading: C series
+    summary: Choose a C series joint model to view product details or contact sales.
+    images:
+      - image: /images/ccelect/products/cshea/diagram.svg
+        imageAlt: CSHEA connection diagram
+        caption: CSHEA
+      - image: /images/ccelect/products/cshta/diagram.svg
+        imageAlt: CSHTA connection diagram
+        caption: CSHTA
+      - image: /images/ccelect/products/csves/diagram.svg
+        imageAlt: CSVES connection diagram
+        caption: CSVES
+      - image: /images/ccelect/products/cwl/diagram.svg
+        imageAlt: CWL connection diagram
+        caption: CWL
+      - image: /images/ccelect/products/cwe/diagram.svg
+        imageAlt: CWE connection diagram
+        caption: CWE
+    featuresHeading: Features
+    detailsLabel: Details
+    features:
+      - Forms a permanent low-resistance connection
+      - Molecular weld bond
+      - Portable equipment, no external power
+      - Confirm final specs with sales
+    productsHeading: Products
+    countLabel: {count} products
     helpHeading: Not sure which series to choose?
     helpText: Share conductor material, size, joint type, quantity, and site conditions. We will help confirm the right product.
-    helpLink: /en/contact/
-    helpLinkText: Contact sales
+    primaryCta:
+      text: Contact us
+      href: /en/contact/
+    secondaryCta:
+      text: Back to Exoweld
+      href: /en/products/exoweld/
     items:
       - id: cshea
         category: Exoweld / C series

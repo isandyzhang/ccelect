@@ -110,66 +110,66 @@ pageSections:
             description: Graphite mold matched to the joint form.
             image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
             imageAlt: Graphite investment mold
-            href: /en/products/welding-tools/#molds
+            href: /en/products/welding-tools/molds/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: Foil pack
             description: Foil-packed weld metal for use with the mold and igniter.
             image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
             imageAlt: Foil-packed weld metal
-            href: /en/products/welding-tools/#powder
+            href: /en/products/welding-tools/powder/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: Igniter
             description: Handheld ignition tool for exothermic welding.
             image: /src/assets/images/ccelect/accessories/lighter/cutout.png
-            href: /en/products/welding-tools/#igniter
+            href: /en/products/welding-tools/igniter/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: Mold clamp
             description: Twin-handle clamp for securing the mold.
             image: /src/assets/images/ccelect/accessories/handle/cutout.png
-            href: /en/products/welding-tools/#clamps
+            href: /en/products/welding-tools/clamps/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: Cleaning brush
             description: Wooden-handled brush for mold cleaning.
             image: /src/assets/images/ccelect/accessories/brush/cutout.png
-            href: /en/products/welding-tools/#brush
+            href: /en/products/welding-tools/brush/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: Mold scraper
             description: Bent-shaft scraper for mold cleaning.
             image: /src/assets/images/ccelect/accessories/clean-shave/cutout.png
-            href: /en/products/welding-tools/#scraper
+            href: /en/products/welding-tools/scraper/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: Split mold
             description: Split graphite mold that opens for the joint form.
             image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
             imageAlt: Split graphite mold
-            href: /en/products/welding-tools/#molds
+            href: /en/products/welding-tools/split-mold/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: Wear plate
             description: Wear plate used with the graphite mold.
             image: /src/assets/images/ccelect/accessories/wear-plate/diagram.jpg
             imageAlt: Mold wear plate
-            href: /en/products/welding-tools/#molds
+            href: /en/products/welding-tools/wear-plate/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: Chain clamp
             description: Chain clamp, including CL-3CH and CL-3CV.
             image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
             imageAlt: Chain mold clamp
-            href: /en/products/welding-tools/#clamps
+            href: /en/products/welding-tools/clamp-chain/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: ML-3 clamp
             description: ML-3 clamp for securing the mold.
             image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
             imageAlt: ML-3 mold clamp
-            href: /en/products/welding-tools/#clamps
+            href: /en/products/welding-tools/clamp-ml3/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
       - id: grounding-components

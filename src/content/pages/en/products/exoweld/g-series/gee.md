@@ -13,7 +13,7 @@ pageSections:
     imageHint: Connection diagram from the catalog
     secondaryCta:
       text: Back to G series models
-      href: /en/products/?series=g
+      href: /en/products/exoweld/g-series/
     specifications:
       - label: Connection type
         value: Ground rod to wire end/run

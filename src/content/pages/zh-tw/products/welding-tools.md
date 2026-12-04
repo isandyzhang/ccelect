@@ -14,78 +14,62 @@ pageSections:
     helpLinkText: 聯絡工程業務
     items:
       - id: molds
-        category: 模具
-        title: 熔模與分割型熔模
-        description: 火泥熔模、分割型熔模及耐磨板等石墨模具相關品項。
+        title: 火泥熔模
+        description: 依接點形式和導體尺寸選配的石墨熔模。
         image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
-        imageAlt: 火泥石墨熔模實拍（WE 型）
-        images:
-          - image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
-            imageAlt: 火泥石墨熔模實拍（WE 型）
-          - image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
-            imageAlt: 分割型熔模示意圖
-        specifications:
-          - 火泥熔模
-          - 分割型熔模
-          - 耐磨板
-        href: /contact/
+        href: /products/welding-tools/molds/
+      - id: split-mold
+        title: 分割型熔模
+        description: 模體可分開，便於配合接點位置放入導體。
+        image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
+        illustration: true
+        href: /products/welding-tools/split-mold/
+      - id: wear-plate
+        title: 耐磨板
+        description: 搭配石墨熔模使用的耐磨配件。
+        image: /src/assets/images/ccelect/accessories/wear-plate/diagram.jpg
+        illustration: true
+        href: /products/welding-tools/wear-plate/
       - id: powder
-        category: 耗材
-        title: 熔接劑與點火清模
-        description: 鋁箔包熔接劑、點火機、清模板及毛刷等品項。
+        title: 鋁箔包熔接劑
+        description: '配合對應熔模使用的鋁箔包熔接劑，照片為 #45 包裝。'
         image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
-        imageAlt: 鋁箔包熔接劑
-        images:
-          - image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
-            imageAlt: EXOWELD #45 鋁箔包熔接劑去背實拍
-          - image: /src/assets/images/ccelect/accessories/foil-pack/diagram.jpg
-            imageAlt: 鋁箔包熔接劑
-        specifications:
-          - 熔接劑
-          - 點火機
-          - 清模工具
-        href: /contact/
-      - id: clamps
-        category: 固定工具
-        title: 模夾
-        description: 泛用模夾、鏈條模夾及 ML-3 模夾等固定工具。
-        image: /src/assets/images/ccelect/accessories/handle/cutout.png
-        imageAlt: 黑色雙把手模夾實拍
-        specifications:
-          - 泛用模夾
-          - 鏈條模夾
-          - ML-3
-        href: /contact/
-      - id: field-tools
-        category: 現場用品
-        title: 施工附屬工具
-        description: 電纜剪線鉗、卡式噴燈及工具箱等現場用品。
-        image: /src/assets/images/ccelect/accessories/field-tools.jpg
-        imageAlt: EXOWELD 現場施工工具組
-        specifications:
-          - 剪線鉗
-          - 卡式噴燈
-          - 工具箱
-        href: /contact/
+        href: /products/welding-tools/powder/
       - id: igniter
-        category: 點火工具
         title: 點火機
-        description: 熱熔接作業使用的手持式點火工具。
+        description: 供熱熔接作業使用的手持式點火工具。
         image: /src/assets/images/ccelect/accessories/lighter/cutout.png
-        imageAlt: 手持式金屬點火機實拍
-        href: /contact/
+        href: /products/welding-tools/igniter/
+      - id: clamps
+        title: 雙把手模夾
+        description: 雙把手設計，用於夾合與固定熔模。
+        image: /src/assets/images/ccelect/accessories/handle/cutout.png
+        href: /products/welding-tools/clamps/
+      - id: clamp-chain
+        title: 鏈條模夾
+        description: 鏈條式熔模固定工具，型號有 CL-3CH 與 CL-3CV。
+        image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
+        illustration: true
+        href: /products/welding-tools/clamp-chain/
+      - id: clamp-ml3
+        title: ML-3 模夾
+        description: 用於固定熔模的 ML-3 型模夾。
+        image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
+        illustration: true
+        href: /products/welding-tools/clamp-ml3/
       - id: brush
-        category: 清潔工具
-        title: 毛刷
-        description: 木柄毛刷，供模具清潔作業使用。
+        title: 清模毛刷
+        description: 供模具清潔使用的木柄毛刷。
         image: /src/assets/images/ccelect/accessories/brush/cutout.png
-        imageAlt: 木柄毛刷實拍
-        href: /contact/
+        href: /products/welding-tools/brush/
       - id: scraper
-        category: 清潔工具
         title: 清模鏟
-        description: 供模具清理作業使用的清模鏟。
+        description: 供模具清理使用的彎柄清模鏟。
         image: /src/assets/images/ccelect/accessories/clean-shave/cutout.png
-        imageAlt: 黑色清模鏟實拍
-        href: /contact/
+        href: /products/welding-tools/scraper/
+      - id: field-tools
+        title: 現場施工工具組
+        description: 供現場備料與作業使用的工具組，包含剪線鉗、卡式噴燈及工具箱等。
+        image: /src/assets/images/ccelect/accessories/field-tools.jpg
+        href: /products/welding-tools/field-tools/
 ---

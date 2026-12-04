@@ -5,14 +5,40 @@ draft: true
 title: P series
 description: PK, PV, PY, and PT joint forms.
 pageSections:
-  - _component: page-sections/products/product-catalog
-    eyebrowText: Exoweld / P series
-    heading: P series models
-    subtext: Choose a P series joint model to view product details or contact sales.
+  - _component: page-sections/products/product-series
+    eyebrowText: Exoweld exothermic welding
+    heading: P series
+    summary: Choose a P series joint model to view product details or contact sales.
+    images:
+      - image: /images/ccelect/products/pk/diagram.svg
+        imageAlt: PK connection diagram
+        caption: PK
+      - image: /images/ccelect/products/pv/diagram.svg
+        imageAlt: PV connection diagram
+        caption: PV
+      - image: /images/ccelect/products/py/diagram.svg
+        imageAlt: PY connection diagram
+        caption: PY
+      - image: /images/ccelect/products/pt/diagram.svg
+        imageAlt: PT connection diagram
+        caption: PT
+    featuresHeading: Features
+    detailsLabel: Details
+    features:
+      - Forms a permanent low-resistance connection
+      - Molecular weld bond
+      - Portable equipment, no external power
+      - Confirm final specs with sales
+    productsHeading: Products
+    countLabel: {count} products
     helpHeading: Not sure which series to choose?
     helpText: Share conductor material, size, joint type, quantity, and site conditions. We will help confirm the right product.
-    helpLink: /en/contact/
-    helpLinkText: Contact sales
+    primaryCta:
+      text: Contact us
+      href: /en/contact/
+    secondaryCta:
+      text: Back to Exoweld
+      href: /en/products/exoweld/
     items:
       - id: pk
         category: Exoweld / P series

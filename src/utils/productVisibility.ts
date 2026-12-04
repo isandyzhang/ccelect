@@ -5,6 +5,12 @@ export function exoweldSeriesKey(path?: string): string | undefined {
   return path?.match(/(?:^|\/)products\/exoweld\/([a-z])-series(?:\/|$)/)?.[1];
 }
 
+/** Canonical Exoweld series page, e.g. `/products/exoweld/w-series/`. */
+export function exoweldSeriesHref(locale: Locale, series: string): string {
+  return localizedHref(locale, `products/exoweld/${series}-series`);
+}
+
+/** Products showcase with optional series highlight (legacy bookmarks / lineup deep-link). */
 export function exoweldListingHref(locale: Locale, series?: string, showAll = false): string {
   const path = localizedHref(locale, showAll ? "products/all" : "products");
 
