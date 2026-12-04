@@ -8,33 +8,33 @@ pageSections:
     eyebrowText: Exoweld 熱熔接
     heading: W 系列
     summary: Exoweld 石墨熔模設計與建造，適用於多種連接方式與導體組合。
-    images:
-      - image: /src/assets/images/ccelect/products/we/photo-hero.jpg
-        imageAlt: WE 熔接完成的銅導體接點
-        caption: WE
-      - image: /src/assets/images/ccelect/products/we/photo-mold-open.jpg
-        imageAlt: WE 開啟的石墨熔模
-        caption: WE 熔模
-      - image: /src/assets/images/ccelect/products/wt/photo-hero.jpg
-        imageAlt: WT 熔接完成的銅導體接點
+    applicationsLabel: 接點形式示意
+    applicationImages:
+      - image: /src/assets/images/ccelect/products/we/diagram.jpg
+        imageAlt: WE 接點示意
+        caption: WE / WES
+        targetId: we
+      - image: /src/assets/images/ccelect/products/wt/diagram.jpg
+        imageAlt: WT 接點示意
         caption: WT
-      - image: /src/assets/images/ccelect/products/wt/photo-mold-open.jpg
-        imageAlt: WT 開啟的石墨熔模
-        caption: WT 熔模
-      - image: /src/assets/images/ccelect/products/wx/photo-hero.jpg
-        imageAlt: WX 熔接完成的銅導體接點
+        targetId: wt
+      - image: /images/ccelect/products/wx/diagram.svg
+        imageAlt: WX 接點示意
         caption: WX
-      - image: /src/assets/images/ccelect/products/wx/photo-mold-open.jpg
-        imageAlt: WX 開啟的石墨熔模
-        caption: WX 熔模
-      - image: /src/assets/images/ccelect/products/wxl/photo-hero.jpg
-        imageAlt: WXL 熔接完成的銅導體接點
+        targetId: wx
+      - image: /src/assets/images/ccelect/products/wp/diagram.jpg
+        imageAlt: WP 接點示意
+        caption: WP
+        targetId: wp
+      - image: /src/assets/images/ccelect/products/wl/diagram.jpg
+        imageAlt: WL 接點示意
+        caption: WL
+        targetId: wl
+      - image: /src/assets/images/ccelect/products/wxl/diagram.jpg
+        imageAlt: WXL 接點示意
         caption: WXL
-      - image: /src/assets/images/ccelect/products/wxl/photo-mold-open.jpg
-        imageAlt: WXL 開啟的石墨熔模
-        caption: WXL 熔模
+        targetId: wxl
     featuresHeading: 功能
-    detailsLabel: 詳情
     features:
       - 形成永久性低電阻連接
       - 提供分子級熔接
@@ -78,55 +78,49 @@ pageSections:
       - id: we
         category: Exoweld ／ W 系列
         title: WE
-        description: WE 銅導體接點型號（Demo）。實際熔模與導體規格請洽業務。
-        image: /src/assets/images/ccelect/products/we/cutout.png
-        imageAlt: WE 直通示意圖
-        specifications:
-          - WE
+        description: 銅導體「一字型」對接接頭，適用於水平直線延長連接。
+        note: 規格與適用導體請洽業務
+        image: /src/assets/images/ccelect/products/we/photo-hero.jpg
+        imageAlt: WE 銅導體接點實拍
         href: /products/exoweld/w-series/we/
       - id: wt
         category: Exoweld ／ W 系列
         title: WT
-        description: WT 銅導體接點型號（Demo）。實際熔模與導體規格請洽業務。
-        image: /src/assets/images/ccelect/products/wt/cutout.png
-        imageAlt: WT T 接示意圖
-        specifications:
-          - WT
+        description: 銅導體「T 字型」分支接頭，適用於主幹線與垂直分支連接。
+        note: 規格與適用導體請洽業務
+        image: /src/assets/images/ccelect/products/wt/photo-hero.jpg
+        imageAlt: WT 銅導體接點實拍
         href: /products/exoweld/w-series/wt/
       - id: wx
         category: Exoweld ／ W 系列
         title: WX
-        description: WX 銅導體接點型號（Demo）。實際熔模與導體規格請洽業務。
-        image: /src/assets/images/ccelect/products/wx/cutout.png
-        imageAlt: WX 交叉示意圖
-        specifications:
-          - WX
+        description: 銅導體「十字型」交叉接頭，適用於接地網交錯節點連接。
+        note: 規格與適用導體請洽業務
+        image: /src/assets/images/ccelect/products/wx/photo-hero.jpg
+        imageAlt: WX 銅導體接點實拍
         href: /products/exoweld/w-series/wx/
       - id: wp
         category: Exoweld ／ W 系列
         title: WP
-        description: WP 銅導體接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: 銅導體「平行」搭接接頭，適用於雙導體並聯導通連接。
+        note: 規格與適用導體請洽業務
         image: /src/assets/images/ccelect/products/wp/cutout.png
-        imageAlt: WP 平行示意圖
-        specifications:
-          - WP
+        imageAlt: WP 平行接點示意
         href: /products/exoweld/w-series/wp/
       - id: wl
         category: Exoweld ／ W 系列
         title: WL
-        description: WL 銅導體接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: 銅導體「L 型」轉角接頭，適用於直角轉向配線連接。
+        note: 規格與適用導體請洽業務
         image: /src/assets/images/ccelect/products/wl/cutout.png
-        imageAlt: WL L 接示意圖
-        specifications:
-          - WL
+        imageAlt: WL L 接示意
         href: /products/exoweld/w-series/wl/
       - id: wxl
         category: Exoweld ／ W 系列
         title: WXL
-        description: WXL 銅導體接點型號（Demo）。實際熔模與導體規格請洽業務。
-        image: /src/assets/images/ccelect/products/wxl/cutout.png
-        imageAlt: WXL 交叉示意圖
-        specifications:
-          - WXL
+        description: 銅導體「立體交叉」接頭，適用於上下層不同平面導體連接。
+        note: 規格與適用導體請洽業務
+        image: /src/assets/images/ccelect/products/wxl/photo-hero.jpg
+        imageAlt: WXL 銅導體接點實拍
         href: /products/exoweld/w-series/wxl/
 ---

@@ -7,6 +7,8 @@ export interface ProductSeriesGalleryItem {
   image: string;
   imageAlt?: string;
   caption?: string;
+  /** Scroll target for CAD tiles, e.g. catalog card id. */
+  targetId?: string;
 }
 
 export interface ProductSeriesVideoItem {

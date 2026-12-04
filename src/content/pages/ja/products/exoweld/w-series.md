@@ -8,33 +8,27 @@ pageSections:
     eyebrowText: Exoweld 熱熔接
     heading: W シリーズ
     summary: Exoweld グラファイト溶模は、さまざまな接続形式と導体組合せ向けに設計されています。
-    images:
-      - image: /src/assets/images/ccelect/products/we/photo-hero.jpg
-        imageAlt: WE 熔接完了後の銅導体接点
+    applicationsLabel: 接点形式図
+    applicationImages:
+      - image: /src/assets/images/ccelect/products/we/diagram.jpg
+        imageAlt: WE 接点図
         caption: WE
-      - image: /src/assets/images/ccelect/products/we/photo-mold-open.jpg
-        imageAlt: WE 開放グラファイト溶模
-        caption: WE 溶模
-      - image: /src/assets/images/ccelect/products/wt/photo-hero.jpg
-        imageAlt: WT 熔接完了後の銅導体接点
+      - image: /src/assets/images/ccelect/products/wt/diagram.jpg
+        imageAlt: WT 接点図
         caption: WT
-      - image: /src/assets/images/ccelect/products/wt/photo-mold-open.jpg
-        imageAlt: WT 開放グラファイト溶模
-        caption: WT 溶模
-      - image: /src/assets/images/ccelect/products/wx/photo-hero.jpg
-        imageAlt: WX 熔接完了後の銅導体接点
+      - image: /images/ccelect/products/wx/diagram.svg
+        imageAlt: WX 接点図
         caption: WX
-      - image: /src/assets/images/ccelect/products/wx/photo-mold-open.jpg
-        imageAlt: WX 開放グラファイト溶模
-        caption: WX 溶模
-      - image: /src/assets/images/ccelect/products/wxl/photo-hero.jpg
-        imageAlt: WXL 熔接完了後の銅導体接点
+      - image: /src/assets/images/ccelect/products/wp/diagram.jpg
+        imageAlt: WP 接点図
+        caption: WP
+      - image: /src/assets/images/ccelect/products/wl/diagram.jpg
+        imageAlt: WL 接点図
+        caption: WL
+      - image: /src/assets/images/ccelect/products/wxl/diagram.jpg
+        imageAlt: WXL 接点図
         caption: WXL
-      - image: /src/assets/images/ccelect/products/wxl/photo-mold-open.jpg
-        imageAlt: WXL 開放グラファイト溶模
-        caption: WXL 溶模
     featuresHeading: 機能
-    detailsLabel: 詳細
     features:
       - 永久的な低抵抗接続を形成
       - 分子レベルの熔接を提供

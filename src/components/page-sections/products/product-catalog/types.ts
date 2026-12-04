@@ -7,6 +7,7 @@ export interface CatalogItem {
   id?: string;
   title: string;
   description?: string;
+  note?: string;
   category?: string;
   image?: string;
   imageAlt?: string;

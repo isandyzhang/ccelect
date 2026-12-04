@@ -10,7 +10,6 @@ import type { CatalogItem } from "../product-catalog/types";
 import type {
   ProductSeriesCta,
   ProductSeriesGalleryItem,
-  ProductSeriesProjectItem,
   ProductSeriesVideoItem,
 } from "./types";
 
@@ -23,14 +22,11 @@ interface Props {
   images?: ProductSeriesGalleryItem[];
   featuresHeading?: string;
   features?: string[];
-  detailsLabel?: string;
   productsHeading?: string;
   applicationsLabel?: string;
   applicationImages?: ProductSeriesGalleryItem[];
   videosLabel?: string;
   videos?: ProductSeriesVideoItem[];
-  projectsLabel?: string;
-  projects?: ProductSeriesProjectItem[];
   items?: CatalogItem[];
   helpHeading?: string;
   helpText?: string;
@@ -48,14 +44,11 @@ const {
   images = [],
   featuresHeading = messages.features,
   features = [],
-  detailsLabel = messages.details,
   productsHeading = messages.products,
   applicationsLabel = messages.applications,
   applicationImages = [],
   videosLabel = messages.videos,
   videos = [],
-  projectsLabel = messages.projects,
-  projects = [],
   items = [],
   helpHeading = messages.contact,
   helpText = "",
@@ -66,20 +59,35 @@ const {
 
 const localizedContact = (href: string) => contactHref(Astro.url.pathname, href);
 
-const gallery: ProductSeriesGalleryItem[] =
+const cadFromItems: ProductSeriesGalleryItem[] = items.flatMap((item) => {
+  if (!item.image) return [];
+  return [
+    {
+      image: item.image,
+      imageAlt: item.imageAlt || item.title,
+      caption: item.title,
+    },
+  ];
+});
+
+const cadFromLegacy: ProductSeriesGalleryItem[] =
   images.length > 0 ? images : image ? [{ image, imageAlt }] : [];
+
+/** Prefer explicit CAD diagrams; otherwise product-card art / legacy gallery. */
+const cadImages: ProductSeriesGalleryItem[] =
+  applicationImages.length > 0
+    ? applicationImages
+    : cadFromItems.length > 0
+      ? cadFromItems
+      : cadFromLegacy;
 
 const itemCountLabel = countLabel.replace("{count}", String(items.length));
 
-const tabsId = `series-${crypto.randomUUID()}`;
-
-const tabs = [
-  { id: "products", label: productsHeading },
-  { id: "details", label: detailsLabel },
-  ...(applicationImages.length > 0 ? [{ id: "applications", label: applicationsLabel }] : []),
-  ...(videos.length > 0 ? [{ id: "videos", label: videosLabel }] : []),
-  ...(projects.length > 0 ? [{ id: "projects", label: projectsLabel }] : []),
-];
+function resolveCadTargetId(item: ProductSeriesGalleryItem) {
+  if (item.targetId) return item.targetId;
+  const key = (item.caption || "").trim().toLowerCase().split(/[\s/]/)[0];
+  return items.find((entry) => entry.id === key || entry.title.toLowerCase() === key)?.id;
+}
 ---
 
 <section
@@ -87,330 +95,30 @@ const tabs = [
   data-theme="light"
 >
   <div class="product-series-shell">
-    <div class="series-main">
-      <div class="series-hero">
+    <header class="series-intro">
+      <div class="series-copy">
+        {eyebrowText && <p class="series-eyebrow">{eyebrowText}</p>}
+        <h1>{heading}</h1>
+        {summary && <p class="series-summary">{summary}</p>}
         {
-          gallery.length > 0 && (
-            <div
-              class="series-gallery"
-              data-series-gallery
-            >
-              <div
-                class="series-gallery-track"
-                data-series-track
-              >
-                {gallery.map((item, index) => (
-                  <figure class="series-gallery-slide">
-                    <div class="series-media-frame">
-                      <Image
-                        class="series-gallery-image"
-                        source={item.image}
-                        alt={item.imageAlt || heading}
-                        aspectRatio="square"
-                        sizes="(max-width: 900px) 100vw, 42vw"
-                        priority={index === 0}
-                      />
-                    </div>
-                    {item.caption && <figcaption>{item.caption}</figcaption>}
-                  </figure>
+          features.length > 0 && (
+            <div class="series-features">
+              <h2 class="series-features-heading">{featuresHeading}</h2>
+              <ul>
+                {features.map((feature) => (
+                  <li>
+                    <span
+                      class="series-feature-mark"
+                      aria-hidden="true"
+                    />
+                    <span>{feature}</span>
+                  </li>
                 ))}
-              </div>
-              {gallery.length > 1 && (
-                <>
-                  <div class="series-gallery-nav">
-                    <button
-                      type="button"
-                      data-gallery-prev
-                      aria-label={messages.previous}
-                    >
-                      <Icon
-                        name="chevron-left"
-                        size="none"
-                        aria-hidden="true"
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      data-gallery-next
-                      aria-label={messages.next}
-                    >
-                      <Icon
-                        name="chevron-right"
-                        size="none"
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </div>
-                  <div
-                    class="series-gallery-dots"
-                    data-series-dots
-                    role="group"
-                    aria-label={messages.image}
-                  >
-                    {gallery.map((_, index) => (
-                      <button
-                        type="button"
-                        class:list={["series-gallery-dot", index === 0 && "is-active"]}
-                        aria-label={`${messages.image} ${index + 1}`}
-                        aria-pressed={index === 0}
-                        data-index={index}
-                      />
-                    ))}
-                  </div>
-                </>
-              )}
+              </ul>
             </div>
           )
         }
-
-        <div class="series-copy">
-          {eyebrowText && <p class="series-eyebrow">{eyebrowText}</p>}
-          <h1>{heading}</h1>
-          {summary && <p class="series-summary">{summary}</p>}
-        </div>
-      </div>
-
-      <div
-        class="series-tabs"
-        role="tablist"
-        aria-label={messages.series}
-        data-series-tabs
-      >
-        {
-          tabs.map((tab, index) => (
-            <button
-              type="button"
-              class:list={[index === 0 && "is-active"]}
-              role="tab"
-              id={`${tabsId}-tab-${tab.id}`}
-              aria-controls={`${tabsId}-panel-${tab.id}`}
-              tabindex={index === 0 ? 0 : -1}
-              aria-selected={index === 0 ? "true" : "false"}
-              data-tab={tab.id}
-            >
-              {tab.label}
-            </button>
-          ))
-        }
-      </div>
-
-      <div
-        class="series-panels"
-        data-series-panels
-      >
-        <section
-          class="series-panel series-products is-active"
-          data-panel="products"
-          id={`${tabsId}-panel-products`}
-          aria-labelledby={`${tabsId}-tab-products`}
-          tabindex="0"
-          role="tabpanel"
-        >
-          <div class="series-products-head">
-            <h2>{productsHeading}</h2>
-            <p>{itemCountLabel}</p>
-          </div>
-          {
-            items.length > 0 ? (
-              <div class="series-products-grid">
-                {items.map((item) => (
-                  <ProductCatalogCard
-                    item={item}
-                    fallbackHref={localizedContact(primaryCta.href)}
-                  />
-                ))}
-              </div>
-            ) : (
-              <p class="series-empty">{messages.pending}</p>
-            )
-          }
-        </section>
-
-        <section
-          class="series-panel series-details"
-          data-panel="details"
-          id={`${tabsId}-panel-details`}
-          aria-labelledby={`${tabsId}-tab-details`}
-          tabindex="0"
-          role="tabpanel"
-          hidden
-        >
-          <h2>{featuresHeading}</h2>
-          {
-            features.length > 0 ? (
-              <ul>
-                {features.map((feature) => (
-                  <li>{feature}</li>
-                ))}
-              </ul>
-            ) : (
-              <p class="series-empty">DUMMY：詳情內容待補。</p>
-            )
-          }
-        </section>
-
-        {
-          applicationImages.length > 0 && (
-            <section
-              class="series-panel series-applications"
-              data-panel="applications"
-              id={`${tabsId}-panel-applications`}
-              aria-labelledby={`${tabsId}-tab-applications`}
-              tabindex="0"
-              role="tabpanel"
-              hidden
-            >
-              <h2>{applicationsLabel}</h2>
-              {applicationImages.length > 0 ? (
-                <div class="series-media-grid">
-                  {applicationImages.map((item) => (
-                    <figure>
-                      <div class="series-media-frame">
-                        <Image
-                          class="series-application-desktop"
-                          source={item.image}
-                          alt={item.imageAlt || heading}
-                          aspectRatio="landscape"
-                          sizes="(max-width: 900px) 100vw, 30vw"
-                        />
-                        <Image
-                          class="series-application-mobile"
-                          source={item.image}
-                          alt={item.imageAlt || heading}
-                          sizes="100vw"
-                        />
-                      </div>
-                      <figcaption>{item.caption || "DUMMY 應用場景"}</figcaption>
-                    </figure>
-                  ))}
-                </div>
-              ) : (
-                <p class="series-empty">DUMMY：應用場景圖片待補。</p>
-              )}
-            </section>
-          )
-        }
-
-        {
-          videos.length > 0 && (
-            <section
-              class="series-panel series-videos"
-              data-panel="videos"
-              id={`${tabsId}-panel-videos`}
-              aria-labelledby={`${tabsId}-tab-videos`}
-              tabindex="0"
-              role="tabpanel"
-              hidden
-            >
-              <h2>{videosLabel}</h2>
-              {videos.length > 0 ? (
-                <div class="series-media-grid">
-                  {videos.map((video) => (
-                    <article class="series-video-card">
-                      {video.videoId ? (
-                        <lite-youtube
-                          class="series-video-embed"
-                          videoid={video.videoId}
-                          videotitle={video.title}
-                        >
-                          <a
-                            class="lite-youtube-fallback"
-                            href={video.href || `https://www.youtube.com/watch?v=${video.videoId}`}
-                          >
-                            {video.title}
-                          </a>
-                        </lite-youtube>
-                      ) : (
-                        <div class="series-video-thumb">
-                          {video.thumbnail ? (
-                            <Image
-                              source={video.thumbnail}
-                              alt={video.title}
-                              aspectRatio="landscape"
-                              sizes="(max-width: 900px) 100vw, 30vw"
-                            />
-                          ) : (
-                            <span>DUMMY VIDEO</span>
-                          )}
-                          <span
-                            class="series-video-play"
-                            aria-hidden="true"
-                          >
-                            <Icon
-                              name="play-circle"
-                              size="none"
-                            />
-                          </span>
-                        </div>
-                      )}
-                      <div class="series-video-copy">
-                        <h3>{video.title}</h3>
-                        {video.description && <p>{video.description}</p>}
-                        <a href={video.href || "#"}>
-                          {video.linkText || (video.href ? "觀看影片" : "DUMMY 連結")}
-                        </a>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <p class="series-empty">DUMMY：影片內容待補。</p>
-              )}
-            </section>
-          )
-        }
-
-        {
-          projects.length > 0 && (
-            <section
-              class="series-panel series-projects"
-              data-panel="projects"
-              id={`${tabsId}-panel-projects`}
-              aria-labelledby={`${tabsId}-tab-projects`}
-              tabindex="0"
-              role="tabpanel"
-              hidden
-            >
-              <h2>{projectsLabel}</h2>
-              {projects.length > 0 ? (
-                <div class="series-media-grid">
-                  {projects.map((project) => (
-                    <article class="series-project-card">
-                      <div class="series-media-frame">
-                        <Image
-                          source={project.image || "/src/assets/images/ccelect/placeholders/product-5.svg"}
-                          alt={project.imageAlt || project.title}
-                          aspectRatio="landscape"
-                          sizes="(max-width: 900px) 100vw, 30vw"
-                        />
-                      </div>
-                      <div class="series-project-copy">
-                        <h3>{project.title}</h3>
-                        {project.description && <p>{project.description}</p>}
-                        <a href={project.href || "/projects/"}>
-                          {project.href ? "查看實績" : "DUMMY 實績"}
-                        </a>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <p class="series-empty">DUMMY：工程實績待補。</p>
-              )}
-            </section>
-          )
-        }
-      </div>
-
-      <aside
-        class="series-help"
-        id="series-help"
-      >
-        <div class="series-help-copy">
-          <h2>{helpHeading}</h2>
-          {helpText && <p>{helpText}</p>}
-        </div>
-        <div class="series-help-actions">
+        <div class="series-intro-actions">
           <a
             class="series-cta-primary"
             href={localizedContact(primaryCta.href)}
@@ -433,160 +141,180 @@ const tabs = [
             )
           }
         </div>
-      </aside>
-    </div>
+      </div>
+
+      {
+        cadImages.length > 0 && (
+          <div
+            class="series-cad"
+            aria-label={applicationsLabel}
+          >
+            <p class="series-cad-label">{applicationsLabel}</p>
+            <ul class="series-cad-grid">
+              {cadImages.map((item) => {
+                const targetId = resolveCadTargetId(item);
+                const label = item.caption || item.imageAlt || heading;
+                const media = (
+                  <>
+                    <div class="series-cad-frame">
+                      <Image
+                        source={item.image}
+                        alt={item.imageAlt || heading}
+                        sizes="(max-width: 700px) 42vw, (max-width: 1100px) 18vw, 12rem"
+                      />
+                    </div>
+                    <span class="series-cad-caption">{label}</span>
+                  </>
+                );
+
+                return (
+                  <li>
+                    {targetId ? (
+                      <a
+                        class="series-cad-tile"
+                        href={`#${targetId}`}
+                        data-series-cad-link
+                      >
+                        {media}
+                      </a>
+                    ) : (
+                      <div class="series-cad-tile">{media}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )
+      }
+    </header>
+
+    <section
+      class="series-products"
+      aria-labelledby="series-products-heading"
+    >
+      <div class="series-products-head">
+        <h2 id="series-products-heading">{productsHeading}</h2>
+        <p>{itemCountLabel}</p>
+      </div>
+      {
+        items.length > 0 ? (
+          <div class="series-products-grid">
+            {items.map((item) => (
+              <ProductCatalogCard
+                item={item}
+                fallbackHref={localizedContact(primaryCta.href)}
+              />
+            ))}
+          </div>
+        ) : (
+          <p class="series-empty">{messages.pending}</p>
+        )
+      }
+    </section>
+
+    {
+      videos.length > 0 && (
+        <section
+          class="series-videos"
+          aria-labelledby="series-videos-heading"
+        >
+          <h2 id="series-videos-heading">{videosLabel}</h2>
+          <div class="series-media-grid">
+            {videos.map((video) => (
+              <article class="series-video-card">
+                {video.videoId ? (
+                  <lite-youtube
+                    class="series-video-embed"
+                    videoid={video.videoId}
+                    videotitle={video.title}
+                  >
+                    <a
+                      class="lite-youtube-fallback"
+                      href={video.href || `https://www.youtube.com/watch?v=${video.videoId}`}
+                    >
+                      {video.title}
+                    </a>
+                  </lite-youtube>
+                ) : (
+                  <div class="series-video-thumb">
+                    {video.thumbnail ? (
+                      <Image
+                        source={video.thumbnail}
+                        alt={video.title}
+                        aspectRatio="landscape"
+                        sizes="(max-width: 900px) 100vw, 30vw"
+                      />
+                    ) : (
+                      <span>{video.title}</span>
+                    )}
+                  </div>
+                )}
+                <div class="series-video-copy">
+                  <h3>{video.title}</h3>
+                  {video.description && <p>{video.description}</p>}
+                  {(video.href || video.videoId) && (
+                    <a href={video.href || `https://www.youtube.com/watch?v=${video.videoId}`}>
+                      {video.linkText || "YouTube"}
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <aside
+      class="series-help"
+      id="series-help"
+    >
+      <div class="series-help-copy">
+        <h2>{helpHeading}</h2>
+        {helpText && <p>{helpText}</p>}
+      </div>
+      <div class="series-help-actions">
+        <a
+          class="series-cta-primary"
+          href={localizedContact(primaryCta.href)}
+        >
+          {primaryCta.text}
+          <Icon
+            name="arrow-right"
+            size="none"
+            aria-hidden="true"
+          />
+        </a>
+        {
+          secondaryCta && (
+            <a
+              class="series-cta-secondary"
+              href={localizedContact(secondaryCta.href)}
+            >
+              {secondaryCta.text}
+            </a>
+          )
+        }
+      </div>
+    </aside>
   </div>
 </section>
 
 <script>
-  function setupSeriesGalleries(root: ParentNode = document) {
-    root.querySelectorAll<HTMLElement>("[data-series-gallery]").forEach((gallery) => {
-      if (gallery.dataset.ready === "true") return;
-
-      const track = gallery.querySelector<HTMLElement>("[data-series-track]");
-      const dots = gallery.querySelectorAll<HTMLButtonElement>("[data-series-dots] button");
-      const prev = gallery.querySelector<HTMLButtonElement>("[data-gallery-prev]");
-      const next = gallery.querySelector<HTMLButtonElement>("[data-gallery-next]");
-      if (!track) return;
-
-      const slides = track.querySelectorAll<HTMLElement>(".series-gallery-slide");
-      if (slides.length === 0) return;
-
-      let activeIndex = 0;
-
-      const setActive = (index: number) => {
-        activeIndex = index;
-        dots.forEach((dot, i) => {
-          dot.classList.toggle("is-active", i === index);
-          dot.setAttribute("aria-pressed", String(i === index));
-        });
-      };
-
-      const goTo = (index: number) => {
-        const nextIndex = (index + slides.length) % slides.length;
-        const slide = slides[nextIndex];
-        if (!slide) return;
-        track.scrollTo({ left: slide.offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
-        setActive(nextIndex);
-      };
-
-      dots.forEach((dot) => {
-        dot.addEventListener("click", () => {
-          goTo(Number(dot.dataset.index || 0));
-        });
-      });
-
-      prev?.addEventListener("click", () => goTo(activeIndex - 1));
-      next?.addEventListener("click", () => goTo(activeIndex + 1));
-
-      track.addEventListener(
-        "scroll",
-        () => {
-          const index = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
-          setActive(Math.min(Math.max(index, 0), slides.length - 1));
-        },
-        { passive: true }
-      );
-
-      let isDragging = false;
-      let startX = 0;
-      let startScroll = 0;
-
-      track.addEventListener("pointerdown", (event) => {
-        isDragging = true;
-        startX = event.clientX;
-        startScroll = track.scrollLeft;
-        track.setPointerCapture(event.pointerId);
-      });
-
-      track.addEventListener("pointermove", (event) => {
-        if (!isDragging) return;
-        track.scrollLeft = startScroll - (event.clientX - startX);
-      });
-
-      const endDrag = (event: PointerEvent) => {
-        if (!isDragging) return;
-        isDragging = false;
-        if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
-        const index = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
-        goTo(index);
-      };
-
-      track.addEventListener("pointerup", endDrag);
-      track.addEventListener("pointercancel", endDrag);
-
-      gallery.tabIndex = 0;
-      gallery.addEventListener("keydown", (event) => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-        event.preventDefault();
-        goTo(
-          event.key === "Home"
-            ? 0
-            : event.key === "End"
-              ? slides.length - 1
-              : activeIndex + (event.key === "ArrowRight" ? 1 : -1)
-        );
-      });
-      gallery.dataset.ready = "true";
-    });
-  }
-
-  function setupSeriesTabs(root: ParentNode = document) {
-    root.querySelectorAll<HTMLElement>("[data-series-tabs]").forEach((tablist) => {
-      if (tablist.dataset.ready === "true") return;
-
-      const main = tablist.closest(".series-main");
-      if (!main) return;
-
-      const tabs = tablist.querySelectorAll<HTMLButtonElement>("[data-tab]");
-      const panels = main.querySelectorAll<HTMLElement>("[data-panel]");
-
-      const activate = (name: string) => {
-        tabs.forEach((tab) => {
-          const active = tab.dataset.tab === name;
-          tab.classList.toggle("is-active", active);
-          tab.setAttribute("aria-selected", active ? "true" : "false");
-          tab.tabIndex = active ? 0 : -1;
-        });
-
-        panels.forEach((panel) => {
-          const active = panel.dataset.panel === name;
-          panel.classList.toggle("is-active", active);
-          panel.hidden = !active;
-        });
-      };
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          activate(tab.dataset.tab || "products");
-        });
-      });
-
-      tablist.addEventListener("keydown", (event) => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-        const current = Array.from(tabs).indexOf(document.activeElement as HTMLButtonElement);
-        if (current < 0) return;
-        event.preventDefault();
-        const index =
-          event.key === "Home"
-            ? 0
-            : event.key === "End"
-              ? tabs.length - 1
-              : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-        activate(tabs[index].dataset.tab || "products");
-        tabs[index].focus();
-      });
-      tablist.dataset.ready = "true";
-    });
-  }
-
-  function setupProductSeries() {
-    setupSeriesGalleries();
-    setupSeriesTabs();
-  }
-
-  setupProductSeries();
-  document.addEventListener("astro:page-load", setupProductSeries);
+  document.addEventListener("click", (event) => {
+    const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+      "a[data-series-cad-link][href^='#']"
+    );
+    if (!link) return;
+    const id = link.getAttribute("href")?.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", `#${id}`);
+  });
 </script>
 
 <style is:global>
@@ -594,293 +322,213 @@ const tabs = [
     .product-series {
       background: var(--color-bg);
       color: var(--color-text);
-      padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 3vw, 3rem);
+      padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 6vw, 5rem);
 
       .product-series-shell {
         display: grid;
-        gap: clamp(2rem, 4vw, 4.5rem);
+        gap: clamp(2.25rem, 5vw, 4rem);
         margin: 0 auto;
         max-width: 90rem;
       }
 
-      .series-main {
-        min-width: 0;
-      }
-
-      .series-hero {
-        align-items: center;
-        background: var(--color-bg-surface, #fff);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-lg);
-        color: var(--color-text);
+      .series-intro {
+        align-items: start;
         display: grid;
-        gap: clamp(1.5rem, 3vw, 2.5rem);
-        padding: clamp(1.25rem, 3vw, 2rem);
-      }
-
-      .series-gallery {
-        min-width: 0;
-        position: relative;
-      }
-
-      .series-gallery-track {
-        cursor: grab;
-        display: flex;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-        touch-action: pan-x;
-        user-select: none;
-        -webkit-overflow-scrolling: touch;
-
-        &::-webkit-scrollbar {
-          display: none;
-        }
-
-        &:active {
-          cursor: grabbing;
-        }
-      }
-
-      .series-gallery-slide {
-        flex: 0 0 100%;
-        margin: 0;
-        min-width: 100%;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-      }
-
-      .series-media-frame {
-        aspect-ratio: 1 / 1;
-        background: #fff;
-        border: 1px solid var(--color-border);
-        display: grid;
-        min-height: 16rem;
-        overflow: hidden;
-        place-items: stretch;
-
-        :global(.image),
-        :global(.image-inner),
-        :global(picture) {
-          background: #fff !important;
-          height: 100%;
-          margin: 0 !important;
-          width: 100%;
-        }
-      }
-
-      .series-gallery-slide :global(img) {
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        pointer-events: none;
-        user-select: none;
-        width: 100%;
-      }
-
-      .series-applications .series-media-frame .series-application-mobile {
-        display: none;
-      }
-
-      @media (width < 768px) {
-        .series-applications .series-media-frame {
-          aspect-ratio: auto;
-          min-height: 0;
-
-          .series-application-desktop {
-            display: none;
-          }
-
-          .series-application-mobile {
-            display: block;
-          }
-
-          .image,
-          .image-inner,
-          picture,
-          img {
-            height: auto;
-          }
-
-          img {
-            object-fit: contain;
-          }
-        }
-      }
-
-      .series-gallery-image {
-        margin-top: 0 !important;
-      }
-
-      .series-gallery-slide figcaption {
-        color: var(--color-text-muted);
-        font-size: var(--font-size-sm);
-        margin-top: 0.75rem;
-        text-align: center;
-      }
-
-      .series-gallery-nav {
-        display: flex;
-        inset: 0;
-        justify-content: space-between;
-        margin: 0;
-        padding: 0 0.5rem;
-        pointer-events: none;
-        position: absolute;
-        top: 0;
-        /* Keep arrows vertically centered on the square media, above caption/dots */
-        height: min(100%, calc(100% - 3.5rem));
-        align-items: center;
-        z-index: 2;
-      }
-
-      .series-gallery-nav button {
-        align-items: center;
-        background: color-mix(in srgb, #fff 92%, transparent);
-        border: 1px solid var(--color-border);
-        border-radius: 999px;
-        box-shadow: 0 1px 4px color-mix(in srgb, #000 12%, transparent);
-        color: var(--color-text-strong);
-        cursor: pointer;
-        display: inline-flex;
-        height: 2.5rem;
-        justify-content: center;
-        pointer-events: auto;
-        width: 2.5rem;
-
-        :global(svg) {
-          height: 1.1rem;
-          width: 1.1rem;
-        }
-      }
-
-      .series-gallery-dots {
-        display: flex;
-        gap: 0.55rem;
-        justify-content: center;
-        margin-top: 0.9rem;
-      }
-
-      .series-gallery-dot {
-        background: color-mix(in srgb, var(--color-text-muted) 45%, transparent);
-        border: 0;
-        border-radius: 999px;
-        cursor: pointer;
-        height: 0.55rem;
-        padding: 0;
-        transition:
-          background var(--animation-normal) ease,
-          width var(--animation-normal) ease;
-        width: 0.55rem;
-      }
-
-      .series-gallery-dot.is-active {
-        background: var(--color-bg-brand);
-        width: 1.35rem;
+        gap: clamp(1.75rem, 4vw, 3rem);
       }
 
       .series-copy {
-        align-content: center;
         display: grid;
-        gap: 0.85rem;
+        gap: 0;
       }
 
       .series-eyebrow {
-        color: var(--color-text-brand);
-        font-size: var(--font-size-sm);
-        font-weight: var(--font-weight-medium);
-        letter-spacing: 0.06em;
+        color: #1d4ed8;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
         margin: 0;
         text-transform: uppercase;
       }
 
       .series-copy h1 {
-        color: var(--color-text-strong);
-        font-size: clamp(1.85rem, 4vw, 2.75rem);
-        line-height: 1.3;
-        margin: 0;
+        color: #0f172a;
+        font-size: clamp(2.25rem, 4vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin: 0.5rem 0 0;
       }
 
       .series-summary {
-        color: var(--color-text);
-        font-size: var(--font-size-lg);
+        color: #475569;
+        font-size: clamp(1rem, 1.6vw, 1.125rem);
         line-height: 1.7;
-        margin: 0;
-        max-width: 36rem;
+        margin: 1rem 0 0;
+        max-width: 42rem;
       }
 
-      .series-tabs {
-        border-bottom: 1px solid var(--color-border);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.25rem;
-        margin-top: clamp(1.5rem, 3vw, 2.25rem);
-
-        button {
-          background: transparent;
-          border: 0;
-          color: var(--color-text-muted);
-          cursor: pointer;
-          font: inherit;
-          font-weight: var(--font-weight-medium);
-          padding: 0.85rem 0;
-        }
-
-        button.is-active,
-        button:hover {
-          box-shadow: inset 0 -2px 0 var(--color-bg-brand);
-          color: var(--color-text-brand);
-        }
-      }
-
-      .series-panels {
-        min-height: 12rem;
-      }
-
-      .series-panel {
-        display: none;
-        padding-top: clamp(1.5rem, 3vw, 2.25rem);
-      }
-
-      .series-panel.is-active {
-        display: block;
-      }
-
-      .series-empty {
-        color: var(--color-text-muted);
-        line-height: 1.7;
-        margin: 0;
-      }
-
-      .series-help {
-        padding-top: clamp(1.5rem, 3vw, 2.25rem);
-      }
-
-      .series-details h2,
-      .series-products-head h2,
-      .series-applications h2,
-      .series-videos h2,
-      .series-projects h2,
-      .series-help h2 {
-        color: var(--color-text-strong);
-        font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-        margin: 0 0 1rem;
-      }
-
-      .series-details ul {
+      .series-features {
         display: grid;
-        gap: 0.75rem;
+        gap: 0.65rem;
+        margin-top: 1.25rem;
+      }
+
+      .series-features-heading {
+        color: #0f172a;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      .series-features ul {
+        display: grid;
+        gap: 0.625rem 1rem;
+        grid-template-columns: 1fr;
         list-style: none;
         margin: 0;
-        max-width: 48rem;
+        max-width: 40rem;
         padding: 0;
       }
 
-      .series-details li {
-        border-left: 3px solid var(--color-bg-brand);
-        line-height: 1.65;
-        padding-left: 0.85rem;
+      .series-features li {
+        align-items: flex-start;
+        color: #334155;
+        display: flex;
+        font-size: 0.875rem;
+        gap: 0.55rem;
+        line-height: 1.45;
+      }
+
+      .series-feature-mark {
+        background: color-mix(in srgb, var(--color-bg-brand) 18%, transparent);
+        border: 1px solid color-mix(in srgb, var(--color-bg-brand) 55%, transparent);
+        border-radius: 999px;
+        flex: 0 0 auto;
+        height: 0.7rem;
+        margin-top: 0.3rem;
+        position: relative;
+        width: 0.7rem;
+      }
+
+      .series-feature-mark::after {
+        border-bottom: 1.5px solid var(--color-bg-brand);
+        border-right: 1.5px solid var(--color-bg-brand);
+        content: "";
+        height: 0.35rem;
+        left: 50%;
+        position: absolute;
+        top: 45%;
+        transform: translate(-55%, -60%) rotate(45deg);
+        width: 0.2rem;
+      }
+
+      .series-intro-actions,
+      .series-help-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .series-intro-actions {
+        margin-top: 2rem;
+      }
+
+      .series-cad {
+        background:
+          linear-gradient(180deg, color-mix(in srgb, #fff 88%, #e8eef5), #fff);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        display: grid;
+        gap: 0.9rem;
+        padding: clamp(1rem, 2.5vw, 1.35rem);
+      }
+
+      .series-cad-label {
+        color: #64748b;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      .series-cad-grid {
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .series-cad-tile {
+        color: inherit;
+        display: grid;
+        gap: 0.45rem;
+        text-decoration: none;
+      }
+
+      a.series-cad-tile:hover .series-cad-frame,
+      a.series-cad-tile:focus-visible .series-cad-frame {
+        border-color: color-mix(in srgb, var(--color-bg-brand) 45%, var(--color-border));
+        box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, #0f172a 8%, transparent);
+      }
+
+      a.series-cad-tile:hover .series-cad-caption,
+      a.series-cad-tile:focus-visible .series-cad-caption {
+        color: var(--color-text-brand);
+      }
+
+      .series-cad-frame {
+        aspect-ratio: 4 / 3;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: var(--radius-md, 0.5rem);
+        display: grid;
+        overflow: hidden;
+        place-items: stretch;
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .series-cad-frame .image,
+      .series-cad-frame .image-inner,
+      .series-cad-frame picture {
+        background: #fff !important;
+        height: 100%;
+        margin: 0 !important;
+        width: 100%;
+      }
+
+      .series-cad-frame img {
+        box-sizing: border-box;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: center;
+        padding: 1rem !important;
+        width: 100% !important;
+      }
+
+      .series-video-thumb img {
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .series-cta-primary svg {
+        height: 1rem;
+        width: 1rem;
+      }
+
+      .series-cad-caption {
+        color: #0f172a;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-align: center;
       }
 
       .series-products-head {
@@ -889,7 +537,13 @@ const tabs = [
         flex-wrap: wrap;
         gap: 0.75rem 1.5rem;
         justify-content: space-between;
-        margin-bottom: 1rem;
+        margin-bottom: 1.15rem;
+
+        h2 {
+          color: var(--color-text-strong);
+          font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+          margin: 0;
+        }
 
         p {
           color: var(--color-text-muted);
@@ -904,26 +558,24 @@ const tabs = [
         grid-template-columns: repeat(1, minmax(0, 1fr));
       }
 
-      .series-media-grid figure,
-      .series-video-card,
-      .series-project-card {
+      .series-empty {
+        color: var(--color-text-muted);
+        line-height: 1.7;
         margin: 0;
       }
 
-      .series-media-grid figcaption,
-      .series-video-copy p,
-      .series-project-copy p {
-        color: var(--color-text-muted);
-        font-size: var(--font-size-sm);
-        line-height: 1.6;
-        margin: 0.65rem 0 0;
+      .series-videos h2,
+      .series-help h2 {
+        color: var(--color-text-strong);
+        font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+        margin: 0 0 1rem;
       }
 
-      .series-video-card,
-      .series-project-card {
+      .series-video-card {
         background: var(--color-bg-surface);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-lg);
+        margin: 0;
         overflow: hidden;
       }
 
@@ -934,69 +586,41 @@ const tabs = [
         width: 100%;
       }
 
-      .series-video-thumb,
-      .series-project-card .series-media-frame {
-        aspect-ratio: 16 / 10;
-        background: #fff;
-        border: 0;
-        border-bottom: 1px solid var(--color-border);
-        border-radius: 0;
-        min-height: 0;
-        position: relative;
-      }
-
       .series-video-thumb {
         align-items: center;
+        aspect-ratio: 16 / 10;
+        background: #fff;
+        border-bottom: 1px solid var(--color-border);
         color: var(--color-text-muted);
         display: grid;
         font-weight: var(--font-weight-medium);
         place-items: center;
       }
 
-      .series-video-thumb :global(img) {
-        height: 100%;
-        object-fit: cover;
-        width: 100%;
-      }
-
-      .series-video-play {
-        align-items: center;
-        background: color-mix(in srgb, #000 55%, transparent);
-        border-radius: 999px;
-        color: #fff;
-        display: grid;
-        height: 3rem;
-        place-items: center;
-        position: absolute;
-        width: 3rem;
-
-        :global(svg) {
-          height: 1.25rem;
-          margin-left: 0.15rem;
-          width: 1.25rem;
-        }
-      }
-
-      .series-video-copy,
-      .series-project-copy {
+      .series-video-copy {
         display: grid;
         gap: 0.5rem;
         padding: 1rem;
-      }
 
-      .series-video-copy h3,
-      .series-project-copy h3 {
-        color: var(--color-text-strong);
-        font-size: var(--font-size-lg);
-        margin: 0;
-      }
+        h3 {
+          color: var(--color-text-strong);
+          font-size: var(--font-size-lg);
+          margin: 0;
+        }
 
-      .series-video-copy a,
-      .series-project-copy a {
-        color: var(--color-text-brand);
-        font-weight: var(--font-weight-medium);
-        text-decoration: none;
-        width: fit-content;
+        p {
+          color: var(--color-text-muted);
+          font-size: var(--font-size-sm);
+          line-height: 1.6;
+          margin: 0;
+        }
+
+        a {
+          color: var(--color-text-brand);
+          font-weight: var(--font-weight-medium);
+          text-decoration: none;
+          width: fit-content;
+        }
       }
 
       .series-help {
@@ -1005,7 +629,6 @@ const tabs = [
         border-radius: var(--radius-lg);
         display: grid;
         gap: 1.25rem;
-        margin-top: clamp(1rem, 2vw, 1.5rem);
         padding: clamp(1.25rem, 3vw, 2rem);
       }
 
@@ -1014,12 +637,6 @@ const tabs = [
         line-height: 1.7;
         margin: 0;
         max-width: 40rem;
-      }
-
-      .series-help-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
       }
 
       .series-cta-primary,
@@ -1038,25 +655,26 @@ const tabs = [
         color: var(--color-text-on-brand, #fff);
       }
 
-      .series-cta-primary :global(svg) {
-        height: 1rem;
-        width: 1rem;
-      }
-
       .series-cta-secondary {
         border: 1px solid var(--color-border-strong);
         color: var(--color-text-strong);
       }
     }
 
+    @media (min-width: 640px) {
+      .product-series .series-features ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (min-width: 700px) {
       .product-series {
-        .series-products-grid,
-        .series-media-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+        .series-cad-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
-        .series-videos .series-media-grid {
+        .series-products-grid,
+        .series-media-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
@@ -1067,24 +685,32 @@ const tabs = [
       }
     }
 
-    @media (min-width: 980px) {
+    @media (min-width: 1024px) {
       .product-series {
-        .product-series-shell {
+        .series-intro {
           align-items: start;
-          grid-template-columns: minmax(0, 1fr);
+          column-gap: clamp(1.5rem, 3vw, 2.5rem);
+          display: grid;
+          grid-template-columns: repeat(12, minmax(0, 1fr));
         }
 
-        .series-hero {
-          align-items: center;
-          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        .series-copy {
+          grid-column: span 5;
         }
 
-        .series-products-grid,
-        .series-media-grid {
+        .series-cad {
+          grid-column: span 7;
+        }
+
+        .series-cad-grid {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
-        .series-videos .series-media-grid {
+        .series-products-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .series-media-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }

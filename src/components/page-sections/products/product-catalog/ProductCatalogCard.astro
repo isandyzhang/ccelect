@@ -44,7 +44,6 @@ const gallery =
                 <Image
                   source={slide.image}
                   alt={slide.imageAlt || item.imageAlt || item.title}
-                  aspectRatio="landscape"
                   sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw"
                   widths={[320, 480, 640, 960]}
                 />
@@ -108,24 +107,27 @@ const gallery =
     }
   </div>
   <div class="catalog-card-body">
-    {item.category && <p class="catalog-card-category">{item.category}</p>}
-    <h2>
-      {item.title}
-      {draft && <span class="catalog-card-draft-badge">{messages.planned}</span>}
-    </h2>
-    {item.description && <p>{item.description}</p>}
-    {
-      item.specifications && (
-        <ul
-          class="catalog-tags"
-          aria-label={messages.series}
-        >
-          {item.specifications.map((specification) => (
-            <li>{specification}</li>
-          ))}
-        </ul>
-      )
-    }
+    <div class="catalog-card-copy">
+      {item.category && <p class="catalog-card-category">{item.category}</p>}
+      <h2>
+        {item.title}
+        {draft && <span class="catalog-card-draft-badge">{messages.planned}</span>}
+      </h2>
+      {item.description && <p>{item.description}</p>}
+      {item.note && <p class="catalog-card-note">{item.note}</p>}
+      {
+        item.specifications && item.specifications.length > 0 && (
+          <ul
+            class="catalog-tags"
+            aria-label={messages.series}
+          >
+            {item.specifications.map((specification) => (
+              <li>{specification}</li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
     {
       draft ? (
         <span class="catalog-card-link catalog-card-link--draft">{messages.planned}</span>
@@ -297,8 +299,8 @@ const gallery =
   }
 
   .catalog-card-media {
-    aspect-ratio: 4 / 3;
-    background: #fff;
+    aspect-ratio: 16 / 10;
+    background: color-mix(in srgb, #f8fafc 88%, #fff);
     border-bottom: 1px solid var(--color-border);
     overflow: hidden;
     position: relative;
@@ -339,19 +341,20 @@ const gallery =
   }
 
   .catalog-card-media :global(img) {
-    background: #fff;
-    height: 100%;
-    object-fit: contain;
+    background: transparent;
+    box-sizing: border-box;
+    height: 100% !important;
+    object-fit: contain !important;
     object-position: center;
-    padding: 0.5rem;
+    padding: 1.5rem;
     transition: transform 240ms ease-out;
-    width: 100%;
+    width: 100% !important;
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .catalog-card:hover .catalog-card-media :global(img),
     .catalog-card:focus-within .catalog-card-media :global(img) {
-      transform: translateY(-3px) scale(1.015);
+      transform: scale(1.05);
     }
   }
 
@@ -449,9 +452,15 @@ const gallery =
     display: flex;
     flex: 1;
     flex-direction: column;
+    justify-content: space-between;
     padding: clamp(1.25rem, 2vw, 1.75rem);
     position: relative;
     z-index: 0;
+  }
+
+  .catalog-card-copy {
+    display: grid;
+    gap: 0.65rem;
   }
 
   .catalog-card-category {
@@ -459,7 +468,7 @@ const gallery =
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
     letter-spacing: 0.08em;
-    margin: 0 0 var(--spacing-sm);
+    margin: 0;
     text-transform: uppercase;
   }
 
@@ -470,11 +479,18 @@ const gallery =
     margin: 0;
   }
 
-  .catalog-card-body > p:not(.catalog-card-category) {
-    color: var(--color-text-muted);
+  .catalog-card-copy > p:not(.catalog-card-category):not(.catalog-card-note) {
+    color: var(--color-text);
     font-size: var(--font-size-sm);
-    line-height: 1.7;
-    margin: var(--spacing-md) 0 0;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .catalog-card-note {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    margin: 0;
   }
 
   .catalog-tags {
@@ -502,7 +518,7 @@ const gallery =
     font-weight: var(--font-weight-medium);
     gap: var(--spacing-sm);
     margin-top: auto;
-    padding-top: var(--spacing-lg);
+    padding-top: 1.25rem;
   }
 
   .catalog-card-link--draft {

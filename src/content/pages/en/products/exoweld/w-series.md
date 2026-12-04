@@ -8,33 +8,27 @@ pageSections:
     eyebrowText: Exoweld exothermic
     heading: W series
     summary: Exoweld graphite molds are designed for many wire-to-wire connection styles and conductor combinations.
-    images:
-      - image: /src/assets/images/ccelect/products/we/photo-hero.jpg
-        imageAlt: WE completed copper conductor joint
+    applicationsLabel: Joint diagrams
+    applicationImages:
+      - image: /src/assets/images/ccelect/products/we/diagram.jpg
+        imageAlt: WE joint diagram
         caption: WE
-      - image: /src/assets/images/ccelect/products/we/photo-mold-open.jpg
-        imageAlt: WE open graphite mold
-        caption: WE mold
-      - image: /src/assets/images/ccelect/products/wt/photo-hero.jpg
-        imageAlt: WT completed copper conductor joint
+      - image: /src/assets/images/ccelect/products/wt/diagram.jpg
+        imageAlt: WT joint diagram
         caption: WT
-      - image: /src/assets/images/ccelect/products/wt/photo-mold-open.jpg
-        imageAlt: WT open graphite mold
-        caption: WT mold
-      - image: /src/assets/images/ccelect/products/wx/photo-hero.jpg
-        imageAlt: WX completed copper conductor joint
+      - image: /images/ccelect/products/wx/diagram.svg
+        imageAlt: WX joint diagram
         caption: WX
-      - image: /src/assets/images/ccelect/products/wx/photo-mold-open.jpg
-        imageAlt: WX open graphite mold
-        caption: WX mold
-      - image: /src/assets/images/ccelect/products/wxl/photo-hero.jpg
-        imageAlt: WXL completed copper conductor joint
+      - image: /src/assets/images/ccelect/products/wp/diagram.jpg
+        imageAlt: WP joint diagram
+        caption: WP
+      - image: /src/assets/images/ccelect/products/wl/diagram.jpg
+        imageAlt: WL joint diagram
+        caption: WL
+      - image: /src/assets/images/ccelect/products/wxl/diagram.jpg
+        imageAlt: WXL joint diagram
         caption: WXL
-      - image: /src/assets/images/ccelect/products/wxl/photo-mold-open.jpg
-        imageAlt: WXL open graphite mold
-        caption: WXL mold
     featuresHeading: Features
-    detailsLabel: Details
     features:
       - Creates a permanent, low-resistance connection
       - Provides a molecular bond

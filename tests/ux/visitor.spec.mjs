@@ -137,7 +137,7 @@ for (const prefix of ["", "/en", "/ja"]) {
   });
 }
 
-test("both product listings mark draft series and link published series pages", async ({
+test("both product listings mark draft series and switch galleries in place", async ({
   page,
 }) => {
   const labels = [];
@@ -151,7 +151,7 @@ test("both product listings mark draft series and link published series pages", 
     await expect(filters).toHaveCount(8);
     await expect(draft).toHaveJSProperty("tagName", "SPAN");
     await expect(draft.getByRole("img", { name: "規劃中", exact: true })).toBeVisible();
-    await expect(g).toHaveAttribute("href", "/products/exoweld/g-series/");
+    await expect(g).toHaveAttribute("href", "#product-lineup-series-g");
     await expect(g.locator("img")).not.toHaveAttribute("src", /140828/);
     await expect(g.locator(".product-lineup__draft-marker")).toHaveCount(0);
     labels.push(await filters.allTextContents());
@@ -159,8 +159,12 @@ test("both product listings mark draft series and link published series pages", 
 
   expect(labels[0]).toEqual(labels[1]);
 
+  await page.goto("/products/", { waitUntil: "domcontentloaded" });
   await page.locator('[data-series-filter="g"]').click();
-  await expect(page).toHaveURL("/products/exoweld/g-series/");
+  await expect(page).toHaveURL(/\/products\/\?series=g/);
+  await expect(page.locator('[data-series-gallery="g"]')).toBeVisible();
+  await expect(page.locator('[data-series-gallery="w"]')).toBeHidden();
+  await expect(page.locator('[data-series-filter="g"]')).toHaveAttribute("aria-current", "true");
 });
 
 test("search module download failure can be retried", async ({ page }) => {

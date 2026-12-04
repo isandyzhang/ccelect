@@ -10,11 +10,23 @@ import {
 import { experienceText, localeFromPath } from "@i18n/experience";
 import { getCollection } from "astro:content";
 import {
-  exoweldSeriesHref,
   exoweldSeriesKey,
   getDraftProductPaths,
   isDraftHref,
 } from "../../../../utils/productVisibility";
+
+function lineupFilterKey(href?: string): string | undefined {
+  if (!href) return undefined;
+  const hash = href.match(/#([^?#]+)/)?.[1];
+  if (hash) return hash.toLowerCase();
+  const segment = href
+    .split(/[?#]/, 1)[0]
+    .replace(/\/+$/, "")
+    .split("/")
+    .filter(Boolean)
+    .at(-1);
+  return segment?.toLowerCase();
+}
 
 interface NavItem {
   title: string;
@@ -110,6 +122,7 @@ const seriesItems = new Map(
           family.id === "exoweld" && seriesItems.has(item.href)
             ? exoweldSeriesKey(item.href)
             : undefined,
+        filter: lineupFilterKey(item.href),
       }));
       const seriesGalleries = navItems.flatMap(({ series, href, title, draft }) => {
         if (!series) return [];
@@ -129,15 +142,27 @@ const seriesItems = new Map(
       });
       const galleries = seriesGalleries.length
         ? seriesGalleries
-        : [{ series: undefined, title: family.title, items }];
+        : [
+            {
+              series: undefined,
+              title: family.title,
+              items: items.map((item) => ({
+                ...item,
+                filter: lineupFilterKey(item.href),
+              })),
+            },
+          ];
       const TitleTag = familyIndex === 0 ? "h1" : "h2";
       const catalogHref = family.catalogHref;
+      const usesSeriesSwitch = seriesGalleries.length > 0;
+      const usesItemFilter = !usesSeriesSwitch && navItems.some((item) => item.filter);
 
       return (
         <div
           class="product-lineup__family"
           id={family.id}
-          data-lineup-series={seriesGalleries.length > 0 ? "" : undefined}
+          data-lineup-series={usesSeriesSwitch ? "" : undefined}
+          data-lineup-filterable={usesItemFilter ? "" : undefined}
         >
           <div class="product-lineup__family-head">
             <div>
@@ -175,18 +200,18 @@ const seriesItems = new Map(
               <ul class="product-lineup__chapternav-list">
                 {navItems.map((item) => {
                   const Tile = item.draft ? "span" : "a";
+                  const filterHref = item.series
+                    ? `#product-lineup-series-${item.series}`
+                    : item.filter
+                      ? `#${family.id || "lineup"}-${item.filter}`
+                      : item.href;
                   return (
                     <li>
                       <Tile
                         class="product-lineup__chapternav-item"
-                        href={
-                          item.draft
-                            ? undefined
-                            : item.series
-                              ? exoweldSeriesHref(locale, item.series)
-                              : item.href
-                        }
+                        href={item.draft ? undefined : filterHref}
                         data-series-filter={item.series}
+                        data-lineup-filter={item.series ? undefined : item.filter}
                         aria-controls={
                           item.series ? `product-lineup-series-${item.series}` : undefined
                         }
@@ -261,7 +286,12 @@ const seriesItems = new Map(
                 >
                   <ul class="product-lineup__track">
                     {items.map((item) => (
-                      <li class="product-lineup__card">
+                      <li
+                        class="product-lineup__card"
+                        data-lineup-item={
+                          "filter" in item && item.filter ? item.filter : lineupFilterKey(item.href)
+                        }
+                      >
                         <div class="product-lineup__card-inner">
                           {item.image && (
                             <div class="product-lineup__card-media">
@@ -336,6 +366,47 @@ const seriesItems = new Map(
     const observers: ResizeObserver[] = [];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    const activateSeries = (
+      family: HTMLElement,
+      series: string,
+      { syncUrl = false, scroll = false }: { syncUrl?: boolean; scroll?: boolean } = {}
+    ) => {
+      const filters = Array.from(
+        family.querySelectorAll<HTMLElement>("[data-series-filter]")
+      );
+      const panels = Array.from(family.querySelectorAll<HTMLElement>("[data-series-gallery]"));
+      const available = new Set(
+        panels.map((panel) => panel.dataset.seriesGallery).filter(Boolean) as string[]
+      );
+      const next = available.has(series) ? series : panels[0]?.dataset.seriesGallery;
+      if (!next) return;
+
+      for (const panel of panels) {
+        const active = panel.dataset.seriesGallery === next;
+        panel.hidden = !active;
+          if (active && scroll) {
+          panel.scrollIntoView({
+            behavior: reduceMotion.matches ? "auto" : "smooth",
+            block: "nearest",
+          });
+          const scroller = panel.querySelector<HTMLElement>("[data-lineup-scroller]");
+          scroller?.scrollTo({ left: 0 });
+          scroller?.dispatchEvent(new Event("scroll"));
+        }
+      }
+
+      for (const filter of filters) {
+        if (filter.dataset.seriesFilter === next) filter.setAttribute("aria-current", "true");
+        else filter.removeAttribute("aria-current");
+      }
+
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("series", next);
+        history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      }
+    };
+
     for (const family of document.querySelectorAll<HTMLElement>("[data-lineup-series]")) {
       const filters = Array.from(
         family.querySelectorAll<HTMLAnchorElement>("[data-series-filter]")
@@ -343,23 +414,81 @@ const seriesItems = new Map(
       const panels = Array.from(family.querySelectorAll<HTMLElement>("[data-series-gallery]"));
       const available = new Set(panels.map((panel) => panel.dataset.seriesGallery));
       const fallback = panels[0]?.dataset.seriesGallery;
-
       if (!fallback) continue;
 
-      // Legacy `/products/?series=w` bookmarks → canonical series page.
       const requested = new URL(window.location.href).searchParams.get("series") ?? "";
-      if (requested && available.has(requested)) {
-        const match = filters.find((filter) => filter.dataset.seriesFilter === requested);
-        if (match?.href) {
-          window.location.replace(match.href);
-          continue;
-        }
+      activateSeries(family, requested && available.has(requested) ? requested : fallback);
+
+      for (const filter of filters) {
+        filter.addEventListener(
+          "click",
+          (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (event.button !== 0) return;
+            const series = filter.dataset.seriesFilter;
+            if (!series || !available.has(series)) return;
+            event.preventDefault();
+            activateSeries(family, series, { syncUrl: true, scroll: true });
+          },
+          { signal }
+        );
+      }
+    }
+
+    const activateItemFilter = (
+      family: HTMLElement,
+      key: string,
+      { scroll = false }: { scroll?: boolean } = {}
+    ) => {
+      const filters = Array.from(
+        family.querySelectorAll<HTMLElement>("[data-lineup-filter]")
+      );
+      const cards = Array.from(family.querySelectorAll<HTMLElement>("[data-lineup-item]"));
+      const matched = cards.filter((card) => card.dataset.lineupItem === key);
+      const showAll = matched.length === 0;
+
+      for (const card of cards) {
+        card.hidden = showAll ? false : card.dataset.lineupItem !== key;
       }
 
-      for (const panel of panels) panel.hidden = panel.dataset.seriesGallery !== fallback;
       for (const filter of filters) {
-        if (filter.dataset.seriesFilter === fallback) filter.setAttribute("aria-current", "true");
+        if (filter.dataset.lineupFilter === key) filter.setAttribute("aria-current", "true");
         else filter.removeAttribute("aria-current");
+      }
+
+      const gallery = family.querySelector<HTMLElement>("[data-lineup-gallery]");
+      const scroller = gallery?.querySelector<HTMLElement>("[data-lineup-scroller]");
+      if (scroller) {
+        scroller.scrollTo({ left: 0 });
+        scroller.dispatchEvent(new Event("scroll"));
+      }
+
+      if (scroll) {
+        (matched[0] || gallery)?.scrollIntoView({
+          behavior: reduceMotion.matches ? "auto" : "smooth",
+          block: "nearest",
+        });
+      }
+    };
+
+    for (const family of document.querySelectorAll<HTMLElement>("[data-lineup-filterable]")) {
+      const filters = Array.from(
+        family.querySelectorAll<HTMLAnchorElement>("[data-lineup-filter]")
+      );
+
+      for (const filter of filters) {
+        filter.addEventListener(
+          "click",
+          (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (event.button !== 0) return;
+            const key = filter.dataset.lineupFilter;
+            if (!key) return;
+            event.preventDefault();
+            activateItemFilter(family, key, { scroll: true });
+          },
+          { signal }
+        );
       }
     }
 
@@ -515,7 +644,8 @@ const seriesItems = new Map(
       padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3rem, 8vw, 5.5rem);
     }
 
-    .product-lineup__gallery[hidden] {
+    .product-lineup__gallery[hidden],
+    .product-lineup__card[hidden] {
       display: none;
     }
 
