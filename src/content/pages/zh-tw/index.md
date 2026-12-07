@@ -19,7 +19,7 @@ pageSections:
     videoSource: /videos/ccelect/hero-loop.mp4
     scrollMask: true
     eyebrow: EXOTHERMIC WELDING SYSTEM | GROUNDING & BONDING
-    heading: 火泥®熔接劑<br />永久性分子級電氣連接專家
+    heading: 永久穩定<br />高導電性的接地連接方案
     subtext: EXOWELD
     subtextEn: The Perfect Electrical Connector for Critical Infrastructure
     metaLeft: ""
@@ -35,7 +35,7 @@ pageSections:
     eyebrowIcon: {}
     eyebrowText: 主打產品
     heading: Exoweld<br />熱熔接系統
-    subtext: 火泥熔模與銅導體熔接方案，涵蓋 W 系列銅導體接點（WE、WT、WX、WP、WL、WXL）<br />與 G 系列導體／接地極連接（GEE、GET、GST、GEY、GEP）。
+    subtext: 火泥熔模與銅導體熔接方案，涵蓋 W 系列銅導體接點（WE、WT、WX、WP、WL、WXL）<br />與 G 系列導體／接地極連接（GEE、GET）。
     featureGrid:
       features:
         - _component: page-sections/products/product-showcase

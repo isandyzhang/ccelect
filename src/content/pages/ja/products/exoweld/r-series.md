@@ -3,7 +3,7 @@ _schema: default
 permalink: null
 draft: true
 title: R シリーズ
-description: RHEH、RHXH シリーズ接点形式。
+description: RHEH シリーズ接点形式。
 pageSections:
   - _component: page-sections/products/product-series
     eyebrowText: Exoweld エクソサーミック溶接
@@ -13,9 +13,6 @@ pageSections:
       - image: /src/assets/images/ccelect/products/rheh/cutout.png
         imageAlt: RHEH (AI product illustration)
         caption: RHEH
-      - image: /src/assets/images/ccelect/products/rhxh/cutout.png
-        imageAlt: RHXH (AI product illustration)
-        caption: RHXH
     featuresHeading: 特長
     detailsLabel: 詳細
     features:
@@ -42,14 +39,5 @@ pageSections:
         imageAlt: RHEH (AI product illustration)
         specifications:
           - RHEH
-        href: /ja/contact/
-      - id: rhxh
-        category: Exoweld ／ R シリーズ
-        title: RHXH
-        description: RHXH は Exoweld R シリーズの銅熱熔接接点型番です。溶模と導体仕様は営業へご確認ください。
-        image: /src/assets/images/ccelect/products/rhxh/cutout.png
-        imageAlt: RHXH (AI product illustration)
-        specifications:
-          - RHXH
         href: /ja/contact/
 ---

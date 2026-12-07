@@ -15,15 +15,6 @@ pageSections:
       - image: /src/assets/images/ccelect/products/get/cutout.png
         imageAlt: GET (AI product illustration)
         caption: GET (AI product illustration)
-      - image: /src/assets/images/ccelect/products/gst/cutout.png
-        imageAlt: GST (AI product illustration)
-        caption: GST (AI product illustration)
-      - image: /src/assets/images/ccelect/products/gey/cutout.png
-        imageAlt: GEY (AI product illustration)
-        caption: GEY (AI product illustration)
-      - image: /src/assets/images/ccelect/products/gep/cutout.png
-        imageAlt: GEP (AI product illustration)
-        caption: GEP (AI product illustration)
     featuresHeading: 功能
     detailsLabel: 詳情
     features:
@@ -43,15 +34,6 @@ pageSections:
       - image: /src/assets/images/ccelect/products/get/diagram.jpg
         imageAlt: GET
         caption: GET
-      - image: /src/assets/images/ccelect/products/gst/diagram.jpg
-        imageAlt: GST
-        caption: GST
-      - image: /src/assets/images/ccelect/products/gey/diagram.jpg
-        imageAlt: GEY
-        caption: GEY
-      - image: /src/assets/images/ccelect/products/gep/diagram.jpg
-        imageAlt: GEP
-        caption: GEP
     helpHeading: 需要技術支援或報價嗎？我們隨時為您服務。
     helpText: 提供導體線徑、接地棒規格、接點形式與需求數量，我們會協助確認熔模與報價。
     primaryCta:
@@ -79,31 +61,4 @@ pageSections:
         specifications:
           - GET
         href: /products/exoweld/g-series/get/
-      - id: gst
-        category: Exoweld ／ G 系列
-        title: GST
-        description: 接地棒對線斜 T 接
-        image: /src/assets/images/ccelect/products/gst/cutout.png
-        imageAlt: GST (AI product illustration)
-        specifications:
-          - GST
-        href: /products/exoweld/g-series/gst/
-      - id: gey
-        category: Exoweld ／ G 系列
-        title: GEY
-        description: 接地棒對線 Y 接
-        image: /src/assets/images/ccelect/products/gey/cutout.png
-        imageAlt: GEY (AI product illustration)
-        specifications:
-          - GEY
-        href: /products/exoweld/g-series/gey/
-      - id: gep
-        category: Exoweld ／ G 系列
-        title: GEP
-        description: 接地棒對線平行接
-        image: /src/assets/images/ccelect/products/gep/cutout.png
-        imageAlt: GEP (AI product illustration)
-        specifications:
-          - GEP
-        href: /products/exoweld/g-series/gep/
 ---

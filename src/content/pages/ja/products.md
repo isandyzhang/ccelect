@@ -29,9 +29,6 @@ pageSections:
           - title: P シリーズ
             image: /images/ccelect/products/pk/diagram.svg
             href: /ja/products/exoweld/p-series/
-          - title: B シリーズ
-            image: /images/ccelect/products/be/diagram.svg
-            href: /ja/products/exoweld/b-series/
           - title: E シリーズ
             image: /images/ccelect/products/erb/diagram.svg
             href: /ja/products/exoweld/e-series/

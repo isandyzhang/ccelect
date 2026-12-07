@@ -3,7 +3,7 @@ _schema: default
 permalink: null
 draft: true
 title: R 系列
-description: RHEH、RHXH 系列接點形式。
+description: RHEH 系列接點形式。
 pageSections:
   - _component: page-sections/products/product-series
     eyebrowText: Exoweld 熱熔接
@@ -13,9 +13,6 @@ pageSections:
       - image: /src/assets/images/ccelect/products/rheh/cutout.png
         imageAlt: RHEH (AI product illustration)
         caption: RHEH
-      - image: /src/assets/images/ccelect/products/rhxh/cutout.png
-        imageAlt: RHXH (AI product illustration)
-        caption: RHXH
     featuresHeading: 功能
     detailsLabel: 詳情
     features:
@@ -42,14 +39,5 @@ pageSections:
         imageAlt: RHEH (AI product illustration)
         specifications:
           - RHEH
-        href: /contact/
-      - id: rhxh
-        category: Exoweld ／ R 系列
-        title: RHXH
-        description: RHXH 為 Exoweld R 系列銅熱熔接接點型號。實際熔模與導體規格請洽業務。
-        image: /src/assets/images/ccelect/products/rhxh/cutout.png
-        imageAlt: RHXH (AI product illustration)
-        specifications:
-          - RHXH
         href: /contact/
 ---

@@ -3,7 +3,7 @@ _schema: default
 permalink: null
 draft: true
 title: P シリーズ
-description: PK、PV、PY、PT シリーズ接点形式。
+description: PK、PT シリーズ接点形式。
 pageSections:
   - _component: page-sections/products/product-series
     eyebrowText: Exoweld エクソサーミック溶接
@@ -13,12 +13,6 @@ pageSections:
       - image: /images/ccelect/products/pk/diagram.svg
         imageAlt: PK 接続図
         caption: PK
-      - image: /images/ccelect/products/pv/diagram.svg
-        imageAlt: PV 接続図
-        caption: PV
-      - image: /images/ccelect/products/py/diagram.svg
-        imageAlt: PY 接続図
-        caption: PY
       - image: /images/ccelect/products/pt/diagram.svg
         imageAlt: PT 接続図
         caption: PT
@@ -48,24 +42,6 @@ pageSections:
         imageAlt: PK 接続図
         specifications:
           - PK
-        href: /ja/contact/
-      - id: pv
-        category: Exoweld ／ P シリーズ
-        title: PV
-        description: PV は Exoweld P シリーズの銅熱熔接接点型番です（Demo）。溶模と導体仕様は営業へご確認ください。
-        image: /images/ccelect/products/pv/diagram.svg
-        imageAlt: PV 接続図
-        specifications:
-          - PV
-        href: /ja/contact/
-      - id: py
-        category: Exoweld ／ P シリーズ
-        title: PY
-        description: PY は Exoweld P シリーズの銅熱熔接接点型番です（Demo）。溶模と導体仕様は営業へご確認ください。
-        image: /images/ccelect/products/py/diagram.svg
-        imageAlt: PY 接続図
-        specifications:
-          - PY
         href: /ja/contact/
       - id: pt
         category: Exoweld ／ P シリーズ

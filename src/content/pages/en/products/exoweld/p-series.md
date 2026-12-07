@@ -3,7 +3,7 @@ _schema: default
 permalink: null
 draft: true
 title: P series
-description: PK, PV, PY, and PT joint forms.
+description: PK and PT joint forms.
 pageSections:
   - _component: page-sections/products/product-series
     eyebrowText: Exoweld exothermic welding
@@ -13,12 +13,6 @@ pageSections:
       - image: /images/ccelect/products/pk/diagram.svg
         imageAlt: PK connection diagram
         caption: PK
-      - image: /images/ccelect/products/pv/diagram.svg
-        imageAlt: PV connection diagram
-        caption: PV
-      - image: /images/ccelect/products/py/diagram.svg
-        imageAlt: PY connection diagram
-        caption: PY
       - image: /images/ccelect/products/pt/diagram.svg
         imageAlt: PT connection diagram
         caption: PT
@@ -48,24 +42,6 @@ pageSections:
         imageAlt: PK connection diagram
         specifications:
           - PK
-        href: /en/contact/
-      - id: pv
-        category: Exoweld / P series
-        title: PV
-        description: PV is an Exoweld P series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
-        image: /images/ccelect/products/pv/diagram.svg
-        imageAlt: PV connection diagram
-        specifications:
-          - PV
-        href: /en/contact/
-      - id: py
-        category: Exoweld / P series
-        title: PY
-        description: PY is an Exoweld P series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
-        image: /images/ccelect/products/py/diagram.svg
-        imageAlt: PY connection diagram
-        specifications:
-          - PY
         href: /en/contact/
       - id: pt
         category: Exoweld / P series

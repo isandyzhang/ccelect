@@ -43,7 +43,7 @@ pageSections:
       - id: series-g
         category: Exoweld
         title: G series
-        description: 'Conductor-to-ground-rod joints: GEE, GET, GST, GEY, GEP.'
+        description: 'Conductor-to-ground-rod joints: GEE, GET.'
         image: /src/assets/images/ccelect/products/gee/cutout.png
         imageAlt: GEE wire-to-ground-rod diagram
         images:
@@ -51,18 +51,9 @@ pageSections:
             imageAlt: GEE wire-to-ground-rod diagram
           - image: /src/assets/images/ccelect/products/get/diagram.jpg
             imageAlt: GET wire-to-ground-rod diagram
-          - image: /src/assets/images/ccelect/products/gst/diagram.jpg
-            imageAlt: GST wire-to-ground-rod diagram
-          - image: /src/assets/images/ccelect/products/gey/diagram.jpg
-            imageAlt: GEY wire-to-ground-rod diagram
-          - image: /src/assets/images/ccelect/products/gep/diagram.jpg
-            imageAlt: GEP wire-to-ground-rod diagram
         specifications:
           - GEE
           - GET
-          - GST
-          - GEY
-          - GEP
         href: /en/products/exoweld/g-series/
       - id: series-s
         category: Exoweld
@@ -85,69 +76,30 @@ pageSections:
       - id: series-r
         category: Exoweld
         title: R series
-        description: RHEH and RHXH joint forms.
+        description: RHEH joint forms.
         image: /src/assets/images/ccelect/products/rheh/cutout.png
         imageAlt: RHEH rebar-to-wire diagram
         images:
           - image: /src/assets/images/ccelect/products/rheh/diagram.jpg
             imageAlt: RHEH rebar-to-wire diagram
-          - image: /src/assets/images/ccelect/products/rhxh/diagram.jpg
-            imageAlt: RHXH rebar-to-wire diagram
         specifications:
           - RHEH
-          - RHXH
         href: /en/products/exoweld/r-series/
       - id: series-p
         category: Exoweld
         title: P series
-        description: PK, PV, PY, and PT joint forms.
+        description: PK and PT joint forms.
         image: /images/ccelect/products/pk/diagram.svg
         imageAlt: PK connection diagram
         images:
           - image: /images/ccelect/products/pk/diagram.svg
             imageAlt: PK connection diagram
-          - image: /images/ccelect/products/pv/diagram.svg
-            imageAlt: PV connection diagram
-          - image: /images/ccelect/products/py/diagram.svg
-            imageAlt: PY connection diagram
           - image: /images/ccelect/products/pt/diagram.svg
             imageAlt: PT connection diagram
         specifications:
           - PK
-          - PV
-          - PY
           - PT
         href: /en/products/exoweld/p-series/
-      - id: series-b
-        category: Exoweld
-        title: B series
-        description: BE, BEH, BT, BTV, BS, BX, and BVES joint forms.
-        image: /images/ccelect/products/be/diagram.svg
-        imageAlt: BE connection diagram
-        images:
-          - image: /images/ccelect/products/be/diagram.svg
-            imageAlt: BE connection diagram
-          - image: /images/ccelect/products/beh/diagram.svg
-            imageAlt: BEH connection diagram
-          - image: /images/ccelect/products/bt/diagram.svg
-            imageAlt: BT connection diagram
-          - image: /images/ccelect/products/btv/diagram.svg
-            imageAlt: BTV connection diagram
-          - image: /images/ccelect/products/bs/diagram.svg
-            imageAlt: BS connection diagram
-          - image: /images/ccelect/products/bx/diagram.svg
-            imageAlt: BX connection diagram
-          - image: /images/ccelect/products/bves/diagram.svg
-            imageAlt: BVES connection diagram
-        specifications:
-          - BE
-          - BEH
-          - BT
-          - BTV
-          - BS
-          - BX
-          - BVES
-        href: /en/products/exoweld/b-series/
       - id: series-e
         category: Exoweld
         title: E series

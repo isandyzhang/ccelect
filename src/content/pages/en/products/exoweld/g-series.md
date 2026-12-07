@@ -15,15 +15,6 @@ pageSections:
       - image: /src/assets/images/ccelect/products/get/cutout.png
         imageAlt: GET (AI product illustration)
         caption: GET (AI product illustration)
-      - image: /src/assets/images/ccelect/products/gst/cutout.png
-        imageAlt: GST (AI product illustration)
-        caption: GST (AI product illustration)
-      - image: /src/assets/images/ccelect/products/gey/cutout.png
-        imageAlt: GEY (AI product illustration)
-        caption: GEY (AI product illustration)
-      - image: /src/assets/images/ccelect/products/gep/cutout.png
-        imageAlt: GEP (AI product illustration)
-        caption: GEP (AI product illustration)
     featuresHeading: Features
     detailsLabel: Details
     features:
@@ -43,15 +34,6 @@ pageSections:
       - image: /src/assets/images/ccelect/products/get/diagram.jpg
         imageAlt: GET
         caption: GET
-      - image: /src/assets/images/ccelect/products/gst/diagram.jpg
-        imageAlt: GST
-        caption: GST
-      - image: /src/assets/images/ccelect/products/gey/diagram.jpg
-        imageAlt: GEY
-        caption: GEY
-      - image: /src/assets/images/ccelect/products/gep/diagram.jpg
-        imageAlt: GEP
-        caption: GEP
     helpHeading: Need technical support or a quote? We're here to help.
     helpText: Share conductor size, ground rod specs, joint form, and quantity.
     primaryCta:
@@ -79,31 +61,4 @@ pageSections:
         specifications:
           - GET
         href: /en/products/exoweld/g-series/get/
-      - id: gst
-        category: Exoweld / G series
-        title: GST
-        description: Ground rod to wire angled T
-        image: /src/assets/images/ccelect/products/gst/cutout.png
-        imageAlt: GST (AI product illustration)
-        specifications:
-          - GST
-        href: /en/products/exoweld/g-series/gst/
-      - id: gey
-        category: Exoweld / G series
-        title: GEY
-        description: Ground rod to wire Y
-        image: /src/assets/images/ccelect/products/gey/cutout.png
-        imageAlt: GEY (AI product illustration)
-        specifications:
-          - GEY
-        href: /en/products/exoweld/g-series/gey/
-      - id: gep
-        category: Exoweld / G series
-        title: GEP
-        description: Ground rod to wire parallel
-        image: /src/assets/images/ccelect/products/gep/cutout.png
-        imageAlt: GEP (AI product illustration)
-        specifications:
-          - GEP
-        href: /en/products/exoweld/g-series/gep/
 ---

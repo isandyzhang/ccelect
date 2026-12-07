@@ -43,7 +43,7 @@ pageSections:
       - id: series-g
         category: Exoweld
         title: G 系列
-        description: 導體接點：GEE、GET、GST、GEY、GEP。
+        description: 導體接點：GEE、GET。
         image: /src/assets/images/ccelect/products/gee/cutout.png
         imageAlt: GEE 示意圖
         images:
@@ -51,18 +51,9 @@ pageSections:
             imageAlt: GEE 示意圖
           - image: /src/assets/images/ccelect/products/get/diagram.jpg
             imageAlt: GET 示意圖
-          - image: /src/assets/images/ccelect/products/gst/diagram.jpg
-            imageAlt: GST 示意圖
-          - image: /src/assets/images/ccelect/products/gey/diagram.jpg
-            imageAlt: GEY 示意圖
-          - image: /src/assets/images/ccelect/products/gep/diagram.jpg
-            imageAlt: GEP 示意圖
         specifications:
           - GEE
           - GET
-          - GST
-          - GEY
-          - GEP
         href: /products/exoweld/g-series/
       - id: series-s
         category: Exoweld
@@ -85,69 +76,30 @@ pageSections:
       - id: series-r
         category: Exoweld
         title: R 系列
-        description: RHEH、RHXH 系列接點形式。
+        description: RHEH 系列接點形式。
         image: /src/assets/images/ccelect/products/rheh/cutout.png
         imageAlt: RHEH 鋼筋對線示意圖
         images:
           - image: /src/assets/images/ccelect/products/rheh/diagram.jpg
             imageAlt: RHEH 鋼筋對線示意圖
-          - image: /src/assets/images/ccelect/products/rhxh/diagram.jpg
-            imageAlt: RHXH 鋼筋對線示意圖
         specifications:
           - RHEH
-          - RHXH
         href: /products/exoweld/r-series/
       - id: series-p
         category: Exoweld
         title: P 系列
-        description: PK、PV、PY、PT 系列接點形式。
+        description: PK、PT 系列接點形式。
         image: /images/ccelect/products/pk/diagram.svg
         imageAlt: PK 接點示意圖
         images:
           - image: /images/ccelect/products/pk/diagram.svg
             imageAlt: PK 接點示意圖
-          - image: /images/ccelect/products/pv/diagram.svg
-            imageAlt: PV 接點示意圖
-          - image: /images/ccelect/products/py/diagram.svg
-            imageAlt: PY 接點示意圖
           - image: /images/ccelect/products/pt/diagram.svg
             imageAlt: PT 接點示意圖
         specifications:
           - PK
-          - PV
-          - PY
           - PT
         href: /products/exoweld/p-series/
-      - id: series-b
-        category: Exoweld
-        title: B 系列
-        description: BE、BEH、BT、BTV、BS、BX、BVES 系列接點形式。
-        image: /images/ccelect/products/be/diagram.svg
-        imageAlt: BE 接點示意圖
-        images:
-          - image: /images/ccelect/products/be/diagram.svg
-            imageAlt: BE 接點示意圖
-          - image: /images/ccelect/products/beh/diagram.svg
-            imageAlt: BEH 接點示意圖
-          - image: /images/ccelect/products/bt/diagram.svg
-            imageAlt: BT 接點示意圖
-          - image: /images/ccelect/products/btv/diagram.svg
-            imageAlt: BTV 接點示意圖
-          - image: /images/ccelect/products/bs/diagram.svg
-            imageAlt: BS 接點示意圖
-          - image: /images/ccelect/products/bx/diagram.svg
-            imageAlt: BX 接點示意圖
-          - image: /images/ccelect/products/bves/diagram.svg
-            imageAlt: BVES 接點示意圖
-        specifications:
-          - BE
-          - BEH
-          - BT
-          - BTV
-          - BS
-          - BX
-          - BVES
-        href: /products/exoweld/b-series/
       - id: series-e
         category: Exoweld
         title: E 系列

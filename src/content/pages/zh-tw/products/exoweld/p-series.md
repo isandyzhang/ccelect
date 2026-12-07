@@ -3,7 +3,7 @@ _schema: default
 permalink: null
 draft: true
 title: P 系列
-description: PK、PV、PY、PT 系列接點形式。
+description: PK、PT 系列接點形式。
 pageSections:
   - _component: page-sections/products/product-series
     eyebrowText: Exoweld 熱熔接
@@ -13,12 +13,6 @@ pageSections:
       - image: /images/ccelect/products/pk/diagram.svg
         imageAlt: PK 接點示意圖
         caption: PK
-      - image: /images/ccelect/products/pv/diagram.svg
-        imageAlt: PV 接點示意圖
-        caption: PV
-      - image: /images/ccelect/products/py/diagram.svg
-        imageAlt: PY 接點示意圖
-        caption: PY
       - image: /images/ccelect/products/pt/diagram.svg
         imageAlt: PT 接點示意圖
         caption: PT
@@ -48,24 +42,6 @@ pageSections:
         imageAlt: PK 接點示意圖
         specifications:
           - PK
-        href: /contact/
-      - id: pv
-        category: Exoweld ／ P 系列
-        title: PV
-        description: PV 為 Exoweld P 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
-        image: /images/ccelect/products/pv/diagram.svg
-        imageAlt: PV 接點示意圖
-        specifications:
-          - PV
-        href: /contact/
-      - id: py
-        category: Exoweld ／ P 系列
-        title: PY
-        description: PY 為 Exoweld P 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
-        image: /images/ccelect/products/py/diagram.svg
-        imageAlt: PY 接點示意圖
-        specifications:
-          - PY
         href: /contact/
       - id: pt
         category: Exoweld ／ P 系列

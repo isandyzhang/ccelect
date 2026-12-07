@@ -3,7 +3,7 @@ _schema: default
 permalink: null
 draft: true
 title: R series
-description: RHEH and RHXH joint forms.
+description: RHEH joint forms.
 pageSections:
   - _component: page-sections/products/product-series
     eyebrowText: Exoweld exothermic welding
@@ -13,9 +13,6 @@ pageSections:
       - image: /src/assets/images/ccelect/products/rheh/cutout.png
         imageAlt: RHEH (AI product illustration)
         caption: RHEH
-      - image: /src/assets/images/ccelect/products/rhxh/cutout.png
-        imageAlt: RHXH (AI product illustration)
-        caption: RHXH
     featuresHeading: Features
     detailsLabel: Details
     features:
@@ -42,14 +39,5 @@ pageSections:
         imageAlt: RHEH (AI product illustration)
         specifications:
           - RHEH
-        href: /en/contact/
-      - id: rhxh
-        category: Exoweld / R series
-        title: RHXH
-        description: RHXH is an Exoweld R series copper exothermic joint model. Confirm mold and conductor specs with sales.
-        image: /src/assets/images/ccelect/products/rhxh/cutout.png
-        imageAlt: RHXH (AI product illustration)
-        specifications:
-          - RHXH
         href: /en/contact/
 ---

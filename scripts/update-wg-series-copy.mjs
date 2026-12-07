@@ -5,7 +5,7 @@ const root = "c:/github/ccelect/src/content/pages";
 const dummy = (n) => `/src/assets/images/ccelect/placeholders/product-${n}.svg`;
 
 const wCodes = ["WE", "WT", "WX", "WP", "WL", "WXL"];
-const gCodes = ["GEE", "GET", "GST", "GEY", "GEP"];
+const gCodes = ["GEE", "GET"];
 
 function yamlList(items, indent = 6) {
   const pad = " ".repeat(indent);
@@ -69,14 +69,14 @@ const locales = {
     },
     g: {
       title: "G 系列",
-      desc: "導體熱熔接接點：GEE、GET、GST、GEY、GEP。",
+      desc: "導體熱熔接接點：GEE、GET。",
       eyebrow: "Exoweld ／ G 系列",
       heading: "G 系列",
       subtext: "適用銅導體與接地棒（接地極）之間的熱熔接接點配置。先了解系列用途，再選擇對應型號。",
       overviewTitle: "什麼是接點？",
       overview: [
         "G 系列專用於導體與接地棒／接地極之間的熱熔接連接，常見於垂直接地極引出與接地網銜接。",
-        "依舊型錄命名，涵蓋 GEE、GET、GST、GEY、GEP 等接點形式；實際熔模、熔接劑與接地棒規格請洽業務確認。",
+        "依舊型錄命名，涵蓋 GEE、GET 等接點形式；實際熔模、熔接劑與接地棒規格請洽業務確認。",
         "選型時請提供導體線徑、接地棒直徑／材質、接點形式與施工環境。",
       ],
       overviewFeatures: [
@@ -91,7 +91,7 @@ const locales = {
       modelDesc: (c) => `${c} 為 G 系列接點型號（Demo）。實際熔模與導體規格請洽業務。`,
       href: () => "/contact/",
       indexTitle: "G 系列",
-      indexDesc: "導體接點：GEE、GET、GST、GEY、GEP。",
+      indexDesc: "導體接點：GEE、GET。",
     },
   },
   en: {
@@ -131,14 +131,14 @@ const locales = {
     },
     g: {
       title: "G series",
-      desc: "Conductor-to-ground-rod joints: GEE, GET, GST, GEY, GEP.",
+      desc: "Conductor-to-ground-rod joints: GEE, GET.",
       eyebrow: "Exoweld / G series",
       heading: "G series",
       subtext: "For exothermic joints between conductors and ground rods. Read the series overview, then choose a model.",
       overviewTitle: "What is a wire-to-ground-rod joint?",
       overview: [
         "The G series connects conductors to ground rods or electrodes, commonly used for vertical electrode taps and grid interfaces.",
-        "Legacy catalog names include GEE, GET, GST, GEY, and GEP. Confirm mold, powder, and rod specs with sales.",
+        "Legacy catalog names include GEE and GET. Confirm mold, powder, and rod specs with sales.",
         "Share conductor size, rod diameter/material, joint form, and site conditions when selecting a model.",
       ],
       overviewFeatures: [
@@ -153,7 +153,7 @@ const locales = {
       modelDesc: (c) => `${c} is a G series wire-to-ground-rod joint model (Demo). Confirm mold and conductor specs with sales.`,
       href: () => "/en/contact/",
       indexTitle: "G series",
-      indexDesc: "Conductor-to-ground-rod joints: GEE, GET, GST, GEY, GEP.",
+      indexDesc: "Conductor-to-ground-rod joints: GEE, GET.",
     },
   },
   ja: {
@@ -193,14 +193,14 @@ const locales = {
     },
     g: {
       title: "G シリーズ",
-      desc: "導体と接地棒の熱熔接接点：GEE、GET、GST、GEY、GEP。",
+      desc: "導体と接地棒の熱熔接接点：GEE、GET。",
       eyebrow: "Exoweld ／ G シリーズ",
       heading: "G シリーズ",
       subtext: "導体と接地棒（接地極）の熱熔接接点向けです。シリーズ用途を確認してから型番を選択してください。",
       overviewTitle: "接点とは？",
       overview: [
         "G シリーズは導体と接地棒／接地極の熱熔接接続向けで、垂直接地極の引出や接地網との接続に用いられます。",
-        "旧カタログ名称として GEE、GET、GST、GEY、GEP があります。溶模・溶接剤・接地棒仕様は営業へご確認ください。",
+        "旧カタログ名称として GEE、GET があります。溶模・溶接剤・接地棒仕様は営業へご確認ください。",
         "選定時は導体線径、接地棒径／材質、接点形式、施工環境をお知らせください。",
       ],
       overviewFeatures: [
@@ -215,7 +215,7 @@ const locales = {
       modelDesc: (c) => `${c} は G シリーズの接点型番です（Demo）。溶模と導体仕様は営業へご確認ください。`,
       href: () => "/ja/contact/",
       indexTitle: "G シリーズ",
-      indexDesc: "導体と接地棒の接点：GEE、GET、GST、GEY、GEP。",
+      indexDesc: "導体と接地棒の接点：GEE、GET。",
     },
   },
 };
@@ -277,15 +277,15 @@ function patchExoweldIndex(locale, wMeta, gMeta) {
     .replace(/title: G series\n/, `title: ${gMeta.indexTitle}\n`)
     .replace(/title: G シリーズ\n/, `title: ${gMeta.indexTitle}\n`)
     .replace(
-      /description: GEE、GET、GST、GEY、GEP 等導體與接地極連接形式。\n/,
+      /description: GEE、GET(?:、GST、GEY、GEP)?(?: 等導體與接地極連接形式|。)\n/,
       `description: ${gMeta.indexDesc}\n`
     )
     .replace(
-      /description: Conductor-to-ground electrode joints such as GEE, GET, GST, GEY, and GEP\.\n/,
+      /description: Conductor-to-ground(?:-rod)? electrode joints such as GEE(?:, GET(?:, GST, GEY, and GEP)?)?\.\n/,
       `description: ${gMeta.indexDesc}\n`
     )
     .replace(
-      /description: GEE、GET、GST、GEY、GEP など導体と接地極の接続形式。\n/,
+      /description: GEE、GET(?:、GST、GEY、GEP)?(?: など導体と接地極の接続形式|。)\n/,
       `description: ${gMeta.indexDesc}\n`
     );
   fs.writeFileSync(file, t, "utf8");

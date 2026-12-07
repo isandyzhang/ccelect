@@ -69,9 +69,6 @@ for (const prefix of ["", "/en", "/ja"]) {
     await expect(page.locator(".catalog-card-body h2")).toHaveText([
       "GEE",
       "GET",
-      "GST",
-      "GEY",
-      "GEP",
     ]);
     await page.locator('a[href$="/gee/"]').click();
     await expect(page.locator("h1")).toHaveText("GEE");
