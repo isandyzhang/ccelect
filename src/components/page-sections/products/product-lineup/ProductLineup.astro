@@ -153,7 +153,6 @@ const seriesItems = new Map(
             },
           ];
       const TitleTag = familyIndex === 0 ? "h1" : "h2";
-      const catalogHref = family.catalogHref;
       const usesSeriesSwitch = seriesGalleries.length > 0;
       const usesItemFilter = !usesSeriesSwitch && navItems.some((item) => item.filter);
 
@@ -181,15 +180,6 @@ const seriesItems = new Map(
                 <p class="product-lineup__tagline">{family.lineupHeading}</p>
               )}
             </div>
-            {catalogHref && !familyDraft ? (
-              <a
-                class="product-lineup__catalog"
-                href={catalogHref}
-              >
-                {family.catalogLabel || copy.viewProduct}
-                <span aria-hidden="true"> ↗</span>
-              </a>
-            ) : null}
           </div>
 
           {navItems.length > 0 && (
@@ -656,8 +646,10 @@ const seriesItems = new Map(
       padding-inline: var(--lineup-gutter);
     }
 
-    .product-lineup__chapternav-item[aria-current="true"] .product-lineup__chapternav-label {
-      color: var(--lineup-link);
+    .product-lineup__chapternav-item[aria-current="true"] .product-lineup__chapternav-label,
+    .product-lineup__chapternav-item:hover .product-lineup__chapternav-label,
+    .product-lineup__chapternav-item:focus-visible .product-lineup__chapternav-label {
+      color: var(--lineup-ink);
       text-decoration: underline;
       text-underline-offset: 0.3em;
     }
@@ -720,11 +712,6 @@ const seriesItems = new Map(
       min-width: 0;
       text-align: center;
       text-decoration: none;
-    }
-
-    .product-lineup__chapternav-item:hover .product-lineup__chapternav-label,
-    .product-lineup__chapternav-item:focus-visible .product-lineup__chapternav-label {
-      color: var(--lineup-link);
     }
 
     .product-lineup__chapternav-media {
@@ -1030,13 +1017,6 @@ const seriesItems = new Map(
       font-size: clamp(1.125rem, 2.2vw, 1.5rem);
       line-height: 1.5;
       margin: 0.75rem 0 0;
-    }
-
-    .product-lineup__catalog {
-      color: var(--lineup-link);
-      flex-shrink: 0;
-      padding-block: 0.75rem;
-      text-underline-offset: 0.25em;
     }
 
     @media (max-width: 56rem) {
