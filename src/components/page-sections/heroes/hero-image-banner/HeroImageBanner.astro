@@ -1,7 +1,7 @@
 ---
 import Image from "@core-elements/image/Image.astro";
 import Video from "@core-elements/video/Video.astro";
-import ulListedWhite from "@assets/images/ccelect/certifications/ul-listed-white.svg?url";
+import ulMarkRed from "@assets/images/ccelect/certifications/ul-mark-red.svg?url";
 import iqnetMark from "@assets/images/ccelect/certifications/iqnet-recognized-white.svg?url";
 import { slugifyLabel } from "@components/utils/slugify";
 import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
@@ -215,14 +215,14 @@ const actionsEnterIndex = tagsEnterIndex + (tags.length ? 1 : 0);
               <div class="hero-image-banner__credentials">
                 {showUlMark && (
                   <a
-                    class="hero-image-banner__credential"
+                    class="hero-image-banner__credential hero-image-banner__credential--ul"
                     href={certHref}
-                    aria-label="UL Listed"
+                    aria-label="UL"
                   >
                     <img
                       class="hero-image-banner__credential-logo hero-image-banner__credential-logo--ul"
-                      src={ulListedWhite}
-                      alt="UL Listed"
+                      src={ulMarkRed}
+                      alt="UL"
                       width="88"
                       height="88"
                     />
@@ -588,6 +588,7 @@ const actionsEnterIndex = tagsEnterIndex + (tags.length ? 1 : 0);
         width: auto;
       }
 
+      .hero-image-banner__credential--ul,
       .hero-image-banner__credential--iqnet {
         background: transparent;
         border-color: transparent;
