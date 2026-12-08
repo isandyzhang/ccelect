@@ -32,7 +32,7 @@ Windows 若無法執行 `npm.ps1`，改用 `npm.cmd`。
 | 技術文章        | `src/content/blog/{zh-tw,en,ja}/`                           |
 | 導覽、頁尾、SEO | `src/data/{zh-tw,en,ja}/`                                   |
 | 區塊版面        | `src/components/page-sections/`                             |
-| 色彩與字級      | `src/styles/`、`docs/brand-colors.md`、`docs/typography.md` |
+| 色彩與字級      | `src/styles/`、`docs/brand/brand-colors.md`、`docs/brand/typography.md` |
 
 頁面由 Markdown frontmatter 的 `pageSections` 組成。`_component` 對應 `src/components/` 下的區塊。`draft: true` 只在本機預覽，正式建置會排除。
 
@@ -62,7 +62,7 @@ src/components/   區塊與基礎元件
 src/data/         導覽與 SEO
 src/i18n/         語系
 public/           直接提供的靜態檔
-docs/             品牌與內容說明
+docs/             品牌、圖片、會議、型錄、認證等說明（分子資料夾）
 ```
 
 ## 授權

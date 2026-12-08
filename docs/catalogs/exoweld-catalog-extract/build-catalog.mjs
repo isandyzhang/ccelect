@@ -272,7 +272,7 @@ const md = [];
 
 md.push(`# CCECO EXOWELD IEC 型錄整理
 
-> 來源：\`docs/CCECO EXOWELD- IEC CATALOG.pdf\`（52 頁）  
+> 來源：\`docs/catalogs/CCECO EXOWELD- IEC CATALOG.pdf\`（52 頁）  
 > 產出：整頁圖擷取 + 接點示意裁切 + Tesseract OCR 規格表  
 > **注意**：OCR 可能誤讀數字（如 \`115\`→\`15\`、\`mm²\`→\`mm?\`）；正式規格／報價請以原 PDF 或業務確認為準。  
 > 聯絡：cce@ccelect.com.tw ｜ http://www.ccelect.com.tw
@@ -481,14 +481,14 @@ md.push(`
 ## 檔案結構
 
 \`\`\`
-docs/exoweld-iec-catalog/
+docs/catalogs/exoweld-iec-catalog/
 ├── README.md       ← 本整理文件
 ├── products.json   ← 結構化規格（機器可讀）
 ├── pages/          ← 整頁型錄圖 page-XX.png
 └── products/       ← 接點示意裁切 page-XX-diagram.png
 \`\`\`
 
-中間產物（原始 OCR、擷取腳本）在 \`docs/exoweld-catalog-extract/\`。
+中間產物（原始 OCR、擷取腳本）在 \`docs/catalogs/exoweld-catalog-extract/\`。
 `);
 
 await fs.writeFile(path.join(deliver, "README.md"), md.join("\n"), "utf8");

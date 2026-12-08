@@ -6,4 +6,4 @@
 - `archive/`：未採用、已替換與備份版本。
 
 正式網站圖片位於 `public/images/ccelect/` 或 `src/assets/images/ccelect/`。
-完整分類、命名與新增流程請見 [圖片管理](../docs/images.md)。
+完整分類、命名與新增流程請見 [圖片管理](../docs/imagery/images.md)。

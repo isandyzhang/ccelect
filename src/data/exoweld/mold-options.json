@@ -1,7 +1,7 @@
 {
   "WE": {
     "diagram": "/src/assets/images/ccelect/products/we/diagram-conductors.png",
-    "source": "docs/140828-修正W-G-S-R系列完整版.pdf p.19 WE",
+    "source": "docs/catalogs/140828-修正W-G-S-R系列完整版.pdf p.19 WE",
     "options": [
       { "a": "8", "b": "8", "model": "WE-8/8", "priceCode": "2", "weldMetal": "25" },
       { "a": "14", "b": "14", "model": "WE-14/14", "priceCode": "2", "weldMetal": "25" },

@@ -75,4 +75,4 @@ WP、WL、WXL 的 `cutout.png` 是參照 WX 材質生成的 AI 示意圖，不�
 4. 若更動路徑，同步更新三種語言內容、元件、CMS 設定及素材產生腳本。
 5. 執行 `npm run build`，並檢查相關頁面。部署後如使用 CDN，需配合清除圖片快取。
 
-影片維持 `public/videos/`，影片製作腳本及中間檔維持 `scripts/assets/`；型錄 PDF 與擷取資料維持 `docs/`，不混入網站成品圖片。
+影片維持 `public/videos/`，影片製作腳本及中間檔維持 `scripts/assets/`；型錄 PDF 與擷取資料維持 `docs/catalogs/`，不混入網站成品圖片。
