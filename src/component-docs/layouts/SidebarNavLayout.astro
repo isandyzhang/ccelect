@@ -1,6 +1,5 @@
 ---
 import Side from "@components/navigation/side/Side.astro";
-import ThemeToggle from "@components/navigation/theme-toggle/ThemeToggle.astro";
 import Button from "@core-elements/button/Button.astro";
 import Image from "@core-elements/image/Image.astro";
 import navData from "../data/nav.json";
@@ -27,9 +26,6 @@ const sideNavData = await generateNavData(navData);
     />
   </div>
   <Side navData={sideNavData} />
-  <div class="sidebar-footer">
-    <ThemeToggle />
-  </div>
 </div>
 
 <style is:global>
@@ -54,10 +50,5 @@ const sideNavData = await generateNavData(navData);
       position: relative;
       top: 7px;
     }
-  }
-
-  .sidebar-footer {
-    margin-top: auto;
-    padding-block: var(--spacing-md);
   }
 </style>

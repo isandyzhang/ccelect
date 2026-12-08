@@ -4,7 +4,6 @@ import Bar from "@components/navigation/bar/Bar.astro";
 import LanguageSwitcher from "@components/navigation/language-switcher/LanguageSwitcher.astro";
 import Mobile from "@components/navigation/mobile/Mobile.astro";
 import ProductsMegaMenu from "@components/navigation/products-mega-menu/ProductsMegaMenu.astro";
-import ThemeToggle from "@components/navigation/theme-toggle/ThemeToggle.astro";
 import Image from "@core-elements/image/Image.astro";
 import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
 import type { Locale } from "@i18n/config";
@@ -20,7 +19,6 @@ const {
   logoAlt = "logo",
   navData = [],
   buttonSections = [] as NavButton[],
-  themeToggle = false,
   homeHref = "/",
   locale = defaultLocale as Locale,
   pageKey = "",
@@ -105,7 +103,6 @@ const mobileNavData = [
       pageKey={pageKey}
       availablePages={availablePages}
     />
-    {themeToggle && <ThemeToggle />}
     <ButtonGroup
       direction="row"
       align="center"
@@ -500,7 +497,6 @@ const mobileNavData = [
         }
       }
 
-      .nav-end > .theme-toggle,
       .nav-hamburger.mobile-button .button > .button-inner {
         align-items: center;
         background: var(--color-bg-surface);
@@ -517,20 +513,17 @@ const mobileNavData = [
         width: 2.75rem;
       }
 
-      .nav-end > .theme-toggle:hover,
       .nav-hamburger.mobile-button .button > .button-inner:hover {
         background: var(--color-bg-surface);
         border-color: var(--color-brand);
         color: var(--color-brand);
       }
 
-      .nav-end > .theme-toggle:focus-visible,
       .nav-hamburger.mobile-button:focus-visible .button > .button-inner {
         box-shadow: 0 0 0 3px var(--color-focus-ring);
         outline: none;
       }
 
-      .nav-end > .theme-toggle svg,
       .nav-hamburger.mobile-button .button > .button-inner .icon,
       .nav-hamburger.mobile-button .button > .button-inner .icon svg {
         height: 1.35rem;

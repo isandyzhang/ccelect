@@ -1,7 +1,6 @@
 ---
 import Image from "@core-elements/image/Image.astro";
 import Mobile from "@components/navigation/mobile/Mobile.astro";
-import ThemeToggle from "@components/navigation/theme-toggle/ThemeToggle.astro";
 import navData from "../data/nav.json";
 import { generateNavData } from "../utils/navGenerator.js";
 
@@ -17,7 +16,6 @@ const mobileNavData = [{ name: "← Back to site", path: "/", children: [] }, ..
     class="sidebar-logo"
   />
   <div class="library-mobile-nav-actions">
-    <ThemeToggle />
     <Mobile navData={mobileNavData}>
       <span
         slot="logo"

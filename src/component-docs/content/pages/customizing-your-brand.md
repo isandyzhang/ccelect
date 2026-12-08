@@ -42,29 +42,13 @@ The key variables to update first:
 - **`--color-bg-accent`** and **`--color-bg-highlight`**: Section background colors that add visual variety
 - **`--color-link`**: Link color
 
-The dark theme lives in `src/styles/themes/_dark.css` and uses the same variable names. Update both to keep your brand consistent across color schemes.
+The dark theme lives in `src/styles/themes/_dark.css` and uses the same variable names. Update both to keep your brand consistent across color schemes used by individual sections.
 
-## Light/dark mode toggle
-
-The starter includes an optional theme toggle that lets visitors switch between light and dark mode. Enable it in `src/data/mainNav.json`:
-
-```json
-{
-  "themeToggle": true
-}
-```
-
-When enabled, a sun/moon toggle appears in the main navigation, mobile menu, and component docs sidebar. The toggle:
-
-- **Respects system preference** — if the visitor hasn't made a choice, their OS setting is used
-- **Persists to localStorage** — once toggled, the choice sticks across page loads
-- **Prevents flash** — an inline script in `<head>` applies the stored theme before first paint
-
-The default theme for your site is set in `src/layouts/BaseLayout.astro` on the `<html>` element (`data-theme="light"`). If you want a dark-default site, change this to `data-theme="dark"` and update `_dark.css` to be your primary palette.
+The site root theme is fixed in `src/layouts/BaseLayout.astro` on the `<html>` element (`data-theme="light"`). There is no visitor-facing global light/dark toggle.
 
 ### Theme-aware images
 
-Some images — logos, diagrams, illustrations — need a different version for each theme. The **Image** component supports this with the `alternateSource` prop:
+Some images — logos, diagrams, illustrations — can provide an alternate asset via the **Image** component's `alternateSource` prop:
 
 ```yaml
 - _component: building-blocks/core-elements/image
@@ -73,13 +57,13 @@ Some images — logos, diagrams, illustrations — need a different version for 
   alt: Logo
 ```
 
-The `source` is shown by default. When the visitor toggles the theme, the `alternateSource` is shown instead. Toggling back restores the original. This only responds to the global theme toggle — section-level `colorScheme` changes (like a dark section on a light page) won't swap the image.
+The `source` is shown by default. The `alternateSource` is shown only when `html[data-theme="dark"]`. With the site root fixed to light, that path is unused in production; section-level `colorScheme` changes (like a dark section on a light page) also do not swap the image.
 
-The main navigation logo supports this too via `logoAlternateSource` in `src/data/mainNav.json`.
+The main navigation logo supports the same prop via `logoAlternateSource` in `src/data/mainNav.json`.
 
 ## How themes work inside components
 
-Themes aren't just a global toggle. They're used **per-section** within your pages. Components like `CustomSection` and `Card` have a `colorScheme` prop that switches the theme for that section and everything inside it.
+Themes are used **per-section** within your pages. Components like `CustomSection` and `Card` have a `colorScheme` prop that switches the theme for that section and everything inside it.
 
 For example, on a light-themed page, you can drop in a dark section:
 

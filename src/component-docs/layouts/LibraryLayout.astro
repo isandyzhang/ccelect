@@ -19,7 +19,6 @@ const libraryLayoutSchema = z.object({
 import CustomSection from "@builders/custom-section/CustomSection.astro";
 import MobileNavLayout from "@component-docs/layouts/MobileNavLayout.astro";
 import SidebarNavLayout from "@component-docs/layouts/SidebarNavLayout.astro";
-import ThemeToggleScript from "@components/navigation/theme-toggle/ThemeToggleScript.astro";
 import RenderBlock from "@components/utils/renderBlock.astro";
 import siteConfig from "@data/site.json";
 const props = libraryLayoutSchema.parse(Astro.props);
@@ -60,7 +59,6 @@ const faviconHref = `${faviconSrc}?v=${faviconVersion}`;
       name="generator"
       content={Astro.generator}
     />
-    <ThemeToggleScript />
     <style is:inline>
       @layer reset, base, components, page-sections, utils, overrides;
     </style>
