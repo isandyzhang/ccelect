@@ -1,0 +1,334 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { experienceText, localeFromPath } from "@i18n/experience";
+
+interface Props {
+  eyebrowText?: string;
+  heading: string;
+  summary?: string;
+  catalogId: string;
+  pdfUrl?: string;
+  downloadLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  pageLabel?: string;
+  emptyLabel?: string;
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const messages = experienceText[locale];
+
+const {
+  eyebrowText = messages.products,
+  heading,
+  summary = "",
+  catalogId,
+  pdfUrl,
+  downloadLabel = locale === "en" ? "Download PDF" : locale === "ja" ? "PDF をダウンロード" : "下載 PDF",
+  prevLabel = locale === "en" ? "Previous" : locale === "ja" ? "前へ" : "上一頁",
+  nextLabel = locale === "en" ? "Next" : locale === "ja" ? "次へ" : "下一頁",
+  pageLabel = locale === "en" ? "Page {current} of {total}" : locale === "ja" ? "{current} / {total} ページ" : "第 {current} / {total} 頁",
+  emptyLabel = locale === "en"
+    ? "Catalog pages are being prepared."
+    : locale === "ja"
+      ? "カタログページを準備中です。"
+      : "型錄頁面準備中。",
+} = Astro.props as Props;
+
+const resolvedPdf = pdfUrl || `/catalogs/${catalogId}.pdf`;
+const pagesDir = path.join(process.cwd(), "public", "catalogs", catalogId, "pages");
+const pageImages = fs.existsSync(pagesDir)
+  ? fs
+      .readdirSync(pagesDir)
+      .filter((name) => /\.(webp|png|jpe?g)$/i.test(name))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((name) => `/catalogs/${catalogId}/pages/${name}`)
+  : [];
+
+const pdfExists = fs.existsSync(path.join(process.cwd(), "public", resolvedPdf.replace(/^\//, "")));
+const hasPages = pageImages.length > 0;
+const uid = `catalog-flipbook-${catalogId}`;
+---
+
+<section
+  class="catalog-flipbook"
+  data-theme="light"
+  data-catalog-flipbook
+  data-pages={JSON.stringify(pageImages)}
+  data-page-label={pageLabel}
+  aria-labelledby={`${uid}-heading`}
+>
+  <div class="catalog-flipbook__shell">
+    <header class="catalog-flipbook__header">
+      {
+        eyebrowText && (
+          <p class="catalog-flipbook__eyebrow">{eyebrowText}</p>
+        )
+      }
+      <div class="catalog-flipbook__title-row">
+        <div>
+          <h1 id={`${uid}-heading`}>{heading}</h1>
+          {summary && <p class="catalog-flipbook__summary">{summary}</p>}
+        </div>
+        {
+          pdfExists && (
+            <a
+              class="catalog-flipbook__download"
+              href={resolvedPdf}
+              download
+            >
+              {downloadLabel}
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      hasPages ? (
+        <div class="catalog-flipbook__stage">
+          <div
+            class="catalog-flipbook__book"
+            data-flipbook-root
+          />
+          <div class="catalog-flipbook__controls">
+            <button
+              type="button"
+              class="catalog-flipbook__nav"
+              data-flip-prev
+            >
+              {prevLabel}
+            </button>
+            <p
+              class="catalog-flipbook__page"
+              data-flip-page
+              aria-live="polite"
+            />
+            <button
+              type="button"
+              class="catalog-flipbook__nav"
+              data-flip-next
+            >
+              {nextLabel}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <p class="catalog-flipbook__empty">{emptyLabel}</p>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import { PageFlip } from "page-flip";
+
+  function mountFlipbook(section: HTMLElement) {
+    const root = section.querySelector<HTMLElement>("[data-flipbook-root]");
+    const pageEl = section.querySelector<HTMLElement>("[data-flip-page]");
+    const prevBtn = section.querySelector<HTMLButtonElement>("[data-flip-prev]");
+    const nextBtn = section.querySelector<HTMLButtonElement>("[data-flip-next]");
+    const pageLabel = section.dataset.pageLabel || "{current} / {total}";
+
+    let pages: string[] = [];
+
+    try {
+      pages = JSON.parse(section.dataset.pages || "[]");
+    } catch {
+      pages = [];
+    }
+
+    if (!root || !pages.length) return;
+
+    const width = Math.min(520, Math.max(280, Math.floor(root.clientWidth / 2) || 420));
+    const height = Math.round(width * 1.414);
+
+    const pageFlip = new PageFlip(root, {
+      width,
+      height,
+      size: "stretch",
+      minWidth: 280,
+      maxWidth: 1000,
+      minHeight: 400,
+      maxHeight: 1400,
+      drawShadow: true,
+      flippingTime: 800,
+      usePortrait: true,
+      startPage: 0,
+      autoSize: true,
+      maxShadowOpacity: 0.35,
+      showCover: true,
+      mobileScrollSupport: true,
+    });
+
+    const updateUi = () => {
+      const current = pageFlip.getCurrentPageIndex() + 1;
+      const total = pageFlip.getPageCount();
+
+      if (pageEl) {
+        pageEl.textContent = pageLabel
+          .replace("{current}", String(current))
+          .replace("{total}", String(total));
+      }
+
+      if (prevBtn) prevBtn.disabled = current <= 1;
+      if (nextBtn) nextBtn.disabled = current >= total;
+    };
+
+    pageFlip.loadFromImages(pages);
+    pageFlip.on("flip", updateUi);
+    pageFlip.on("changeState", updateUi);
+    updateUi();
+
+    prevBtn?.addEventListener("click", () => pageFlip.flipPrev());
+    nextBtn?.addEventListener("click", () => pageFlip.flipNext());
+  }
+
+  function init() {
+    document.querySelectorAll<HTMLElement>("[data-catalog-flipbook]").forEach((section) => {
+      if (section.dataset.flipMounted === "1") return;
+      section.dataset.flipMounted = "1";
+      mountFlipbook(section);
+    });
+  }
+
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style is:global>
+  @layer components {
+    .catalog-flipbook {
+      background: linear-gradient(180deg, #f7f5f1 0%, #efeae2 48%, #f8f6f2 100%);
+      color: var(--color-text-strong, #1d1d1f);
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem)
+        clamp(3rem, 7vw, 5rem);
+    }
+
+    .catalog-flipbook__shell {
+      margin-inline: auto;
+      max-width: 72rem;
+    }
+
+    .catalog-flipbook__eyebrow {
+      color: color-mix(in srgb, var(--color-text-strong, #1d1d1f) 55%, transparent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin: 0 0 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .catalog-flipbook__title-row {
+      align-items: flex-start;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      justify-content: space-between;
+      margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .catalog-flipbook__title-row h1 {
+      font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .catalog-flipbook__summary {
+      color: color-mix(in srgb, var(--color-text-strong, #1d1d1f) 72%, transparent);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      margin: 0.75rem 0 0;
+      max-width: 40rem;
+    }
+
+    .catalog-flipbook__download {
+      background: #1d1d1f;
+      border-radius: 0.35rem;
+      color: #fff;
+      display: inline-flex;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 0.75rem 1.15rem;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .catalog-flipbook__download:hover {
+      background: #333;
+      transform: translateY(-1px);
+    }
+
+    .catalog-flipbook__stage {
+      display: grid;
+      gap: 1.25rem;
+      justify-items: center;
+    }
+
+    .catalog-flipbook__book {
+      margin-inline: auto;
+      max-width: min(100%, 64rem);
+      min-height: 24rem;
+      width: 100%;
+    }
+
+    .catalog-flipbook__book .stf__parent,
+    .catalog-flipbook__book .stf__wrapper,
+    .catalog-flipbook__book .stf__block,
+    .catalog-flipbook__book .stf__item {
+      max-width: 100%;
+    }
+
+    .catalog-flipbook__controls {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      justify-content: center;
+    }
+
+    .catalog-flipbook__nav {
+      background: #fff;
+      border: 1px solid rgb(0 0 0 / 12%);
+      border-radius: 0.35rem;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      min-width: 6.5rem;
+      padding: 0.65rem 1rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .catalog-flipbook__nav:hover:not(:disabled) {
+      background: #f5f5f5;
+      border-color: rgb(0 0 0 / 22%);
+    }
+
+    .catalog-flipbook__nav:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .catalog-flipbook__page {
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+      min-width: 8rem;
+      text-align: center;
+    }
+
+    .catalog-flipbook__empty {
+      background: rgb(255 255 255 / 72%);
+      border: 1px dashed rgb(0 0 0 / 14%);
+      border-radius: 0.5rem;
+      color: color-mix(in srgb, var(--color-text-strong, #1d1d1f) 65%, transparent);
+      margin: 0;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+  }
+</style>

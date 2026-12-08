@@ -51,6 +51,16 @@
         { "name": "Terminal Support", "path": "/products/lightning-protection/#terminal-support", "children": [] },
         { "name": "多用途固定配件", "path": "/products/lightning-protection/#multi-clamps", "children": [] }
       ]
+    },
+    {
+      "name": "型錄瀏覽",
+      "path": "/products/catalogs/",
+      "children": [
+        { "name": "型錄 A", "path": "/products/catalogs/a/", "children": [] },
+        { "name": "型錄 B", "path": "/products/catalogs/b/", "children": [] },
+        { "name": "型錄 C", "path": "/products/catalogs/c/", "children": [] },
+        { "name": "型錄 D", "path": "/products/catalogs/d/", "children": [] }
+      ]
     }
   ]
 }

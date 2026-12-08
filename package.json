@@ -3,7 +3,13 @@
   "type": "module",
   "version": "0.1.0",
   "description": "集集電工業官方網站（Astro / Jetstream 起點）",
-  "keywords": ["astro", "ccelect", "ssg", "astro-theme", "astrojs"],
+  "keywords": [
+    "astro",
+    "ccelect",
+    "ssg",
+    "astro-theme",
+    "astrojs"
+  ],
   "author": "CCElect",
   "license": "MIT",
   "scripts": {
@@ -29,6 +35,7 @@
     "deps:sync": "rm -rf node_modules && npm install --os=linux --cpu=x64 --libc=glibc --ignore-scripts --no-audit && npm ci",
     "deps:check": "npm ci --dry-run",
     "search:index": "pagefind --site dist",
+    "catalog:prepare": "node scripts/prepare-catalog-flipbook.mjs",
     "test:ux": "playwright test"
   },
   "dependencies": {
@@ -52,6 +59,7 @@
     "js-yaml": "^4.1.1",
     "jszip": "^3.10.1",
     "markdown-it": "^14.1.1",
+    "page-flip": "^2.0.7",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "sharp": "^0.34.5",
@@ -61,6 +69,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "@playwright/test": "1.58.2",
     "@types/markdown-it": "^14.1.2",
     "@types/three": "^0.186.0",
@@ -73,6 +82,7 @@
     "eslint-plugin-yml": "^3.3.1",
     "jsonc-eslint-parser": "^3.1.0",
     "pagefind": "1.6.0",
+    "pdfjs-dist": "^6.5.438",
     "prettier": "^3.8.3",
     "prettier-plugin-astro": "^0.14.1",
     "stylelint": "^17.9.1",

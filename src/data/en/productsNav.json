@@ -51,6 +51,16 @@
         { "name": "Terminal Support", "path": "/en/products/lightning-protection/#terminal-support", "children": [] },
         { "name": "Multi-purpose clamps", "path": "/en/products/lightning-protection/#multi-clamps", "children": [] }
       ]
+    },
+    {
+      "name": "Catalog browsing",
+      "path": "/en/products/catalogs/",
+      "children": [
+        { "name": "Catalog A", "path": "/en/products/catalogs/a/", "children": [] },
+        { "name": "Catalog B", "path": "/en/products/catalogs/b/", "children": [] },
+        { "name": "Catalog C", "path": "/en/products/catalogs/c/", "children": [] },
+        { "name": "Catalog D", "path": "/en/products/catalogs/d/", "children": [] }
+      ]
     }
   ]
 }

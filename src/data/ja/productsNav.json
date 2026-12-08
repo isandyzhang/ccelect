@@ -51,6 +51,16 @@
         { "name": "Terminal Support", "path": "/ja/products/lightning-protection/#terminal-support", "children": [] },
         { "name": "多用途固定アクセサリ", "path": "/ja/products/lightning-protection/#multi-clamps", "children": [] }
       ]
+    },
+    {
+      "name": "カタログ閲覧",
+      "path": "/ja/products/catalogs/",
+      "children": [
+        { "name": "カタログ A", "path": "/ja/products/catalogs/a/", "children": [] },
+        { "name": "カタログ B", "path": "/ja/products/catalogs/b/", "children": [] },
+        { "name": "カタログ C", "path": "/ja/products/catalogs/c/", "children": [] },
+        { "name": "カタログ D", "path": "/ja/products/catalogs/d/", "children": [] }
+      ]
     }
   ]
 }
