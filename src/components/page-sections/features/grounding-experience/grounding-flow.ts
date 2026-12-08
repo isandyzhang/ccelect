@@ -228,7 +228,7 @@ const buildField = (image: HTMLImageElement): CopperField => {
 
 function setupHotspots(flow: HTMLElement, compact: MediaQueryList, signal: AbortSignal) {
   const carousel = flow.querySelector<HTMLElement>(".anno-labels")!;
-  const cards = Array.from(carousel.querySelectorAll<HTMLAnchorElement>(".anno-label"));
+  const cards = Array.from(carousel.querySelectorAll<HTMLElement>(".anno-label"));
   const hotspots = Array.from(flow.querySelectorAll<HTMLButtonElement>(".anno-hotspot"));
   const routes = flow.querySelectorAll<SVGGElement>(".anno-overlay g");
   let pinned: string | undefined;

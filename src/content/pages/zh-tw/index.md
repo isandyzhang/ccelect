@@ -32,40 +32,44 @@ pageSections:
     id: grounding-experience
   - _component: page-sections/features/feature-grid
     id: products
+    class: home-products
     showContent: false
     featureGrid:
       features:
         - _component: page-sections/products/product-showcase
           link: /products/exoweld/
           columnSpan: 12
+          copySide: start
+          eyebrow: EXOWELD / EXOTHERMIC WELDING
+          heading: 永久穩固的<br />接地連接
+          subtext: 從火泥熔模到銅導體接點，以分子級熔接留下低阻抗、高可靠的永久連接。
+          ctaText: 探索產品
           image:
             source: /src/assets/images/ccelect/home/product-display.webp
             alt: Exoweld 火泥熔模、熔接成品與銅導體接點
             quality: 92
             rounded: false
       gridMaxWidth: none
-    maxContentWidth: 2xl
+    maxContentWidth: none
     paddingVertical: none
-    colorScheme: dark
+    colorScheme: light
     backgroundColor: none
     contentBackground: false
     rounded: false
   - _component: page-sections/features/feature-grid
     id: project-fields
     class: feature-grid-mosaic home-projects
-    heading: 公司實績
+    showContent: false
     featureGrid:
       features:
         - _component: page-sections/features/feature-grid/feature-item
           title: 台灣高鐵工程
-          link: /projects/
           columnSpan: 7
           image:
             source: /src/assets/images/ccelect/projects/hsr.webp
             alt: 台灣高鐵接地與避雷工程現場紀錄
         - _component: page-sections/features/feature-grid/feature-item
           title: 捷運與機場捷運工程
-          link: /projects/
           columnSpan: 5
           hoverVideo: /videos/ccelect/project-metro-spark.mp4
           image:
@@ -73,14 +77,12 @@ pageSections:
             alt: 捷運軌道接地工程現場紀錄
         - _component: page-sections/features/feature-grid/feature-item
           title: 台電工程
-          link: /projects/
           columnSpan: 4
           image:
             source: /src/assets/images/ccelect/projects/taipower.webp
             alt: 台電工程接地與避雷現場紀錄
         - _component: page-sections/features/feature-grid/feature-item
           title: 積體電路及光電廠
-          link: /projects/
           columnSpan: 4
           hoverVideo: /videos/ccelect/project-fab-clouds.mp4
           image:
@@ -88,7 +90,6 @@ pageSections:
             alt: 積體電路與光電廠廠房外觀
         - _component: page-sections/features/feature-grid/feature-item
           title: 資源回收廠
-          link: /projects/
           columnSpan: 4
           hoverVideo: /videos/ccelect/project-incinerator-clouds.mp4
           image:
@@ -100,31 +101,35 @@ pageSections:
     colorScheme: dark
   - _component: page-sections/ctas/cta-center
     id: credentials
-    class: home-cta
+    class: home-cta home-spacex-band
     eyebrowIcon: {}
-    eyebrowText: 品質歷程
-    heading: 從型式試驗到品質系統
+    eyebrowText: QUALITY JOURNEY
+    heading: 從型式試驗<br />到品質系統
     subtext: >-
       歷史紀錄包含 1981 年台電型式試驗、1999 年 UL 熔接試樣檢驗及後續 ISO 品質系統認證；現行證書與歷史測試分開呈現。
+    imageSource: /src/assets/images/ccelect/home/credentials-lab-bg.jpg
+    imageAlt: 專業工程師於實驗室測量接地電阻
     buttonSections:
       - _component: building-blocks/core-elements/button
-        text: 查看公司沿革與認證
+        text: 查看認證
         hideText: false
         link: /about/#certifications
         iconName: arrow-right
         iconPosition: after
-        variant: primary
+        variant: secondary
         size: md
-    maxContentWidth: 2xl
-    paddingVertical: 2xl
+    maxContentWidth: none
+    paddingVertical: none
     colorScheme: dark
   - _component: page-sections/ctas/cta-center
     id: contact-cta
-    class: home-cta
+    class: home-cta home-spacex-band is-flipped
     eyebrowIcon: {}
-    eyebrowText: 規格與專案洽詢
-    heading: 需要選型、測量或設計支援？
+    eyebrowText: PROJECT INQUIRY
+    heading: 需要選型、測量<br />或設計支援？
     subtext: 台北市雲和街 2-2 號 · 886-2-23632992 · cce@ccelect.com.tw
+    imageSource: /src/assets/images/ccelect/home/contact-consult-bg.jpg
+    imageAlt: 工程師與客戶對圖討論接地選型
     buttonSections:
       - _component: building-blocks/core-elements/button
         text: Email 業務部
@@ -132,7 +137,7 @@ pageSections:
         link: mailto:cce@ccelect.com.tw
         iconName: envelope
         iconPosition: before
-        variant: primary
+        variant: secondary
         size: md
       - _component: building-blocks/core-elements/button
         text: 聯絡資訊
@@ -142,7 +147,7 @@ pageSections:
         iconPosition: after
         variant: secondary
         size: md
-    maxContentWidth: 2xl
-    paddingVertical: 2xl
+    maxContentWidth: none
+    paddingVertical: none
     colorScheme: dark
 ---

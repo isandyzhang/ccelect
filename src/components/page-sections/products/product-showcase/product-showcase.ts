@@ -6,20 +6,26 @@ class ProductShowcase extends HTMLElement {
     const events = new AbortController();
     const { signal } = events;
     const photo = this.querySelector<HTMLElement>(".product-photo")!;
-    const cadImage = photo.querySelector<HTMLImageElement>("img.product-cad")!;
+    const cadImage = photo.querySelector<HTMLImageElement>("img.product-cad");
     const realImage = photo.querySelector<HTMLImageElement>(".product-photo-real img")!;
     const section = this.closest<HTMLElement>(".feature-grid")!;
+    const isLightSplit = this.dataset.layout === "light";
     const compactLayout = window.matchMedia("(width < 768px)");
     let scrollFrame = 0;
 
+    const clearStick = () => {
+      section.removeAttribute("data-showcase-stick");
+      section.style.removeProperty("min-height");
+      section.style.removeProperty("--showcase-p");
+      section.querySelector<HTMLElement>(":scope > .outer-content")?.style.removeProperty("top");
+      photo.style.removeProperty("--photo-reveal");
+    };
+
     const measure = () => {
       const outer = section.querySelector<HTMLElement>(":scope > .outer-content");
-      if (compactLayout.matches) {
-        section.removeAttribute("data-showcase-stick");
-        section.style.removeProperty("min-height");
-        section.style.removeProperty("--showcase-p");
-        outer?.style.removeProperty("top");
-        photo.style.removeProperty("--photo-reveal");
+      if (isLightSplit || compactLayout.matches) {
+        clearStick();
+        if (isLightSplit) photo.style.setProperty("--photo-reveal", "1");
         return;
       }
 
@@ -35,7 +41,6 @@ class ProductShowcase extends HTMLElement {
       );
 
       section.style.setProperty("--showcase-p", value.toFixed(4));
-      // Set the photo blend directly as well, so it is updated by this component's lifecycle.
       photo.style.setProperty(
         "--photo-reveal",
         String(Math.min(1, Math.max(0, (value - 0.4) / 0.32)))
@@ -56,12 +61,18 @@ class ProductShowcase extends HTMLElement {
     window.addEventListener("pageshow", requestMeasure, { signal });
     requestMeasure();
 
-    const images = [cadImage, realImage];
+    const images = [cadImage, realImage].filter(Boolean) as HTMLImageElement[];
     let mediaRequest = 0;
 
-    // A responsive source change can cancel decode(). Retry on load rather than
-    // permanently hiding the real photo after that transient cancellation.
     const prepareImages = async () => {
+      if (isLightSplit) {
+        this.setAttribute("data-cad-ready", "");
+        this.setAttribute("data-photo-ready", "");
+        this.setAttribute("data-media-ready", "");
+        measure();
+        return;
+      }
+
       const request = ++mediaRequest;
       const results = await Promise.allSettled(images.map((image) => image.decode()));
 
@@ -72,25 +83,43 @@ class ProductShowcase extends HTMLElement {
           (images[index].complete && images[index].naturalWidth > 0)
       );
 
-      this.toggleAttribute("data-cad-ready", ready[0]);
-      this.toggleAttribute("data-photo-ready", ready[1]);
+      if (cadImage) this.toggleAttribute("data-cad-ready", ready[0]);
+      else this.setAttribute("data-cad-ready", "");
+      this.toggleAttribute("data-photo-ready", ready[cadImage ? 1 : 0]);
       measure();
       this.setAttribute("data-media-ready", "");
     };
 
-    images.forEach((image) => {
-      image.addEventListener("load", prepareImages, { signal });
-      image.addEventListener("error", prepareImages, { signal });
-    });
+    if (!isLightSplit) {
+      images.forEach((image) => {
+        image.addEventListener("load", prepareImages, { signal });
+        image.addEventListener("error", prepareImages, { signal });
+      });
+    }
     void prepareImages();
-    const panel = this.querySelector<HTMLElement>(".product-video")!;
-    const experience = this.querySelector<HTMLElement>(".weld-experience")!;
-    const video = this.querySelector("video")!;
-    const error = this.querySelector<HTMLElement>(".video-error")!;
+
+    const panel = this.querySelector<HTMLElement>(".product-video");
+    const experience = this.querySelector<HTMLElement>(".weld-experience");
+    const video = this.querySelector("video");
+    const error = this.querySelector<HTMLElement>(".video-error");
     const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>("[data-view]"));
     const chapters = Array.from(this.querySelectorAll<HTMLButtonElement>("[data-chapter]"));
-    const play = this.querySelector<HTMLButtonElement>('[data-action="play"]')!;
-    const progress = this.querySelector<HTMLElement>(".playback-track span")!;
+    const play = this.querySelector<HTMLButtonElement>('[data-action="play"]');
+    const progress = this.querySelector<HTMLElement>(".playback-track span");
+
+    if (!panel || !experience || !video || !error || !play || !progress || chapters.length === 0) {
+      this.cleanup = () => {
+        events.abort();
+        cancelAnimationFrame(scrollFrame);
+        resizeObserver.disconnect();
+        clearStick();
+        this.removeAttribute("data-media-ready");
+        this.removeAttribute("data-cad-ready");
+        this.removeAttribute("data-photo-ready");
+      };
+      return;
+    }
+
     const starts = [0, 2800, 5300, 7800];
     const duration = 11000;
     let elapsed = 0;
@@ -207,6 +236,7 @@ class ProductShowcase extends HTMLElement {
       resizeObserver.disconnect();
       observer.disconnect();
       suspend();
+      clearStick();
       this.removeAttribute("data-media-ready");
       this.removeAttribute("data-cad-ready");
       this.removeAttribute("data-photo-ready");

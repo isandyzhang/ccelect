@@ -8,9 +8,16 @@ const {
   link = "/products/exoweld/",
   columnSpan = 12,
   videoSource = "",
+  eyebrow = "EXOWELD / EXOTHERMIC WELDING",
+  heading = "永久穩固的<br />接地連接",
+  subtext = "從火泥熔模到銅導體接點，以分子級熔接留下低阻抗、高可靠的永久連接。",
+  ctaText = "探索產品",
+  copySide = "start",
   ...attributes
 } = Astro.props;
+const resolvedCopySide = copySide === "end" ? "end" : "start";
 const uid = `weld-${crypto.randomUUID()}`;
+const photoSizes = "(width < 768px) 92vw, (width < 1210px) 46vw, 640px";
 const paint = (name: string) => `url(#${uid}-${name})`;
 const chapters = [
   { title: "精準成型", label: "開模", text: "從模腔到導體，讓連接細節清晰可見。" },
@@ -26,36 +33,77 @@ const chapters = [
   {...attributes}
 >
   <product-showcase
-    class="feature-item-showcase"
+    class:list={[
+      "feature-item-showcase",
+      "is-light-split",
+      resolvedCopySide === "end" && "is-flipped",
+    ]}
     data-view="photo"
     data-phase="0"
+    data-layout="light"
+    data-copy-side={resolvedCopySide}
   >
     <div class="showcase-media">
-      <a
-        class="product-photo"
-        href={link}
-        aria-label="查看 Exoweld 產品型錄"
-      >
-        <Picture
-          class="product-cad"
-          src={productCad}
-          alt=""
-          aria-hidden="true"
-          widths={[640, 960, 1152]}
-          sizes="100vw"
-          formats={["webp"]}
-          loading="eager"
-          fetchpriority="low"
+      <div class="showcase-copy">
+        {
+          eyebrow && (
+            <p
+              class="showcase-eyebrow"
+              data-prop="eyebrow"
+            >
+              {eyebrow}
+            </p>
+          )
+        }
+        <h2
+          class="showcase-heading"
+          data-prop="heading"
+          set:html={heading}
         />
-        <Image
-          {...image}
-          class="product-photo-real"
-          sizes="100vw"
-          background={true}
-          priority={true}
-          imageElementAttributes={{ fetchpriority: "low" }}
-        />
-      </a>
+        {
+          subtext && (
+            <p
+              class="showcase-subtext"
+              data-prop="subtext"
+            >
+              {subtext}
+            </p>
+          )
+        }
+        <a
+          class="showcase-cta"
+          href={link}
+          data-prop="ctaText"
+        >
+          {ctaText}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="product-photo">
+        <div class="product-photo-frame">
+          <Picture
+            class="product-cad"
+            src={productCad}
+            alt=""
+            aria-hidden="true"
+            widths={[480, 720, 960]}
+            sizes={photoSizes}
+            formats={["webp"]}
+            loading="eager"
+            fetchpriority="low"
+          />
+          <Image
+            {...image}
+            class="product-photo-real"
+            sizes={photoSizes}
+            aspectRatio="none"
+            background={false}
+            rounded={false}
+            priority={true}
+            imageElementAttributes={{ fetchpriority: "low" }}
+          />
+        </div>
+      </div>
       <div
         class="weld-experience"
         hidden
@@ -77,10 +125,8 @@ const chapters = [
             >
             <h3 data-chapter-title>{chapters[0].title}</h3>
             <p data-chapter-text>{chapters[0].text}</p>
-            <a
-              class="catalog-link"
-              href={link}
-              >探索熱熔接系統 <span aria-hidden="true">↗</span></a
+            <span class="catalog-link"
+              >探索熱熔接系統 <span aria-hidden="true">↗</span></span
             >
           </div>
           <div class="weld-stage">
@@ -544,12 +590,152 @@ const chapters = [
     display: block;
     position: relative;
     width: 100%;
-    background: #090c0d;
+    background: #050505;
     color: #eee9df;
   }
+  product-showcase.is-light-split {
+    background: linear-gradient(180deg, #f4f7fb 0%, #eef2f7 55%, #e8edf4 100%);
+    color: #172234;
+  }
   .showcase-media {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     position: relative;
+    width: 100%;
+    background: #050505;
+  }
+  product-showcase.is-light-split .showcase-media {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    aspect-ratio: auto;
+    min-height: clamp(28rem, 62vh, 40rem);
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem);
+    background: transparent;
+  }
+  .showcase-copy {
+    position: absolute;
+    z-index: 3;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(46%, 32rem);
+    max-width: 100%;
+    padding: clamp(1.5rem, 4.5vw, 3.75rem) clamp(1.5rem, 5vw, 4.75rem);
+    background:
+      linear-gradient(
+        90deg,
+        #11100e 0%,
+        rgb(17 16 14 / 0.94) 42%,
+        rgb(17 16 14 / 0.55) 72%,
+        transparent 100%
+      );
+    pointer-events: none;
+  }
+  product-showcase.is-light-split .showcase-copy {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    width: auto;
+    max-width: 32rem;
+    padding: 0;
+    background: none;
+  }
+  product-showcase.is-flipped:not(.is-light-split) .showcase-copy {
+    left: auto;
+    right: 0;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    background:
+      linear-gradient(
+        270deg,
+        #11100e 0%,
+        rgb(17 16 14 / 0.94) 42%,
+        rgb(17 16 14 / 0.55) 72%,
+        transparent 100%
+      );
+  }
+  product-showcase.is-light-split.is-flipped .showcase-media {
+    direction: rtl;
+  }
+  product-showcase.is-light-split.is-flipped .showcase-copy,
+  product-showcase.is-light-split.is-flipped .product-photo {
+    direction: ltr;
+  }
+  .showcase-eyebrow {
+    margin: 0 0 1rem;
+    color: #d5b58b;
+    font-size: clamp(0.65rem, 0.9vw, 0.75rem);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  product-showcase.is-light-split .showcase-eyebrow {
+    color: #265ca6;
+  }
+  .showcase-heading {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 4.6vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+  product-showcase.is-light-split .showcase-heading {
+    color: #172234;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+  .showcase-subtext {
+    margin: 1.15rem 0 0;
+    max-width: 22em;
+    color: #d8d2c8;
+    font-size: clamp(0.875rem, 1.15vw, 1.05rem);
+    line-height: 1.7;
+  }
+  product-showcase.is-light-split .showcase-subtext {
+    color: #5e6878;
+  }
+  .showcase-cta {
+    pointer-events: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+    padding: 0.85rem 1.65rem;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+  .showcase-cta:hover {
+    background: #fff;
+    color: #050505;
+  }
+  product-showcase.is-light-split .showcase-cta {
+    border-color: #172234;
+    color: #172234;
+  }
+  product-showcase.is-light-split .showcase-cta:hover {
+    background: #172234;
+    border-color: #172234;
+    color: #fff;
+  }
+  .showcase-cta span {
+    font-size: 1.05em;
+    line-height: 1;
+  }
+  product-showcase:not([data-view="photo"]) .showcase-copy {
+    display: none;
   }
   .product-photo,
   .product-video,
@@ -557,16 +743,51 @@ const chapters = [
     position: absolute;
     inset: 0;
   }
-  .product-photo {
-    display: block;
+  product-showcase.is-light-split .product-photo {
+    position: relative;
+    inset: auto;
+    display: grid;
+    place-items: center;
+    padding: 0;
     overflow: hidden;
-    background: #000;
+    background: #050505;
+    border: 0;
+    opacity: 1;
+    container-type: normal;
+  }
+  .product-photo {
+    display: grid;
+    place-items: center end;
+    padding-inline: clamp(0.75rem, 2vw, 1.5rem) clamp(1rem, 4vw, 3rem);
+    padding-block: clamp(1rem, 3vw, 2rem);
+    container-type: size;
+    overflow: hidden;
+    background: #050505;
     opacity: 0;
+    --photo-fill: 72;
     --photo-reveal: clamp(0, (var(--showcase-p, 0) - 0.4) / 0.32, 1);
   }
-  .product-cad {
+  .product-photo-frame {
+    position: relative;
+    width: min(calc(var(--photo-fill) * 1%), 980px, calc(var(--photo-fill) * 1cqh * 4 / 3));
+    aspect-ratio: 4 / 3;
+    mask-image:
+      linear-gradient(to right, transparent, #000 8%, #000 98%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
+    mask-composite: intersect;
+  }
+  product-showcase.is-light-split .product-photo-frame {
+    width: 100%;
+    max-width: 40rem;
+    aspect-ratio: 4 / 3;
+    mask-image: none;
+  }
+  .product-cad,
+  .product-photo :global(.product-photo-real) {
     position: absolute;
     inset: 0;
+  }
+  .product-cad {
     opacity: calc(
       (0.35 + 0.65 * clamp(0, var(--showcase-p, 0) / 0.18, 1)) * (1 - var(--photo-reveal))
     );
@@ -575,20 +796,43 @@ const chapters = [
   .product-photo :global(.product-photo-real) {
     opacity: var(--photo-reveal);
   }
+  product-showcase.is-light-split .product-cad {
+    display: none !important;
+  }
+  product-showcase.is-light-split .product-photo :global(.product-photo-real) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  product-showcase.is-light-split .product-photo :global(.product-photo-real .image-inner),
+  product-showcase.is-light-split .product-photo :global(.product-photo-real picture),
+  product-showcase.is-light-split .product-photo :global(.product-photo-real img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  product-showcase.is-light-split .product-photo :global(.product-photo-real img) {
+    object-fit: cover;
+    object-position: center;
+  }
   product-showcase[data-media-ready] .product-photo {
     opacity: 1;
     transition: opacity 350ms ease-out;
   }
-  product-showcase[data-media-ready]:not([data-photo-ready]) .product-cad {
+  product-showcase:not(.is-light-split)[data-media-ready]:not([data-photo-ready]) .product-cad {
     opacity: 0.65;
   }
-  product-showcase[data-media-ready]:not([data-cad-ready])
+  product-showcase:not(.is-light-split)[data-media-ready]:not([data-cad-ready])
     .product-photo
     :global(.product-photo-real) {
     opacity: 1;
   }
-  product-showcase[data-media-ready]:not([data-cad-ready]) .product-cad,
-  product-showcase[data-media-ready]:not([data-photo-ready])
+  product-showcase:not(.is-light-split)[data-media-ready]:not([data-cad-ready]) .product-cad,
+  product-showcase:not(.is-light-split)[data-media-ready]:not([data-photo-ready])
     .product-photo
     :global(.product-photo-real) {
     visibility: hidden;
@@ -605,8 +849,58 @@ const chapters = [
     height: 100%;
   }
   .product-photo :global(img) {
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
+  }
+  @media (width < 960px) {
+    product-showcase.is-light-split .showcase-media,
+    product-showcase.is-light-split.is-flipped .showcase-media {
+      grid-template-columns: 1fr;
+      direction: ltr;
+      min-height: 0;
+      padding: 2rem 1.25rem 2.5rem;
+      row-gap: 1.5rem;
+    }
+    product-showcase.is-light-split .showcase-copy {
+      order: 1;
+      max-width: none;
+    }
+    product-showcase.is-light-split .product-photo {
+      order: 2;
+      min-height: clamp(14rem, 55vw, 22rem);
+    }
+    product-showcase.is-light-split .showcase-heading {
+      font-size: clamp(1.75rem, 7vw, 2.35rem);
+    }
+    product-showcase.is-light-split .showcase-subtext {
+      max-width: none;
+    }
+  }
+  @media (width < 768px) {
+    product-showcase:not(.is-light-split) .showcase-media {
+      aspect-ratio: auto;
+      min-height: min(100dvh, 42rem);
+    }
+    product-showcase:not(.is-light-split) .showcase-copy {
+      inset-block: auto 0;
+      width: 100%;
+      padding: 1.5rem 1.25rem 1.75rem;
+      background: linear-gradient(
+        0deg,
+        #11100e 0%,
+        rgb(17 16 14 / 0.94) 48%,
+        rgb(17 16 14 / 0.45) 78%,
+        transparent 100%
+      );
+    }
+    product-showcase:not(.is-light-split) .showcase-heading {
+      font-size: clamp(1.75rem, 8vw, 2.35rem);
+    }
+    product-showcase:not(.is-light-split) .product-photo {
+      place-items: start center;
+      padding-block: 1.25rem 11rem;
+      --photo-fill: 92;
+    }
   }
   video {
     object-fit: contain;
@@ -679,6 +973,7 @@ const chapters = [
     border-bottom: 1px solid #a68a615e;
     padding-block: 12px;
     margin-top: 30px;
+    pointer-events: none;
   }
   .catalog-link span {
     font-size: 18px;
@@ -871,13 +1166,17 @@ const chapters = [
     display: none !important;
   }
   @media (min-width: 80rem) {
-    .showcase-media {
-      aspect-ratio: 16 / 10;
+    product-showcase:not(.is-light-split) .showcase-media {
+      aspect-ratio: 21 / 10;
+    }
+    product-showcase:not(.is-light-split) .product-photo {
+      --photo-fill: 68;
     }
   }
   @media (width < 768px) {
     [data-view="video"] .showcase-media {
       aspect-ratio: 16 / 9;
+      min-height: 0;
     }
   }
   @media (max-width: 48rem) {

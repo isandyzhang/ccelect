@@ -63,7 +63,10 @@ const annotations = [
           <p class="grounding-eyebrow">
             SYSTEM ARCHITECTURE <span aria-hidden="true">|</span> 應用場景解析
           </p>
-          <h2 id={`${id}-title`}>全方位接地網熔接解決方案</h2>
+          <h2 id={`${id}-title`}>全方位<br />接地網熔接<br />解決方案</h2>
+          <p class="grounding-subtext">
+            從地上結構到地下接地網，串起每一個關鍵接點。
+          </p>
         </header>
         <div class="grounding-map">
           <div class="grounding-stage">
@@ -197,11 +200,11 @@ const annotations = [
           <div class="anno-labels">
             {
               annotations.map(({ model, title, photo, alt, card }) => (
-                <a
+                <div
                   class:list={["anno-label", `anno-label--${model}`]}
                   data-model={model}
                   id={`${id}-${model}`}
-                  href={`/products/exoweld/w-series/${model}/`}
+                  tabindex="0"
                   style={card}
                 >
                   <span class="anno-photo">
@@ -220,7 +223,7 @@ const annotations = [
                     <span class="anno-model">{model.toUpperCase()}</span>
                     <strong class="anno-text">{title}</strong>
                   </span>
-                </a>
+                </div>
               ))
             }
           </div>
@@ -264,14 +267,13 @@ const annotations = [
     display: grid;
     place-items: center;
     min-height: 100vh;
-    padding: 1rem clamp(0.75rem, 1.5vw, 1.5rem);
+    padding: 1rem 0;
     box-sizing: border-box;
   }
   grounding-flow {
     display: block;
-    width: min(100%, 1440px, calc((100svh - 9rem) * 16 / 9));
-    min-width: min(100%, 680px);
-    margin-inline: auto;
+    position: relative;
+    width: 100%;
     opacity: 0;
     visibility: hidden;
     transition: opacity 350ms ease-out;
@@ -284,19 +286,36 @@ const annotations = [
     visibility: hidden;
   }
   .grounding-heading {
-    position: relative;
-    z-index: 1;
-    width: fit-content;
-    margin-inline: 2%;
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    left: clamp(0.75rem, 3.5vw, 2.5rem);
+    inset-inline-start: clamp(0.75rem, 3.5vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    width: min(38%, 26rem);
+    max-width: calc(100% - 2rem);
+    padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2.25rem)
+      clamp(1rem, 2.5vw, 2rem) 0;
+    background:
+      linear-gradient(
+        90deg,
+        #050505 0%,
+        rgb(5 5 5 / 0.92) 45%,
+        rgb(5 5 5 / 0.4) 78%,
+        transparent 100%
+      );
     pointer-events: none;
+    text-align: start;
+    translate: 0 -50%;
   }
   .grounding-eyebrow {
-    margin: 0 0 0.4rem;
-    color: #f3bc77;
-    font:
-      600 0.72rem / 1.4 ui-monospace,
-      monospace;
-    letter-spacing: 0.08em;
+    margin: 0 0 1rem;
+    color: #d5b58b;
+    font-size: clamp(0.65rem, 0.9vw, 0.75rem);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
   }
   .grounding-eyebrow span {
     margin-inline: 0.25em;
@@ -304,40 +323,47 @@ const annotations = [
   .grounding-heading h2 {
     margin: 0;
     color: #fff;
-    font-size: clamp(1.5rem, 3.25vw, 3rem);
-    line-height: 1.18;
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
   }
-  .grounding-heading::after {
-    position: absolute;
-    inset: auto auto -0.45rem 0;
-    width: min(40%, 8rem);
-    height: 2px;
-    background: linear-gradient(90deg, #f3bc77, #d28339 65%, transparent);
-    content: "";
+  .grounding-subtext {
+    margin: 1.1rem 0 0;
+    max-width: 18em;
+    color: #d8d2c8;
+    font-size: clamp(0.875rem, 1.1vw, 1.05rem);
+    line-height: 1.7;
   }
   @media (prefers-reduced-motion: no-preference) {
     .grounding-track[data-scroll-reveal] .grounding-heading {
       --eyebrow-reveal: clamp(0, var(--heading-progress, 1) / 0.5, 1);
-      --line-reveal: clamp(0, (var(--heading-progress, 1) - 0.14) / 0.66, 1);
       --title-reveal: clamp(0, (var(--heading-progress, 1) - 0.3) / 0.7, 1);
+      --subtext-reveal: clamp(0, (var(--heading-progress, 1) - 0.45) / 0.55, 1);
     }
     .grounding-track[data-scroll-reveal] .grounding-eyebrow {
       opacity: var(--eyebrow-reveal);
       translate: 0 calc((1 - var(--eyebrow-reveal)) * -0.75rem);
-    }
-    .grounding-track[data-scroll-reveal] .grounding-heading::after {
-      transform: scaleX(var(--line-reveal));
-      transform-origin: left;
     }
     .grounding-track[data-scroll-reveal] .grounding-heading h2 {
       clip-path: inset(0 calc((1 - var(--title-reveal)) * 100%) 0 0);
       opacity: var(--title-reveal);
       translate: 0 calc((1 - var(--title-reveal)) * -1.5rem);
     }
+    .grounding-track[data-scroll-reveal] .grounding-subtext {
+      opacity: var(--subtext-reveal);
+      translate: 0 calc((1 - var(--subtext-reveal)) * -0.75rem);
+    }
   }
   .grounding-map,
   .grounding-stage {
     position: relative;
+  }
+  .grounding-map {
+    width: min(92%, 1440px, calc((100svh - 4rem) * 16 / 9));
+    min-width: min(100%, 680px);
+    margin-left: auto;
+    margin-right: 0;
   }
   .grounding-stage {
     aspect-ratio: 1280 / 720;
@@ -559,7 +585,7 @@ const annotations = [
   }
   .anno-label:hover .anno-text,
   .anno-label:focus-visible .anno-text {
-    text-decoration: underline;
+    color: #ffd4a0;
   }
   [hidden] {
     display: none !important;
@@ -602,12 +628,10 @@ const annotations = [
     display: block;
   }
   @media (width >= 768px) {
-    grounding-flow[data-interactive] {
-      width: min(100%, 1440px, calc((100svh - 15rem) * 16 / 9));
-      min-width: min(100%, 28rem);
-    }
     grounding-flow[data-interactive] .grounding-map {
       --we-card-space: 7rem;
+      width: min(100%, 1440px, calc((100svh - 15rem) * 16 / 9));
+      min-width: min(100%, 28rem);
       padding-top: var(--we-card-space);
     }
     grounding-flow[data-interactive] .anno-labels {
@@ -661,9 +685,34 @@ const annotations = [
       min-height: 100svh;
       position: sticky;
     }
-    grounding-flow {
+    .grounding-heading {
+      top: auto;
+      bottom: 0;
+      left: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      padding: 1.35rem 1rem 1.5rem;
+      background: linear-gradient(
+        0deg,
+        #11100e 0%,
+        rgb(17 16 14 / 0.94) 48%,
+        rgb(17 16 14 / 0.45) 78%,
+        transparent 100%
+      );
+      translate: none;
+    }
+    .grounding-heading h2 {
+      font-size: clamp(1.7rem, 7.5vw, 2.25rem);
+    }
+    .grounding-subtext {
+      max-width: none;
+      margin-top: 0.85rem;
+    }
+    .grounding-map {
       width: 100%;
       min-width: 0;
+      margin-left: 0;
+      margin-right: 0;
     }
     .grounding-stage {
       margin-inline: -0.5rem;

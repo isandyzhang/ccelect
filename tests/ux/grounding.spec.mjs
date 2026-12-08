@@ -61,10 +61,10 @@ test("grounding waits for every image and reveals the current scroll frame", asy
   expect(lateFrame.structures).toBe(1);
   expect(lateFrame.copper).toBe(1);
   expect(lateFrame.annotations).toBeCloseTo((0.9 - 0.82) / (0.95 - 0.82), 2);
-  await expect(scene.getByRole("heading", { name: "全方位接地網熔接解決方案" })).toBeVisible();
+  await expect(scene.getByRole("heading", { name: /全方位\s*接地網熔接\s*解決方案/ })).toBeVisible();
   await expect(scene.getByText("點擊節點查看不同銅導體接頭規格與適用工況")).toHaveCount(0);
   const eyebrow = scene.locator(".grounding-eyebrow");
-  const title = scene.getByRole("heading", { name: "全方位接地網熔接解決方案" });
+  const title = scene.getByRole("heading", { name: /全方位\s*接地網熔接\s*解決方案/ });
   const scrollToEntry = (fraction) =>
     page.locator(".grounding-track").evaluate((track, value) => {
       const top = track.getBoundingClientRect().top + window.scrollY;
@@ -111,7 +111,7 @@ test("grounding waits for every image and reveals the current scroll frame", asy
     ["we", "直通熔接"],
   ]) {
     const hotspot = scene.locator(`.anno-hotspot[data-model="${model}"]`);
-    const callout = scene.locator(`.anno-label[href="/products/exoweld/w-series/${model}/"]`);
+    const callout = scene.locator(`.anno-label[data-model="${model}"]`);
     const route = scene.locator(`.anno-overlay g[data-model="${model}"]`);
 
     await hotspot.hover();
@@ -178,8 +178,7 @@ test("grounding waits for every image and reveals the current scroll frame", asy
   expect(errors).toEqual([]);
   await scrollToProgress(page, 0.95);
   await scene.locator('.anno-label[data-model="we"]').click();
-  await expect(page).toHaveURL(/\/products\/exoweld\/w-series\/we\/$/);
-  await expect(page.getByRole("heading", { name: "WE", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/(?:$|\?|#)/);
 });
 
 test("homepage hero copy holds its position on entry and while fading out", async ({ page }) => {
@@ -213,7 +212,7 @@ test("mobile homepage keeps the hero and product banner in the page flow", async
 
   await expect(banner.locator("product-showcase")).toHaveAttribute("data-media-ready", "");
   await expect(banner).not.toHaveAttribute("data-showcase-stick");
-  await expect(banner.locator(".product-photo-real img")).toHaveCSS("object-fit", "cover");
+  await expect(banner.locator(".product-photo-real img")).toHaveCSS("object-fit", "contain");
   await expect(banner.locator(".feature-grid-content")).toHaveCount(0);
 });
 
@@ -276,7 +275,7 @@ test("grounding reveals mobile layers before synchronizing the carousel and numb
   await expect(wtCard.locator(".anno-details > *")).toHaveText(["WT", "T 接"]);
   await expect(wtCard.locator(".anno-model")).toHaveCSS("font-size", "20px");
   await wtCard.tap();
-  await expect(page).toHaveURL(/\/products\/exoweld\/w-series\/wt\/$/);
+  await expect(page).toHaveURL(/\/(?:$|\?|#)/);
 });
 
 test("grounding tolerates a failed image and respects reduced motion", async ({ page }) => {
@@ -289,7 +288,7 @@ test("grounding tolerates a failed image and respects reduced motion", async ({ 
   await expect(scene).toHaveAttribute("data-media-ready", "true");
   await expect(scene).toHaveCSS("opacity", "1");
   await expect(scene).toHaveCSS("transition-duration", "0s");
-  const title = scene.getByRole("heading", { name: "全方位接地網熔接解決方案" });
+  const title = scene.getByRole("heading", { name: /全方位\s*接地網熔接\s*解決方案/ });
 
   await expect(title).toHaveCSS("translate", "none");
   await expect(title).toHaveCSS("clip-path", "none");

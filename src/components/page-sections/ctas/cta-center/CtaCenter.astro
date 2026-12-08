@@ -2,6 +2,7 @@
 import CustomSection from "@builders/custom-section/CustomSection.astro";
 import Heading from "@core-elements/heading/Heading.astro";
 import Icon from "@core-elements/icon/Icon.astro";
+import Image from "@core-elements/image/Image.astro";
 import SimpleText from "@core-elements/simple-text/SimpleText.astro";
 import Text from "@core-elements/text/Text.astro";
 import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
@@ -13,6 +14,8 @@ const {
   heading = "",
   subtext = "",
   buttonSections = [],
+  imageSource = "",
+  imageAlt = "",
   colorScheme = "inherit",
   maxContentWidth = "xl",
   backgroundColor,
@@ -23,49 +26,107 @@ const {
   _component,
   ...htmlAttributes
 } = Astro.props;
+
+const classNames = [className].flat().filter(Boolean).join(" ");
+const isSpacexBand = classNames.includes("home-spacex-band");
 ---
 
 <CustomSection
   class:list={["cta-center", className]}
   contentClass={rounded ? "cta-center-rounded" : ""}
   label={id}
-  maxContentWidth={maxContentWidth}
-  paddingHorizontal="md"
-  paddingVertical={paddingVertical}
+  maxContentWidth={isSpacexBand ? "none" : maxContentWidth}
+  paddingHorizontal={isSpacexBand ? "none" : "md"}
+  paddingVertical={isSpacexBand ? "none" : paddingVertical}
   colorScheme={colorScheme}
   backgroundColor={backgroundColor}
   contentBackground={contentBackground}
   rounded={false}
-  style={`--max-width: var(--content-width-${maxContentWidth})`}
+  style={isSpacexBand ? undefined : `--max-width: var(--content-width-${maxContentWidth})`}
   id={id}
   {...htmlAttributes}
 >
-  <Icon {...eyebrowIcon} />
-  <SimpleText
-    alignmentHorizontal="center"
-    class="eyebrow"
-    data-prop="eyebrowText"
-  >
-    {eyebrowText}
-  </SimpleText>
-  <Heading
-    level="h2"
-    size="xl"
-    alignmentHorizontal="center"
-    data-prop="heading"
-    text={heading}
-  />
-  <Text
-    alignmentHorizontal="center"
-    data-prop="subtext"
-    text={subtext}
-  />
-  <ButtonGroup
-    class="buttons"
-    buttonSections={buttonSections}
-    alignmentHorizontal="center"
-    data-children-prop="buttonSections"
-  />
+  {
+    isSpacexBand ? (
+      <div class="home-spacex-inner">
+        <div class="home-spacex-copy">
+          <Icon {...eyebrowIcon} />
+          <SimpleText
+            alignmentHorizontal="start"
+            class="eyebrow"
+            data-prop="eyebrowText"
+          >
+            {eyebrowText}
+          </SimpleText>
+          <Heading
+            level="h2"
+            size="xl"
+            alignmentHorizontal="start"
+            data-prop="heading"
+            text={heading}
+          />
+          <Text
+            alignmentHorizontal="start"
+            data-prop="subtext"
+            text={subtext}
+          />
+          <ButtonGroup
+            class="buttons"
+            buttonSections={buttonSections}
+            alignmentHorizontal="start"
+            data-children-prop="buttonSections"
+          />
+        </div>
+        <div
+          class="home-spacex-media"
+          aria-hidden="true"
+        >
+          {
+            imageSource ? (
+              <Image
+                source={imageSource}
+                alt={imageAlt || ""}
+                aspectRatio="none"
+                background={true}
+                rounded={false}
+                data-prop-src="imageSource"
+                data-prop-alt="imageAlt"
+              />
+            ) : null
+          }
+        </div>
+      </div>
+    ) : (
+      <>
+        <Icon {...eyebrowIcon} />
+        <SimpleText
+          alignmentHorizontal="center"
+          class="eyebrow"
+          data-prop="eyebrowText"
+        >
+          {eyebrowText}
+        </SimpleText>
+        <Heading
+          level="h2"
+          size="xl"
+          alignmentHorizontal="center"
+          data-prop="heading"
+          text={heading}
+        />
+        <Text
+          alignmentHorizontal="center"
+          data-prop="subtext"
+          text={subtext}
+        />
+        <ButtonGroup
+          class="buttons"
+          buttonSections={buttonSections}
+          alignmentHorizontal="center"
+          data-children-prop="buttonSections"
+        />
+      </>
+    )
+  }
 </CustomSection>
 
 <style is:global>
@@ -111,6 +172,16 @@ const {
           }
         }
       }
+    }
+
+    .cta-center.home-spacex-band {
+      margin: 0;
+      container-type: normal;
+    }
+
+    .cta-center.home-spacex-band > .outer-content > .content {
+      padding: 0;
+      max-width: none;
     }
   }
 </style>
