@@ -16,122 +16,318 @@ for (const [key, image] of Object.entries(imageModules)) {
 
 function imageSrc(path: string | null) {
   if (!path) return null;
+  if (path.startsWith("/")) return path;
   return imageByPath.get(path)?.src ?? null;
 }
 
 type Section = { kind: "section"; title: string };
-type Item = { kind: "item"; name: string; photo: string | null; ai: string | null; note: string };
+type Item = {
+  kind: "item";
+  name: string;
+  photo: string | null;
+  ai: string | null;
+  cad: string | null;
+  note: string;
+};
 type Row = Section | Item;
 
 const rows: Row[] = [
-  { kind: "section", title: "已公開、沒有實拍" },
-  { kind: "item", name: "WP 平行", photo: null, ai: "products/wp/cutout.png", note: "另有接點圖" },
-  { kind: "item", name: "WL L 接", photo: null, ai: "products/wl/cutout.png", note: "另有接點圖" },
-  { kind: "item", name: "GEE 直通", photo: null, ai: "products/gee/cutout.png", note: "另有型錄圖" },
-  { kind: "item", name: "GET T 接", photo: null, ai: "products/get/cutout.png", note: "另有型錄圖" },
-  { kind: "item", name: "火泥熔模", photo: null, ai: null, note: "頁面去背來自線稿" },
-  { kind: "item", name: "分割型熔模", photo: null, ai: null, note: "立體線稿" },
-  { kind: "item", name: "耐磨板", photo: null, ai: null, note: "線稿" },
-  { kind: "item", name: "鏈條模夾 CL-3CH／CL-3CV", photo: null, ai: null, note: "線稿" },
-  { kind: "item", name: "模夾 ML-3", photo: null, ai: null, note: "線稿" },
-  { kind: "item", name: "現場施工工具組", photo: null, ai: "accessories/field-tools.jpg", note: "AI 示意，不是實拍" },
+  { kind: "section", title: "Exoweld 熱熔接 · W 系列" },
   {
     kind: "item",
-    name: "接地銅排 C1020BB、C1100BB",
-    photo: null,
-    ai: "products/copper-busbar/cutout.png",
-    note: "另有線稿。photo-hero.jpg 是線稿，不是實拍",
-  },
-  {
-    kind: "item",
-    name: "C 型壓接頭",
-    photo: null,
-    ai: "products/c-connector/cutout.png",
-    note: "另有綠底圓形示意圖，不是照片",
-  },
-  {
-    kind: "item",
-    name: "土壤改良劑 Bentonite",
-    photo: null,
-    ai: "products/bentonite/cutout.png",
-    note: "不是實際包裝。舊照太小，不能當產品照",
-  },
-  { kind: "section", title: "草稿頁、沒有實拍" },
-  { kind: "item", name: "SHEA", photo: null, ai: "products/shea/cutout.png", note: "另有接點線稿" },
-  { kind: "item", name: "SHEB", photo: null, ai: "products/sheb/cutout.png", note: "另有接點線稿" },
-  { kind: "item", name: "SVES", photo: null, ai: "products/sves/cutout.png", note: "另有接點線稿" },
-  { kind: "item", name: "RHEH", photo: null, ai: "products/rheh/cutout.png", note: "另有接點線稿" },
-  { kind: "item", name: "PK", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "PT", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "ERB", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "ERW", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "ERT", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "CSHEA", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "CSHTA", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "CSVES", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "CWL", photo: null, ai: null, note: "向量接點圖" },
-  { kind: "item", name: "CWE", photo: null, ai: null, note: "向量接點圖" },
-  {
-    kind: "item",
-    name: "埋入型接地板 AG201-100、AG401-100、AG401-250",
-    photo: null,
-    ai: "products/ground-plate/cutout.png",
-    note: "另有線稿",
-  },
-  { kind: "item", name: "接地端子板 KS、KZ", photo: null, ai: "products/terminal-plate/cutout.png", note: "另有尺寸圖" },
-  { kind: "item", name: "T 型導線接續夾 304A／304B", photo: null, ai: null, note: "CAD" },
-  { kind: "item", name: "十字導線夾 119", photo: null, ai: null, note: "CAD" },
-  { kind: "item", name: "平行導線平面基座 62", photo: null, ai: null, note: "CAD" },
-  { kind: "item", name: "可調式接閃桿轉接頭 63A", photo: null, ai: null, note: "CAD 尺寸圖" },
-  { kind: "item", name: "平面接閃桿基座 60A／60B、61A／61B", photo: null, ai: null, note: "CAD" },
-  { kind: "item", name: "接閃桿支撐座 67A／67B", photo: null, ai: null, note: "CAD" },
-  { kind: "item", name: "大型多用途固定夾 297", photo: null, ai: null, note: "CAD" },
-  { kind: "item", name: "平面固定夾 298A", photo: null, ai: null, note: "鉛筆素描" },
-  { kind: "section", title: "已有實拍" },
-  {
-    kind: "item",
-    name: "WE 直通",
+    name: "WE",
     photo: "products/we/photo-hero.jpg",
     ai: "products/we/cutout.png",
+    cad: "/images/ccelect/products/we/diagram.svg",
     note: "另有熔模與架設實拍",
   },
   {
     kind: "item",
-    name: "WT T 接",
+    name: "WT",
     photo: "products/wt/photo-hero.jpg",
     ai: "products/wt/cutout.png",
+    cad: "products/wt/diagram.jpg",
     note: "另有熔模與施工實拍",
   },
   {
     kind: "item",
-    name: "WX 十字",
+    name: "WX",
     photo: "products/wx/photo-hero.jpg",
     ai: "products/wx/cutout.png",
+    cad: "/images/ccelect/products/wx/diagram.svg",
     note: "另有熔模與施工實拍",
   },
   {
     kind: "item",
-    name: "WXL 立體交叉",
-    photo: "products/wxl/photo-hero.jpg",
-    ai: "products/wxl/cutout.png",
-    note: "去背是 AI，另有接點實拍",
+    name: "WP",
+    photo: null,
+    ai: "products/wp/cutout.png",
+    cad: "products/wp/diagram.jpg",
+    note: "另有接點圖",
   },
-  { kind: "item", name: "點火機", photo: "accessories/lighter/photo-hero.jpg", ai: null, note: "頁面卡片用去背圖" },
-  { kind: "item", name: "雙把手模夾", photo: "accessories/handle/photo-hero.jpg", ai: null, note: "頁面卡片用去背圖" },
-  { kind: "item", name: "清模毛刷", photo: "accessories/brush/photo-hero.jpg", ai: null, note: "頁面卡片用去背圖" },
-  { kind: "item", name: "清模鏟", photo: "accessories/clean-shave/photo-hero.jpg", ai: null, note: "頁面卡片用去背圖" },
   {
     kind: "item",
-    name: "鋁箔包熔接劑 #45",
+    name: "WL",
+    photo: null,
+    ai: "products/wl/cutout.png",
+    cad: "products/wl/diagram.jpg",
+    note: "另有接點圖",
+  },
+  {
+    kind: "item",
+    name: "WXL",
+    photo: "products/wxl/photo-hero.jpg",
+    ai: "products/wxl/cutout.png",
+    cad: "products/wxl/diagram.jpg",
+    note: "去背是 AI，另有接點實拍",
+  },
+  { kind: "section", title: "Exoweld 熱熔接 · G 系列" },
+  {
+    kind: "item",
+    name: "GEE",
+    photo: null,
+    ai: "products/gee/cutout.png",
+    cad: "products/gee/diagram.jpg",
+    note: "另有型錄圖",
+  },
+  {
+    kind: "item",
+    name: "GET",
+    photo: null,
+    ai: "products/get/cutout.png",
+    cad: "products/get/diagram.jpg",
+    note: "另有型錄圖",
+  },
+  { kind: "section", title: "Exoweld 熱熔接 · S 系列" },
+  {
+    kind: "item",
+    name: "SHEA",
+    photo: null,
+    ai: "products/shea/cutout.png",
+    cad: "products/shea/diagram.jpg",
+    note: "另有接點線稿",
+  },
+  {
+    kind: "item",
+    name: "SHEB",
+    photo: null,
+    ai: "products/sheb/cutout.png",
+    cad: "products/sheb/diagram.jpg",
+    note: "另有接點線稿",
+  },
+  {
+    kind: "item",
+    name: "SVES",
+    photo: null,
+    ai: "products/sves/cutout.png",
+    cad: "products/sves/diagram.jpg",
+    note: "另有接點線稿",
+  },
+  { kind: "section", title: "Exoweld 熱熔接 · R 系列" },
+  {
+    kind: "item",
+    name: "RHEH",
+    photo: null,
+    ai: "products/rheh/cutout.png",
+    cad: "products/rheh/diagram.jpg",
+    note: "另有接點線稿",
+  },
+  { kind: "section", title: "Exoweld 熱熔接 · P 系列" },
+  {
+    kind: "item",
+    name: "PK",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/pk/diagram.svg",
+    note: "向量接點圖",
+  },
+  {
+    kind: "item",
+    name: "PT",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/pt/diagram.svg",
+    note: "向量接點圖",
+  },
+  { kind: "section", title: "Exoweld 熱熔接 · E 系列" },
+  {
+    kind: "item",
+    name: "ERB",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/erb/diagram.svg",
+    note: "向量接點圖",
+  },
+  {
+    kind: "item",
+    name: "ERW",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/erw/diagram.svg",
+    note: "向量接點圖",
+  },
+  {
+    kind: "item",
+    name: "ERT",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/ert/diagram.svg",
+    note: "向量接點圖",
+  },
+  { kind: "section", title: "Exoweld 熱熔接 · C 系列" },
+  {
+    kind: "item",
+    name: "CSHEA",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/cshea/diagram.svg",
+    note: "向量接點圖",
+  },
+  {
+    kind: "item",
+    name: "CSHTA",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/cshta/diagram.svg",
+    note: "向量接點圖",
+  },
+  {
+    kind: "item",
+    name: "CSVES",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/csves/diagram.svg",
+    note: "向量接點圖",
+  },
+  {
+    kind: "item",
+    name: "CWL",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/cwl/diagram.svg",
+    note: "向量接點圖",
+  },
+  {
+    kind: "item",
+    name: "CWE",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/cwe/diagram.svg",
+    note: "向量接點圖",
+  },
+  { kind: "section", title: "熱熔接材料工具" },
+  {
+    kind: "item",
+    name: "火泥熔模",
+    photo: null,
+    ai: null,
+    cad: "accessories/investment-casting/diagram.jpg",
+    note: "頁面去背來自線稿",
+  },
+  {
+    kind: "item",
+    name: "鋁箔包熔接劑",
     photo: "accessories/foil-pack/foil-pack-45-cutout.png",
     ai: null,
+    cad: "accessories/foil-pack/diagram.jpg",
     note: "#45 包裝實拍",
   },
+  {
+    kind: "item",
+    name: "點火機",
+    photo: "accessories/lighter/photo-hero.jpg",
+    ai: null,
+    cad: "/images/ccelect/accessories/lighter/diagram.svg",
+    note: "頁面卡片用去背圖",
+  },
+  {
+    kind: "item",
+    name: "模夾",
+    photo: "accessories/handle/photo-hero.jpg",
+    ai: null,
+    cad: "/images/ccelect/accessories/handle/diagram.svg",
+    note: "頁面卡片用去背圖",
+  },
+  {
+    kind: "item",
+    name: "毛刷",
+    photo: "accessories/brush/photo-hero.jpg",
+    ai: null,
+    cad: "/images/ccelect/accessories/brush/diagram.svg",
+    note: "頁面卡片用去背圖",
+  },
+  {
+    kind: "item",
+    name: "清模鏟",
+    photo: "accessories/clean-shave/photo-hero.jpg",
+    ai: null,
+    cad: "/images/ccelect/accessories/clean-shave/diagram.svg",
+    note: "頁面卡片用去背圖",
+  },
+  {
+    kind: "item",
+    name: "分割型熔模",
+    photo: null,
+    ai: null,
+    cad: "accessories/split-mold/diagram.jpg",
+    note: "立體線稿",
+  },
+  {
+    kind: "item",
+    name: "耐磨板",
+    photo: null,
+    ai: null,
+    cad: "accessories/wear-plate/diagram.jpg",
+    note: "線稿",
+  },
+  {
+    kind: "item",
+    name: "鏈條模夾",
+    photo: null,
+    ai: null,
+    cad: "accessories/clamp-chain/diagram.jpg",
+    note: "型號 CL-3CH、CL-3CV。線稿",
+  },
+  {
+    kind: "item",
+    name: "模夾 ML-3",
+    photo: null,
+    ai: null,
+    cad: "accessories/clamp-ml3/diagram.jpg",
+    note: "線稿",
+  },
+  {
+    kind: "item",
+    name: "現場施工工具組",
+    photo: null,
+    ai: "accessories/field-tools.jpg",
+    cad: null,
+    note: "AI 示意，不是實拍",
+  },
+  { kind: "section", title: "熱熔接型接地組件" },
+  {
+    kind: "item",
+    name: "埋入型接地板",
+    photo: null,
+    ai: "products/ground-plate/cutout.png",
+    cad: "products/ground-plate/diagram.jpg",
+    note: "型號 AG201-100、AG401-100、AG401-250。另有線稿",
+  },
+  {
+    kind: "item",
+    name: "接地端子板",
+    photo: null,
+    ai: "products/terminal-plate/cutout.png",
+    cad: "products/terminal-plate/diagram.jpg",
+    note: "型號 KS、KZ。另有尺寸圖",
+  },
+  { kind: "section", title: "一般接地用材料" },
   {
     kind: "item",
     name: "離子式接地棒 IEA",
     photo: "products/iea/photo-hero.jpg",
     ai: "products/iea/cutout.png",
+    cad: "/images/ccelect/products/iea/diagram.svg",
     note: "頁面卡片仍用 AI 去背",
   },
   {
@@ -139,6 +335,7 @@ const rows: Row[] = [
     name: "銅包鋼接地棒 G",
     photo: "products/ground-rod-g/photo-hero.jpg",
     ai: "products/ground-rod-g/cutout.png",
+    cad: null,
     note: "頁面卡片仍用 AI 去背",
   },
   {
@@ -146,13 +343,31 @@ const rows: Row[] = [
     name: "鋼芯鍍銅接地棒 B／NE",
     photo: "products/ground-rod-bne/photo-hero.jpg",
     ai: "products/ground-rod-bne/cutout.png",
+    cad: null,
     note: "頁面卡片仍用 AI 去背",
+  },
+  {
+    kind: "item",
+    name: "接地銅排",
+    photo: null,
+    ai: "products/copper-busbar/cutout.png",
+    cad: "/images/ccelect/products/copper-busbar/diagram.svg",
+    note: "型號 C1020BB、C1100BB。photo-hero.jpg 是線稿，不是實拍",
+  },
+  {
+    kind: "item",
+    name: "C 型壓接頭",
+    photo: null,
+    ai: "products/c-connector/cutout.png",
+    cad: "/images/ccelect/products/c-connector/diagram.svg",
+    note: "另有綠底圓形示意圖，不是照片",
   },
   {
     kind: "item",
     name: "壓接端子",
     photo: "products/compression-terminal/photo-hero.jpg",
     ai: "products/compression-terminal/cutout.png",
+    cad: null,
     note: "頁面卡片仍用 AI 去背",
   },
   {
@@ -160,6 +375,7 @@ const rows: Row[] = [
     name: "接地線固定夾 GBS",
     photo: "products/gbs/photo-hero.jpg",
     ai: "products/gbs/cutout.png",
+    cad: "/images/ccelect/products/gbs/diagram.svg",
     note: "頁面卡片仍用 AI 去背",
   },
   {
@@ -167,6 +383,7 @@ const rows: Row[] = [
     name: "接地線固定夾 GCS",
     photo: "products/gcs/photo-hero.jpg",
     ai: "products/gcs/cutout.png",
+    cad: null,
     note: "頁面卡片仍用 AI 去背",
   },
   {
@@ -174,7 +391,81 @@ const rows: Row[] = [
     name: "止水板",
     photo: "products/sealing-plate/photo-hero.jpg",
     ai: "products/sealing-plate/cutout.png",
+    cad: "/images/ccelect/products/sealing-plate/diagram.svg",
     note: "頁面卡片仍用 AI 去背",
+  },
+  {
+    kind: "item",
+    name: "土壤改良劑",
+    photo: null,
+    ai: "products/bentonite/cutout.png",
+    cad: null,
+    note: "不是實際包裝。舊照太小，不能當產品照",
+  },
+  { kind: "section", title: "避雷組件" },
+  {
+    kind: "item",
+    name: "T 型導線接續夾 304A／304B",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/lightning-304/diagram.svg",
+    note: "CAD",
+  },
+  {
+    kind: "item",
+    name: "十字導線夾 119",
+    photo: null,
+    ai: null,
+    cad: null,
+    note: "CAD",
+  },
+  {
+    kind: "item",
+    name: "平行導線平面基座 62",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/lightning-62/diagram.svg",
+    note: "CAD",
+  },
+  {
+    kind: "item",
+    name: "可調式接閃桿轉接頭 63A",
+    photo: null,
+    ai: null,
+    cad: null,
+    note: "CAD 尺寸圖",
+  },
+  {
+    kind: "item",
+    name: "平面接閃桿基座 60A／60B、61A／61B",
+    photo: null,
+    ai: null,
+    cad: null,
+    note: "CAD",
+  },
+  {
+    kind: "item",
+    name: "接閃桿支撐座 67A／67B",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/lightning-67/diagram.svg",
+    note: "CAD",
+  },
+  {
+    kind: "item",
+    name: "大型多用途固定夾 297",
+    photo: null,
+    ai: null,
+    cad: "/images/ccelect/products/lightning-297/diagram.svg",
+    note: "CAD",
+  },
+  {
+    kind: "item",
+    name: "平面固定夾 298A",
+    photo: null,
+    ai: null,
+    cad: null,
+    note: "鉛筆素描",
   },
 ];
 ---
@@ -242,13 +533,14 @@ const rows: Row[] = [
   </head>
   <body>
     <h1>產品圖表</h1>
-    <p>實拍指實體產品照片。沒有的格子留白。線稿、向量圖、型錄圖、CAD 寫在備註。</p>
+    <p>實拍指實體產品照片。CAD 指線稿／向量／型錄接點圖。沒有的格子留白。</p>
     <table>
       <thead>
         <tr>
           <th>產品名稱 型號</th>
           <th>實拍圖</th>
           <th>AI圖</th>
+          <th>CAD圖</th>
           <th>備註</th>
         </tr>
       </thead>
@@ -257,7 +549,7 @@ const rows: Row[] = [
           rows.map((row) =>
             row.kind === "section" ? (
               <tr class="sec">
-                <td colspan="4">{row.title}</td>
+                <td colspan="5">{row.title}</td>
               </tr>
             ) : (
               <tr>
@@ -266,6 +558,9 @@ const rows: Row[] = [
                   {imageSrc(row.photo) ? <img src={imageSrc(row.photo)!} alt="" /> : null}
                 </td>
                 <td class="pic">{imageSrc(row.ai) ? <img src={imageSrc(row.ai)!} alt="" /> : null}</td>
+                <td class="pic">
+                  {imageSrc(row.cad) ? <img src={imageSrc(row.cad)!} alt="" /> : null}
+                </td>
                 <td>{row.note}</td>
               </tr>
             ),
