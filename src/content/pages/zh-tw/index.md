@@ -32,10 +32,7 @@ pageSections:
     id: grounding-experience
   - _component: page-sections/features/feature-grid
     id: products
-    eyebrowIcon: {}
-    eyebrowText: 主打產品
-    heading: Exoweld<br />熱熔接系統
-    subtext: 火泥熔模與銅導體熔接方案，涵蓋 W 系列銅導體接點（WE、WT、WX、WP、WL、WXL）<br />與 G 系列導體／接地極連接（GEE、GET）。
+    showContent: false
     featureGrid:
       features:
         - _component: page-sections/products/product-showcase
@@ -55,24 +52,21 @@ pageSections:
     rounded: false
   - _component: page-sections/features/feature-grid
     id: project-fields
-    class: feature-grid-mosaic
-    eyebrowIcon: {}
-    eyebrowText: ""
-    heading: ""
-    subtext: ""
+    class: feature-grid-mosaic home-projects
+    heading: 公司實績
     featureGrid:
       features:
         - _component: page-sections/features/feature-grid/feature-item
           title: 台灣高鐵工程
           link: /projects/
-          columnSpan: 4
+          columnSpan: 7
           image:
             source: /src/assets/images/ccelect/projects/hsr.webp
             alt: 台灣高鐵接地與避雷工程現場紀錄
         - _component: page-sections/features/feature-grid/feature-item
           title: 捷運與機場捷運工程
           link: /projects/
-          columnSpan: 4
+          columnSpan: 5
           hoverVideo: /videos/ccelect/project-metro-spark.mp4
           image:
             source: /src/assets/images/ccelect/projects/metro.webp
@@ -95,42 +89,18 @@ pageSections:
         - _component: page-sections/features/feature-grid/feature-item
           title: 資源回收廠
           link: /projects/
-          columnSpan: 8
+          columnSpan: 4
           hoverVideo: /videos/ccelect/project-incinerator-clouds.mp4
           image:
             source: /src/assets/images/ccelect/projects/incinerator.webp
             alt: 資源回收廠焚化爐外觀
-      gridMaxWidth: none
+      gridMaxWidth: 2xl
     maxContentWidth: 2xl
     paddingVertical: 4xl
-    colorScheme: light
-    backgroundColor: highlight-grid
-    contentBackground: false
-    rounded: false
-  - _component: page-sections/features/business-scope
-    id: technical-reading
-    motion: hover
-    eyebrowText: 技術閱讀
-    heading: 從材料特性到系統設計
-    subtext: 整理舊站技術資料，提供規格、施工與接地設計的基礎閱讀。
-    items:
-      - id: weld
-        figure: "01"
-        title: 鋁熱熔接的電氣與機械特性
-        description: 了解分子結合、載流能力、溫升與接點強度。
-        link: /blog/exothermic-welding-properties/
-      - id: process
-        figure: "02"
-        title: 火泥熔接施工流程與現場準備
-        description: 從模具乾燥、固定導體到點火與完成後檢查。
-        link: /blog/exothermic-welding-process/
-      - id: rod
-        figure: "03"
-        title: 接地系統設計的基本分類與考量
-        description: 區分電力系統、設備、避雷與電子設備接地需求。
-        link: /blog/grounding-system-design/
+    colorScheme: dark
   - _component: page-sections/ctas/cta-center
     id: credentials
+    class: home-cta
     eyebrowIcon: {}
     eyebrowText: 品質歷程
     heading: 從型式試驗到品質系統
@@ -145,14 +115,12 @@ pageSections:
         iconPosition: after
         variant: primary
         size: md
-    maxContentWidth: xl
+    maxContentWidth: 2xl
     paddingVertical: 2xl
     colorScheme: dark
-    backgroundColor: highlight-radial-gradient
-    contentBackground: false
-    rounded: false
   - _component: page-sections/ctas/cta-center
     id: contact-cta
+    class: home-cta
     eyebrowIcon: {}
     eyebrowText: 規格與專案洽詢
     heading: 需要選型、測量或設計支援？
@@ -174,10 +142,7 @@ pageSections:
         iconPosition: after
         variant: secondary
         size: md
-    maxContentWidth: xl
+    maxContentWidth: 2xl
     paddingVertical: 2xl
-    colorScheme: light
-    backgroundColor: base
-    contentBackground: false
-    rounded: false
+    colorScheme: dark
 ---

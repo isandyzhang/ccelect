@@ -13,6 +13,7 @@ const {
   eyebrowText = "",
   heading = "",
   subtext = "",
+  showContent = true,
   featureGrid = {
     features: [],
     backgroundColor: "base",
@@ -46,39 +47,43 @@ const {
   id={id}
   {...htmlAttributes}
 >
-  <CustomSection
-    class:list={["feature-grid-content", className]}
-    style={`--padding-between: var(--spacing-${paddingVertical})`}
-    maxContentWidth={maxContentWidth}
-    paddingHorizontal="md"
-    paddingVertical=""
-    rounded={rounded}
-    colorScheme={colorScheme}
-    backgroundColor=""
-    contentBackground={contentBackground}
-  >
-    <Icon {...eyebrowIcon} />
-    <SimpleText
-      alignmentHorizontal="center"
-      class="eyebrow"
-      data-prop="eyebrowText"
-    >
-      {eyebrowText}
-    </SimpleText>
-    <Heading
-      level="h2"
-      size="lg"
-      alignmentHorizontal="center"
-      data-prop="heading"
-      text={heading}
-    />
-    <Text
-      class="feature-grid-subtext"
-      alignmentHorizontal="center"
-      data-prop="subtext"
-      text={subtext}
-    />
-  </CustomSection>
+  {
+    showContent && (
+      <CustomSection
+        class:list={["feature-grid-content", className]}
+        style={`--padding-between: var(--spacing-${paddingVertical})`}
+        maxContentWidth={maxContentWidth}
+        paddingHorizontal="md"
+        paddingVertical=""
+        rounded={rounded}
+        colorScheme={colorScheme}
+        backgroundColor=""
+        contentBackground={contentBackground}
+      >
+        <Icon {...eyebrowIcon} />
+        <SimpleText
+          alignmentHorizontal="center"
+          class="eyebrow"
+          data-prop="eyebrowText"
+        >
+          {eyebrowText}
+        </SimpleText>
+        <Heading
+          level="h2"
+          size="lg"
+          alignmentHorizontal="center"
+          data-prop="heading"
+          text={heading}
+        />
+        <Text
+          class="feature-grid-subtext"
+          alignmentHorizontal="center"
+          data-prop="subtext"
+          text={subtext}
+        />
+      </CustomSection>
+    )
+  }
 
   <CustomSection
     class:list={["feature-grid-background"]}
@@ -207,23 +212,7 @@ const {
       --showcase-p: 0;
 
       > .outer-content > .content {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(16.5rem, 24rem);
         padding-block: 0;
-
-        > .feature-grid-background {
-          grid-column: 1;
-          grid-row: 1;
-          min-width: 0;
-        }
-
-        > .feature-grid-content {
-          align-self: stretch;
-          background: #090c0d;
-          grid-column: 2;
-          grid-row: 1;
-          min-width: 0;
-        }
       }
 
       .feature-grid-background {
@@ -283,7 +272,7 @@ const {
 
       &[data-showcase-stick] product-showcase .showcase-media {
         aspect-ratio: 4 / 3;
-        height: auto;
+        max-height: 100dvh;
       }
 
       .feature-item-showcase > .card-inner::after {
@@ -296,167 +285,12 @@ const {
         z-index: 1;
       }
 
-      .feature-grid-content {
-        opacity: 1;
-        padding-block: 0;
-        pointer-events: none;
-        position: relative;
-        z-index: 3;
-
-        > .eyebrow,
-        > .outer-content > .content > .eyebrow,
-        > .heading,
-        > .outer-content > .content > .heading,
-        > .feature-grid-subtext,
-        > .outer-content > .content > .feature-grid-subtext {
-          opacity: var(--line, 0);
-          transform: translate3d(0, calc((1 - var(--line, 0)) * 1.25rem), 0);
-        }
-
-        > .eyebrow,
-        > .outer-content > .content > .eyebrow {
-          --line: clamp(0, (var(--showcase-p) - 0.48) / 0.22, 1);
-        }
-
-        > .heading,
-        > .outer-content > .content > .heading {
-          --line: clamp(0, (var(--showcase-p) - 0.62) / 0.22, 1);
-        }
-
-        > .feature-grid-subtext,
-        > .outer-content > .content > .feature-grid-subtext {
-          --line: clamp(0, (var(--showcase-p) - 0.76) / 0.2, 1);
-        }
-
-        > .outer-content,
-        > .outer-content > .content {
-          height: 100%;
-          max-width: none;
-          min-width: 0;
-          width: 100%;
-        }
-
-        > .outer-content > .content {
-          align-content: center;
-          box-sizing: border-box;
-          display: flex;
-          flex-direction: column;
-          gap: 0.85rem;
-          justify-content: center;
-          padding: 5.25rem clamp(1.35rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem);
-        }
-
-        > .outer-content > .content > .eyebrow,
-        > .outer-content > .content > .heading,
-        > .outer-content > .content > .feature-grid-subtext {
-          writing-mode: horizontal-tb;
-        }
-
-        .eyebrow,
-        .heading,
-        .feature-grid-subtext {
-          margin: 0;
-        }
-
-        .heading-text {
-          white-space: nowrap;
-        }
-
-        .heading-inner {
-          font-size: clamp(1.85rem, 2.6vw, 2.5rem);
-          font-weight: var(--font-weight-semibold);
-          letter-spacing: -0.03em;
-          line-height: 1.12;
-        }
-
-        .eyebrow,
-        .eyebrow .simple-text-inner,
-        .eyebrow .simple-text-content,
-        .heading,
-        .heading-inner,
-        .heading-text,
-        .feature-grid-subtext,
-        .feature-grid-subtext .text-inner,
-        .feature-grid-subtext p {
-          color: #fff;
-          text-align: start;
-          text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
-        }
-
-        .eyebrow,
-        .eyebrow .simple-text-content {
-          color: rgba(255, 255, 255, 0.72);
-          font-size: 0.82rem;
-          letter-spacing: 0.08em;
-        }
-
-        .feature-grid-subtext {
-          margin-inline: 0;
-          max-width: none;
-          width: auto;
-        }
-
-        .feature-grid-subtext,
-        .feature-grid-subtext p {
-          font-size: clamp(0.95rem, 1.15vw, 1.125rem);
-          line-height: 1.55;
-        }
-
-        .feature-grid-subtext p {
-          white-space: normal;
-        }
-      }
-
       @media (width < 768px) {
         --showcase-p: 1;
 
         product-showcase.feature-item-showcase::after,
         .feature-item-showcase > .card-inner::after {
           display: none;
-        }
-
-        > .outer-content > .content {
-          grid-template-columns: 1fr;
-        }
-
-        > .outer-content > .content > .feature-grid-background {
-          grid-column: 1;
-          grid-row: 1;
-        }
-
-        > .outer-content > .content > .feature-grid-content {
-          background: #111;
-          grid-area: 2 / 1;
-          z-index: auto;
-
-          > .outer-content,
-          > .outer-content > .content {
-            height: auto;
-          }
-
-          > .outer-content > .content {
-            align-content: start;
-            justify-content: start;
-            padding: 1.25rem 1.25rem 1.5rem;
-          }
-
-          > .outer-content > .content > .eyebrow,
-          > .outer-content > .content > .heading,
-          > .outer-content > .content > .feature-grid-subtext {
-            writing-mode: horizontal-tb;
-          }
-
-          .heading-inner {
-            font-size: clamp(2rem, 9vw, 2.6rem);
-          }
-
-          .feature-grid-subtext {
-            width: 100%;
-          }
-
-          .feature-grid-subtext p {
-            white-space: normal;
-          }
         }
       }
     }

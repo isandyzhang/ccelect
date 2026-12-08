@@ -42,7 +42,7 @@ const chapters = [
           alt=""
           aria-hidden="true"
           widths={[640, 960, 1152]}
-          sizes="(max-width: 768px) 100vw, 70vw"
+          sizes="100vw"
           formats={["webp"]}
           loading="eager"
           fetchpriority="low"
@@ -50,6 +50,7 @@ const chapters = [
         <Image
           {...image}
           class="product-photo-real"
+          sizes="100vw"
           background={true}
           priority={true}
           imageElementAttributes={{ fetchpriority: "low" }}
@@ -602,10 +603,13 @@ const chapters = [
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
   }
   .product-photo :global(img) {
+    object-fit: cover;
     object-position: center;
+  }
+  video {
+    object-fit: contain;
   }
   .weld-experience {
     display: flex;
@@ -872,9 +876,6 @@ const chapters = [
     }
   }
   @media (width < 768px) {
-    .product-photo :global(img) {
-      object-fit: cover;
-    }
     [data-view="video"] .showcase-media {
       aspect-ratio: 16 / 9;
     }

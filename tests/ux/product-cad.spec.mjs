@@ -6,6 +6,7 @@ test("product CAD and photo share the same image frame", async ({ page }) => {
 
   await expect(scene).toHaveAttribute("data-cad-ready", "");
   await expect(scene).toHaveAttribute("data-photo-ready", "");
+  await expect(page.locator("#products .feature-grid-content")).toHaveCount(0);
 
   const [cad, photo] = await scene.evaluate((node) =>
     Array.from(node.querySelectorAll("img.product-cad, .product-photo-real img"), (image) => {
@@ -16,8 +17,10 @@ test("product CAD and photo share the same image frame", async ({ page }) => {
     })
   );
 
-  expect(cad.width).toBeGreaterThan(0);
+  expect(cad.x).toBe(0);
+  expect(cad.width).toBe(await page.evaluate(() => document.documentElement.clientWidth));
   expect(cad.height).toBeGreaterThan(0);
+  expect(cad.objectFit).toBe("cover");
   expect(photo).toEqual(cad);
 });
 

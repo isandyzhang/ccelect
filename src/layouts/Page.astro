@@ -8,6 +8,7 @@ import { defaultLocale, localizedHref } from "@i18n/config";
 import { alternatePages } from "@i18n/availablePages";
 import { getFooter, getMainNav } from "@i18n/loadData";
 import Layout from "@layouts/BaseLayout.astro";
+import "@styles/home-lower.css";
 
 import type { PageFrontmatter, SeoMetadata } from "../types";
 
@@ -120,5 +121,8 @@ const sections = frontmatter?.pageSections ?? [];
       <slot />
     </div>
   </main>
-  <Footer {...footer} />
+  <Footer
+    {...footer}
+    homeStyle={locale === defaultLocale && Astro.url.pathname === "/"}
+  />
 </Layout>

@@ -14,6 +14,8 @@ const {
   logoSource,
   logoAlternateSource,
   logoAlt,
+  homeStyle = false,
+  class: className,
   useDefaultEditableBinding: _useDefaultEditableBinding = false,
   _component,
   ...htmlAttributes
@@ -21,7 +23,7 @@ const {
 ---
 
 <footer
-  class="footer"
+  class:list={["footer", className, homeStyle && "home-footer"]}
   {...htmlAttributes}
 >
   <CustomSection
@@ -33,8 +35,8 @@ const {
     <div class="footer-content">
       <div class="content-container">
         <Image
-          source={logoSource}
-          alternateSource={logoAlternateSource}
+          source={homeStyle ? logoAlternateSource || logoSource : logoSource}
+          alternateSource={homeStyle ? undefined : logoAlternateSource}
           alt={logoAlt}
           class="footer-logo"
           useDefaultEditableBinding={false}
@@ -43,6 +45,7 @@ const {
       <div class="content-container">
         <Bar
           navData={links}
+          aria-label={homeStyle ? "頁尾導覽" : undefined}
           useDefaultEditableBinding={false}
         />
       </div>

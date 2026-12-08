@@ -19,7 +19,6 @@ const annotations = [
   {
     model: "wt",
     title: "T 接",
-    description: "從接地主幹接出 T 字分支",
     photo: wtJoint,
     alt: "WT 銅導體 T 形熔接接頭實拍",
     x: 289,
@@ -31,7 +30,6 @@ const annotations = [
   {
     model: "wx",
     title: "十字熔接",
-    description: "連接地下接地網的四向交叉導體",
     photo: wxJoint,
     alt: "WX 銅導體十字熔接接頭實拍",
     x: 420,
@@ -43,7 +41,6 @@ const annotations = [
   {
     model: "we",
     title: "直通熔接",
-    description: "同一直線上的兩段銅導體端對端接續",
     photo: weJoint,
     alt: "WE 銅導體直通熔接接頭實拍",
     x: 830,
@@ -67,7 +64,6 @@ const annotations = [
             SYSTEM ARCHITECTURE <span aria-hidden="true">|</span> 應用場景解析
           </p>
           <h2 id={`${id}-title`}>全方位接地網熔接解決方案</h2>
-          <p class="grounding-intro">點擊節點查看不同銅導體接頭規格與適用工況</p>
         </header>
         <div class="grounding-map">
           <div class="grounding-stage">
@@ -200,7 +196,7 @@ const annotations = [
           </div>
           <div class="anno-labels">
             {
-              annotations.map(({ model, title, description, photo, alt, card }, index) => (
+              annotations.map(({ model, title, photo, alt, card }) => (
                 <a
                   class:list={["anno-label", `anno-label--${model}`]}
                   data-model={model}
@@ -221,15 +217,8 @@ const annotations = [
                     />
                   </span>
                   <span class="anno-details">
-                    <span class="anno-type">
-                      <span class="anno-card-number">{index + 1} · </span>[ TYPE:{" "}
-                      {model.toUpperCase()} ]
-                    </span>
+                    <span class="anno-model">{model.toUpperCase()}</span>
                     <strong class="anno-text">{title}</strong>
-                    <span class="anno-description">{description}</span>
-                    <span class="anno-link">
-                      查看產品 <span aria-hidden="true">↗</span>
-                    </span>
                   </span>
                 </a>
               ))
@@ -318,10 +307,33 @@ const annotations = [
     font-size: clamp(1.5rem, 3.25vw, 3rem);
     line-height: 1.18;
   }
-  .grounding-intro {
-    margin: 0.5rem 0 0;
-    color: #c2bdb6;
-    font-size: clamp(0.85rem, 1.3vw, 1rem);
+  .grounding-heading::after {
+    position: absolute;
+    inset: auto auto -0.45rem 0;
+    width: min(40%, 8rem);
+    height: 2px;
+    background: linear-gradient(90deg, #f3bc77, #d28339 65%, transparent);
+    content: "";
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .grounding-track[data-scroll-reveal] .grounding-heading {
+      --eyebrow-reveal: clamp(0, var(--heading-progress, 1) / 0.5, 1);
+      --line-reveal: clamp(0, (var(--heading-progress, 1) - 0.14) / 0.66, 1);
+      --title-reveal: clamp(0, (var(--heading-progress, 1) - 0.3) / 0.7, 1);
+    }
+    .grounding-track[data-scroll-reveal] .grounding-eyebrow {
+      opacity: var(--eyebrow-reveal);
+      translate: 0 calc((1 - var(--eyebrow-reveal)) * -0.75rem);
+    }
+    .grounding-track[data-scroll-reveal] .grounding-heading::after {
+      transform: scaleX(var(--line-reveal));
+      transform-origin: left;
+    }
+    .grounding-track[data-scroll-reveal] .grounding-heading h2 {
+      clip-path: inset(0 calc((1 - var(--title-reveal)) * 100%) 0 0);
+      opacity: var(--title-reveal);
+      translate: 0 calc((1 - var(--title-reveal)) * -1.5rem);
+    }
   }
   .grounding-map,
   .grounding-stage {
@@ -466,8 +478,7 @@ const annotations = [
     animation-play-state: paused;
   }
   .anno-code,
-  .anno-number,
-  .anno-type {
+  .anno-number {
     font:
       600 0.72rem / 1.2 ui-monospace,
       monospace;
@@ -536,28 +547,18 @@ const annotations = [
     display: grid;
     gap: 0.2rem;
   }
-  .anno-type,
-  .anno-link {
+  .anno-model {
     color: #ffc584;
-  }
-  .anno-card-number {
-    display: none;
+    font:
+      700 clamp(1.25rem, 2vw, 1.625rem) / 1.1 ui-monospace,
+      monospace;
   }
   .anno-text {
     font-size: 1rem;
     line-height: 1.25;
   }
-  .anno-description {
-    color: #ded4d0;
-    font-size: 0.8rem;
-    line-height: 1.4;
-  }
-  .anno-link {
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-  .anno-label:hover .anno-link,
-  .anno-label:focus-visible .anno-link {
+  .anno-label:hover .anno-text,
+  .anno-label:focus-visible .anno-text {
     text-decoration: underline;
   }
   [hidden] {
@@ -714,9 +715,6 @@ const annotations = [
     }
     .anno-photo {
       width: 4rem;
-    }
-    .anno-card-number {
-      display: inline;
     }
   }
   @media (prefers-reduced-motion: reduce) {

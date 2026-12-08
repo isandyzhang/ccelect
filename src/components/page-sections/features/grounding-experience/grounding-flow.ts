@@ -539,19 +539,16 @@ class GroundingFlow extends HTMLElement {
       sync();
     };
 
-    const trackScroll = () => {
-      const rect = track.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - sticky.offsetHeight);
-
-      return { travel, scrolled: clamp(-rect.top, 0, travel) };
-    };
-
     const measure = () => {
       if (!mediaReady) {
         apply(0);
         return;
       }
-      const { travel, scrolled } = trackScroll();
+      const rect = track.getBoundingClientRect();
+      const travel = Math.max(1, rect.height - sticky.offsetHeight);
+      const scrolled = clamp(-rect.top, 0, travel);
+
+      setVar("--heading-progress", remap(1 - rect.top / window.innerHeight, 0.4, 0.8));
 
       // Keep the fully revealed scene in view for the final part of the sticky scroll.
       apply(remap(scrolled, 0, travel * REVEAL_SCROLL_SHARE));
@@ -624,6 +621,7 @@ class GroundingFlow extends HTMLElement {
       delete track.dataset.scrollReveal;
       images.forEach((image) => image.removeAttribute("data-load-error"));
       for (const name of [
+        "--heading-progress",
         "--structures-opacity",
         "--power-draw",
         "--copper-base",
