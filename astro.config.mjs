@@ -93,6 +93,9 @@ export default defineConfig({
         if (page.includes("/component-docs")) {
           return false;
         }
+        if (new URL(page).pathname.includes("/internal/")) {
+          return false;
+        }
         return true;
       },
     }),

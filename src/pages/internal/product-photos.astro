@@ -1,0 +1,277 @@
+---
+import type { ImageMetadata } from "astro";
+
+const imageModules = import.meta.glob<ImageMetadata>(
+  "../../assets/images/ccelect/**/*.{jpg,jpeg,png,webp}",
+  { eager: true, import: "default" },
+);
+
+const imageByPath = new Map<string, ImageMetadata>();
+for (const [key, image] of Object.entries(imageModules)) {
+  const normalized = key.replaceAll("\\", "/");
+  const marker = "/images/ccelect/";
+  const index = normalized.indexOf(marker);
+  if (index >= 0) imageByPath.set(normalized.slice(index + marker.length), image);
+}
+
+function imageSrc(path: string | null) {
+  if (!path) return null;
+  return imageByPath.get(path)?.src ?? null;
+}
+
+type Section = { kind: "section"; title: string };
+type Item = { kind: "item"; name: string; photo: string | null; ai: string | null; note: string };
+type Row = Section | Item;
+
+const rows: Row[] = [
+  { kind: "section", title: "已公開、沒有實拍" },
+  { kind: "item", name: "WP 平行", photo: null, ai: "products/wp/cutout.png", note: "另有接點圖" },
+  { kind: "item", name: "WL L 接", photo: null, ai: "products/wl/cutout.png", note: "另有接點圖" },
+  { kind: "item", name: "GEE 直通", photo: null, ai: "products/gee/cutout.png", note: "另有型錄圖" },
+  { kind: "item", name: "GET T 接", photo: null, ai: "products/get/cutout.png", note: "另有型錄圖" },
+  { kind: "item", name: "火泥熔模", photo: null, ai: null, note: "頁面去背來自線稿" },
+  { kind: "item", name: "分割型熔模", photo: null, ai: null, note: "立體線稿" },
+  { kind: "item", name: "耐磨板", photo: null, ai: null, note: "線稿" },
+  { kind: "item", name: "鏈條模夾 CL-3CH／CL-3CV", photo: null, ai: null, note: "線稿" },
+  { kind: "item", name: "模夾 ML-3", photo: null, ai: null, note: "線稿" },
+  { kind: "item", name: "現場施工工具組", photo: null, ai: "accessories/field-tools.jpg", note: "AI 示意，不是實拍" },
+  {
+    kind: "item",
+    name: "接地銅排 C1020BB、C1100BB",
+    photo: null,
+    ai: "products/copper-busbar/cutout.png",
+    note: "另有線稿。photo-hero.jpg 是線稿，不是實拍",
+  },
+  {
+    kind: "item",
+    name: "C 型壓接頭",
+    photo: null,
+    ai: "products/c-connector/cutout.png",
+    note: "另有綠底圓形示意圖，不是照片",
+  },
+  {
+    kind: "item",
+    name: "土壤改良劑 Bentonite",
+    photo: null,
+    ai: "products/bentonite/cutout.png",
+    note: "不是實際包裝。舊照太小，不能當產品照",
+  },
+  { kind: "section", title: "草稿頁、沒有實拍" },
+  { kind: "item", name: "SHEA", photo: null, ai: "products/shea/cutout.png", note: "另有接點線稿" },
+  { kind: "item", name: "SHEB", photo: null, ai: "products/sheb/cutout.png", note: "另有接點線稿" },
+  { kind: "item", name: "SVES", photo: null, ai: "products/sves/cutout.png", note: "另有接點線稿" },
+  { kind: "item", name: "RHEH", photo: null, ai: "products/rheh/cutout.png", note: "另有接點線稿" },
+  { kind: "item", name: "PK", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "PT", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "ERB", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "ERW", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "ERT", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "CSHEA", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "CSHTA", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "CSVES", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "CWL", photo: null, ai: null, note: "向量接點圖" },
+  { kind: "item", name: "CWE", photo: null, ai: null, note: "向量接點圖" },
+  {
+    kind: "item",
+    name: "埋入型接地板 AG201-100、AG401-100、AG401-250",
+    photo: null,
+    ai: "products/ground-plate/cutout.png",
+    note: "另有線稿",
+  },
+  { kind: "item", name: "接地端子板 KS、KZ", photo: null, ai: "products/terminal-plate/cutout.png", note: "另有尺寸圖" },
+  { kind: "item", name: "T 型導線接續夾 304A／304B", photo: null, ai: null, note: "CAD" },
+  { kind: "item", name: "十字導線夾 119", photo: null, ai: null, note: "CAD" },
+  { kind: "item", name: "平行導線平面基座 62", photo: null, ai: null, note: "CAD" },
+  { kind: "item", name: "可調式接閃桿轉接頭 63A", photo: null, ai: null, note: "CAD 尺寸圖" },
+  { kind: "item", name: "平面接閃桿基座 60A／60B、61A／61B", photo: null, ai: null, note: "CAD" },
+  { kind: "item", name: "接閃桿支撐座 67A／67B", photo: null, ai: null, note: "CAD" },
+  { kind: "item", name: "大型多用途固定夾 297", photo: null, ai: null, note: "CAD" },
+  { kind: "item", name: "平面固定夾 298A", photo: null, ai: null, note: "鉛筆素描" },
+  { kind: "section", title: "已有實拍" },
+  {
+    kind: "item",
+    name: "WE 直通",
+    photo: "products/we/photo-hero.jpg",
+    ai: "products/we/cutout.png",
+    note: "另有熔模與架設實拍",
+  },
+  {
+    kind: "item",
+    name: "WT T 接",
+    photo: "products/wt/photo-hero.jpg",
+    ai: "products/wt/cutout.png",
+    note: "另有熔模與施工實拍",
+  },
+  {
+    kind: "item",
+    name: "WX 十字",
+    photo: "products/wx/photo-hero.jpg",
+    ai: "products/wx/cutout.png",
+    note: "另有熔模與施工實拍",
+  },
+  {
+    kind: "item",
+    name: "WXL 立體交叉",
+    photo: "products/wxl/photo-hero.jpg",
+    ai: "products/wxl/cutout.png",
+    note: "去背是 AI，另有接點實拍",
+  },
+  { kind: "item", name: "點火機", photo: "accessories/lighter/photo-hero.jpg", ai: null, note: "頁面卡片用去背圖" },
+  { kind: "item", name: "雙把手模夾", photo: "accessories/handle/photo-hero.jpg", ai: null, note: "頁面卡片用去背圖" },
+  { kind: "item", name: "清模毛刷", photo: "accessories/brush/photo-hero.jpg", ai: null, note: "頁面卡片用去背圖" },
+  { kind: "item", name: "清模鏟", photo: "accessories/clean-shave/photo-hero.jpg", ai: null, note: "頁面卡片用去背圖" },
+  {
+    kind: "item",
+    name: "鋁箔包熔接劑 #45",
+    photo: "accessories/foil-pack/foil-pack-45-cutout.png",
+    ai: null,
+    note: "#45 包裝實拍",
+  },
+  {
+    kind: "item",
+    name: "離子式接地棒 IEA",
+    photo: "products/iea/photo-hero.jpg",
+    ai: "products/iea/cutout.png",
+    note: "頁面卡片仍用 AI 去背",
+  },
+  {
+    kind: "item",
+    name: "銅包鋼接地棒 G",
+    photo: "products/ground-rod-g/photo-hero.jpg",
+    ai: "products/ground-rod-g/cutout.png",
+    note: "頁面卡片仍用 AI 去背",
+  },
+  {
+    kind: "item",
+    name: "鋼芯鍍銅接地棒 B／NE",
+    photo: "products/ground-rod-bne/photo-hero.jpg",
+    ai: "products/ground-rod-bne/cutout.png",
+    note: "頁面卡片仍用 AI 去背",
+  },
+  {
+    kind: "item",
+    name: "壓接端子",
+    photo: "products/compression-terminal/photo-hero.jpg",
+    ai: "products/compression-terminal/cutout.png",
+    note: "頁面卡片仍用 AI 去背",
+  },
+  {
+    kind: "item",
+    name: "接地線固定夾 GBS",
+    photo: "products/gbs/photo-hero.jpg",
+    ai: "products/gbs/cutout.png",
+    note: "頁面卡片仍用 AI 去背",
+  },
+  {
+    kind: "item",
+    name: "接地線固定夾 GCS",
+    photo: "products/gcs/photo-hero.jpg",
+    ai: "products/gcs/cutout.png",
+    note: "頁面卡片仍用 AI 去背",
+  },
+  {
+    kind: "item",
+    name: "止水板",
+    photo: "products/sealing-plate/photo-hero.jpg",
+    ai: "products/sealing-plate/cutout.png",
+    note: "頁面卡片仍用 AI 去背",
+  },
+];
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>產品圖表</title>
+    <style>
+      body {
+        margin: 24px;
+        color: #1c1c1c;
+        font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        background: #fff;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 650;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #555;
+        font-size: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        vertical-align: middle;
+        text-align: left;
+      }
+      th {
+        background: #f3f3f3;
+        font-weight: 650;
+      }
+      td.pic {
+        width: 180px;
+        height: 140px;
+        text-align: center;
+        background: #fafafa;
+      }
+      td.pic img {
+        max-width: 160px;
+        max-height: 124px;
+        vertical-align: middle;
+      }
+      tr.sec td {
+        background: #222;
+        color: #fff;
+        font-weight: 650;
+      }
+      td.name {
+        width: 280px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>產品圖表</h1>
+    <p>實拍指實體產品照片。沒有的格子留白。線稿、向量圖、型錄圖、CAD 寫在備註。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>產品名稱 型號</th>
+          <th>實拍圖</th>
+          <th>AI圖</th>
+          <th>備註</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) =>
+            row.kind === "section" ? (
+              <tr class="sec">
+                <td colspan="4">{row.title}</td>
+              </tr>
+            ) : (
+              <tr>
+                <td class="name">{row.name}</td>
+                <td class="pic">
+                  {imageSrc(row.photo) ? <img src={imageSrc(row.photo)!} alt="" /> : null}
+                </td>
+                <td class="pic">{imageSrc(row.ai) ? <img src={imageSrc(row.ai)!} alt="" /> : null}</td>
+                <td>{row.note}</td>
+              </tr>
+            ),
+          )
+        }
+      </tbody>
+    </table>
+  </body>
+</html>
