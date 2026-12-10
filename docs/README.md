@@ -36,6 +36,13 @@
 | 文件 | 說明 |
 | --- | --- |
 | [products/缺少實拍的產品.md](./products/缺少實拍的產品.md) | 網站尚缺實拍的產品清單 |
+| [../assets/source/ccelect/inventory/README.md](../assets/source/ccelect/inventory/README.md) | 庫存照片。依品名編號分類，尚未選進網站 |
+
+## 作業程序
+
+| 文件 | 說明 |
+| --- | --- |
+| [procedures/README.md](./procedures/README.md) | 火泥熔接步驟與教育訓練。PDF 與原始 Excel |
 
 ## 型錄
 

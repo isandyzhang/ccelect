@@ -57,7 +57,8 @@ WP、WL、WXL 的 `cutout.png` 是參照 WX 材質生成的 AI 示意圖，不�
 以下目錄位於網站發布目錄之外，不會被 Astro 原樣複製到網站：
 
 - `assets/source/ccelect/products/`：產品原始照片。
-- `assets/source/ccelect/accessories/`：配件原始照片；相機編號保留在描述性檔名中，方便回查。
+- `assets/source/ccelect/accessories/`：配件原始照片；相機編號保留在描述性檔名中，方便回查。鍊條模夾使用影片在 `accessories/clamp-chain/usage/`。
+- `assets/source/ccelect/inventory/`：庫存照片。依品名編號分類，對照 `庫存圖片清單.xlsx`，尚未選進網站。
 - `assets/archive/ccelect/public/`：舊公開素材、未採用版本與修圖前備份。
 - `assets/archive/ccelect/astro/`：原本放在 Astro 素材區但已無引用的舊圖。
 
