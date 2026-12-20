@@ -6,11 +6,11 @@
 
 | 目錄 | 用途與命名 |
 | --- | --- |
-| `home/` | 首頁：`ignition-poster.jpg`、`product-display.webp`、`credentials-mold-inspect.jpg` |
+| `home/` | 首頁：`ignition-poster.jpg`、`product-display.png`、`credentials-mold-inspect.jpg`。`product-display.webp` 與 `product-display-light.webp` 仍留在資產庫，首頁產品區改用透明底 `product-display.png`。 |
 | `projects/` | 工程實績與施工照片 |
 | `products/<model>/` | 各型號的去背圖、圖面、實拍照片 |
 | `accessories/` | 配件與工具情境成品 |
-| `grounding/` | 接地互動展示場景 |
+| `grounding/` | 接地互動展示場景；白色模式另用 `*-light.jpg` |
 | `certifications/` | 證書 |
 | `testing/` | 試驗照片 |
 | `placeholders/` | 尚未提供正式圖的產品佔位圖 |

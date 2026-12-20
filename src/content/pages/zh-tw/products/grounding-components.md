@@ -24,7 +24,7 @@ pageSections:
           - AG201-100
           - AG401-100
           - AG401-250
-        href: /contact/
+        href: /products/grounding-components/ground-plate/
       - id: terminal-plate
         category: 端子組件
         title: 接地端子板
@@ -34,5 +34,5 @@ pageSections:
         specifications:
           - KS 系列
           - KZ 系列
-        href: /contact/
+        href: /products/grounding-components/terminal-plate/
 ---

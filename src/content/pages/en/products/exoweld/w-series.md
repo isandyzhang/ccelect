@@ -72,7 +72,7 @@ pageSections:
       - id: we
         category: Exoweld / W series
         title: WE
-        description: WE wire-to-wire copper joint model (Demo). Confirm mold and conductor specs with sales.
+        description: WE joins two copper conductors in a straight run.
         image: /src/assets/images/ccelect/products/we/cutout.png
         imageAlt: WE straight wire-to-wire diagram
         specifications:
@@ -81,7 +81,7 @@ pageSections:
       - id: wt
         category: Exoweld / W series
         title: WT
-        description: WT wire-to-wire copper joint model (Demo). Confirm mold and conductor specs with sales.
+        description: WT connects a perpendicular branch to a main copper conductor.
         image: /src/assets/images/ccelect/products/wt/cutout.png
         imageAlt: WT wire-to-wire tee diagram
         specifications:
@@ -90,7 +90,7 @@ pageSections:
       - id: wx
         category: Exoweld / W series
         title: WX
-        description: WX wire-to-wire copper joint model (Demo). Confirm mold and conductor specs with sales.
+        description: WX joins crossing copper conductors in a grounding grid.
         image: /src/assets/images/ccelect/products/wx/cutout.png
         imageAlt: WX wire-to-wire cross diagram
         specifications:
@@ -99,7 +99,7 @@ pageSections:
       - id: wp
         category: Exoweld / W series
         title: WP
-        description: WP wire-to-wire copper joint model (Demo). Confirm mold and conductor specs with sales.
+        description: WP joins two overlapping copper conductors running in parallel.
         image: /src/assets/images/ccelect/products/wp/cutout.png
         imageAlt: WP parallel wire-to-wire diagram
         specifications:
@@ -108,7 +108,7 @@ pageSections:
       - id: wl
         category: Exoweld / W series
         title: WL
-        description: WL wire-to-wire copper joint model (Demo). Confirm mold and conductor specs with sales.
+        description: WL connects copper conductors at a right-angle turn.
         image: /src/assets/images/ccelect/products/wl/cutout.png
         imageAlt: WL wire-to-wire L diagram
         specifications:
@@ -117,7 +117,7 @@ pageSections:
       - id: wxl
         category: Exoweld / W series
         title: WXL
-        description: WXL wire-to-wire copper joint model (Demo). Confirm mold and conductor specs with sales.
+        description: WXL joins copper conductors crossing at different levels.
         image: /src/assets/images/ccelect/products/wxl/cutout.png
         imageAlt: WXL wire-to-wire cross diagram
         specifications:

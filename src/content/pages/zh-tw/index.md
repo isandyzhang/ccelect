@@ -45,7 +45,7 @@ pageSections:
           subtext: 從火泥熔模到銅導體接點，以分子級熔接留下低阻抗、高可靠的永久連接。
           ctaText: 探索產品
           image:
-            source: /src/assets/images/ccelect/home/product-display.webp
+            source: /src/assets/images/ccelect/home/product-display.png
             alt: Exoweld 火泥熔模、熔接成品與銅導體接點
             quality: 92
             rounded: false
@@ -68,37 +68,39 @@ pageSections:
       features:
         - _component: page-sections/features/feature-grid/feature-item
           title: 台灣高鐵工程
+          link: /projects/#thsrc
           columnSpan: 7
           image:
-            source: /src/assets/images/ccelect/projects/hsr.webp
-            alt: 台灣高鐵接地與避雷工程現場紀錄
+            source: /src/assets/images/ccelect/projects/hsr-editorial.webp
+            alt: 鋼筋基礎與預埋管線施工示意
         - _component: page-sections/features/feature-grid/feature-item
           title: 捷運與機場捷運工程
+          link: /projects/#metro
           columnSpan: 5
-          hoverVideo: /videos/ccelect/project-metro-spark.mp4
           image:
-            source: /src/assets/images/ccelect/projects/metro.webp
-            alt: 捷運軌道接地工程現場紀錄
+            source: /src/assets/images/ccelect/projects/metro-editorial.webp
+            alt: 工作人員在道碴旁進行銅線熔接示意
         - _component: page-sections/features/feature-grid/feature-item
           title: 台電工程
+          link: /projects/#taipower
           columnSpan: 4
           image:
-            source: /src/assets/images/ccelect/projects/taipower.webp
-            alt: 台電工程接地與避雷現場紀錄
+            source: /src/assets/images/ccelect/projects/taipower-editorial.webp
+            alt: 工程人員沿鋼構配置接地銅線示意
         - _component: page-sections/features/feature-grid/feature-item
           title: 積體電路及光電廠
+          link: /projects/#semiconductors
           columnSpan: 4
-          hoverVideo: /videos/ccelect/project-fab-clouds.mp4
           image:
-            source: /src/assets/images/ccelect/projects/fab.webp
-            alt: 積體電路與光電廠廠房外觀
+            source: /src/assets/images/ccelect/projects/fab-editorial.webp
+            alt: 科技廠房外牆與管線示意
         - _component: page-sections/features/feature-grid/feature-item
           title: 資源回收廠
+          link: /projects/#recycling
           columnSpan: 4
-          hoverVideo: /videos/ccelect/project-incinerator-clouds.mp4
           image:
-            source: /src/assets/images/ccelect/projects/incinerator.webp
-            alt: 資源回收廠焚化爐外觀
+            source: /src/assets/images/ccelect/projects/incinerator-editorial.webp
+            alt: 資源回收廠焚化設施與輸送設備示意
       gridMaxWidth: 2xl
     maxContentWidth: 2xl
     paddingVertical: none
@@ -110,7 +112,7 @@ pageSections:
     eyebrowText: QUALITY JOURNEY
     heading: 從型式試驗<br />到品質系統
     subtext: >-
-      歷史紀錄包含 1981 年台電型式試驗、1999 年 UL 熔接試樣檢驗及後續 ISO 品質系統認證；現行證書與歷史測試分開呈現。
+      從 1981 年台電型式試驗、1999 年 UL 熔接試樣檢驗，到 ISO 9001 品質管理系統認證，查看歷年試驗紀錄與證書。
     imageSource: /src/assets/images/ccelect/home/credentials-mold-inspect.jpg
     imageAlt: 廠內檢視石墨熔模
     buttonSections:

@@ -2,19 +2,18 @@
 _schema: default
 permalink: null
 title: WXL
-description: WXL is a W series wire-to-wire copper exothermic joint for conductor-to-conductor connections.
+description: WXL joins copper conductors crossing at different levels.
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld / W series
     heading: WXL
-    summary: WXL is a W series wire-to-wire copper exothermic joint for conductor-to-conductor connections.
+    summary: WXL joins copper conductors crossing at different levels.
     description:
       - WXL belongs to the W series copper conductor joint family and can be paired with matching molds and welding powder by conductor size.
-      - This page is a product-detail template demo. Confirm final specs, mold numbers, and powder amounts with sales.
       - Before welding, clean conductors, dry the mold, follow safety procedures, and complete ignition and cooling per the manual.
     image: /src/assets/images/ccelect/products/wxl/cutout.png
     imageAlt: WXL completed copper conductor joint
-    imageHint: Completed copper conductor joint
+    imageHint: WXL joint illustration
     videoHeading: Welding video
     video:
       title: WXL wire-to-wire weld
@@ -40,8 +39,6 @@ pageSections:
         value: WXL
       - label: Joint family
         value: Copper conductor joints
-      - label: Status
-        value: Demo
     applicationHeading: Application photos
     applicationImages:
       - image: /src/assets/images/ccelect/products/wxl/photo-mold-open.jpg
@@ -62,5 +59,5 @@ pageSections:
       - image: /src/assets/images/ccelect/products/wxl/photo-hero.jpg
         imageAlt: WXL Completed copper conductor joint
         caption: Completed copper conductor joint
-    note: Demo product detail for Exoweld W series. Confirm final specs with sales.
+    note: Include the joint model, cross-sectional area of each conductor and quantity so we can confirm the mold and weld powder charge.
 ---

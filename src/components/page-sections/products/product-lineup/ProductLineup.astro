@@ -18,13 +18,10 @@ import {
 function lineupFilterKey(href?: string): string | undefined {
   if (!href) return undefined;
   const hash = href.match(/#([^?#]+)/)?.[1];
+
   if (hash) return hash.toLowerCase();
-  const segment = href
-    .split(/[?#]/, 1)[0]
-    .replace(/\/+$/, "")
-    .split("/")
-    .filter(Boolean)
-    .at(-1);
+  const segment = href.split(/[?#]/, 1)[0].replace(/\/+$/, "").split("/").filter(Boolean).at(-1);
+
   return segment?.toLowerCase();
 }
 
@@ -38,8 +35,10 @@ interface NavItem {
 }
 
 interface LineupItem {
+  filter?: string;
   title: string;
   description?: string;
+  imageLabel?: string;
   image?: string;
   imageAlt?: string;
   href: string;
@@ -148,7 +147,7 @@ const seriesItems = new Map(
               title: family.title,
               items: items.map((item) => ({
                 ...item,
-                filter: lineupFilterKey(item.href),
+                filter: item.filter ?? lineupFilterKey(item.href),
               })),
             },
           ];
@@ -195,6 +194,7 @@ const seriesItems = new Map(
                     : item.filter
                       ? `#${family.id || "lineup"}-${item.filter}`
                       : item.href;
+
                   return (
                     <li>
                       <Tile
@@ -246,26 +246,28 @@ const seriesItems = new Map(
                 data-series-gallery={series}
                 id={series ? `product-lineup-series-${series}` : undefined}
               >
-                {series && <h2 class="product-lineup__series-title">{title}</h2>}
-                <div
-                  class="product-lineup__controls"
-                  data-lineup-controls
-                  hidden
-                >
-                  <button
-                    type="button"
-                    data-lineup-prev
-                    aria-label={copy.previous}
+                <div class="lineup-heading">
+                  {series && <h2 class="product-lineup__series-title">{title}</h2>}
+                  <div
+                    class="product-lineup__controls"
+                    data-lineup-controls
+                    hidden
                   >
-                    <span aria-hidden="true">‹</span>
-                  </button>
-                  <button
-                    type="button"
-                    data-lineup-next
-                    aria-label={copy.next}
-                  >
-                    <span aria-hidden="true">›</span>
-                  </button>
+                    <button
+                      type="button"
+                      data-lineup-prev
+                      aria-label={copy.previous}
+                    >
+                      <span aria-hidden="true">‹</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-lineup-next
+                      aria-label={copy.next}
+                    >
+                      <span aria-hidden="true">›</span>
+                    </button>
+                  </div>
                 </div>
                 <div
                   class="product-lineup__scroller"
@@ -290,6 +292,9 @@ const seriesItems = new Map(
                                 alt={item.imageAlt || item.title}
                                 sizes="(max-width: 40rem) 90vw, (max-width: 56rem) 45vw, 25rem"
                               />
+                              {"imageLabel" in item && item.imageLabel && (
+                                <span class="product-lineup__image-label">{item.imageLabel}</span>
+                              )}
                             </div>
                           )}
                           <h3 class="product-lineup__card-title">
@@ -361,9 +366,7 @@ const seriesItems = new Map(
       series: string,
       { syncUrl = false, scroll = false }: { syncUrl?: boolean; scroll?: boolean } = {}
     ) => {
-      const filters = Array.from(
-        family.querySelectorAll<HTMLElement>("[data-series-filter]")
-      );
+      const filters = Array.from(family.querySelectorAll<HTMLElement>("[data-series-filter]"));
       const panels = Array.from(family.querySelectorAll<HTMLElement>("[data-series-gallery]"));
       const available = new Set(
         panels.map((panel) => panel.dataset.seriesGallery).filter(Boolean) as string[]
@@ -374,7 +377,7 @@ const seriesItems = new Map(
       for (const panel of panels) {
         const active = panel.dataset.seriesGallery === next;
         panel.hidden = !active;
-          if (active && scroll) {
+        if (active && scroll) {
           panel.scrollIntoView({
             behavior: reduceMotion.matches ? "auto" : "smooth",
             block: "nearest",
@@ -430,9 +433,7 @@ const seriesItems = new Map(
       key: string,
       { scroll = false }: { scroll?: boolean } = {}
     ) => {
-      const filters = Array.from(
-        family.querySelectorAll<HTMLElement>("[data-lineup-filter]")
-      );
+      const filters = Array.from(family.querySelectorAll<HTMLElement>("[data-lineup-filter]"));
       const cards = Array.from(family.querySelectorAll<HTMLElement>("[data-lineup-item]"));
       const matched = cards.filter((card) => card.dataset.lineupItem === key);
       const showAll = matched.length === 0;
@@ -475,7 +476,8 @@ const seriesItems = new Map(
             const key = filter.dataset.lineupFilter;
             if (!key) return;
             event.preventDefault();
-            activateItemFilter(family, key, { scroll: true });
+            const selected = filter.getAttribute("aria-current") === "true";
+            activateItemFilter(family, selected ? "" : key, { scroll: true });
           },
           { signal }
         );
@@ -502,7 +504,7 @@ const seriesItems = new Map(
       };
 
       const cardStep = () => {
-        const card = track.querySelector<HTMLElement>(".product-lineup__card");
+        const card = track.querySelector<HTMLElement>(".product-lineup__card:not([hidden])");
         const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
 
         return (card?.offsetWidth ?? scroller.clientWidth) + gap;
@@ -622,10 +624,12 @@ const seriesItems = new Map(
   @layer page-sections {
     .product-lineup {
       --lineup-bg: #fff;
-      --lineup-soft: #f5f5f7;
-      --lineup-ink: #1d1d1f;
-      --lineup-muted: #6e6e73;
-      --lineup-link: #0066cc;
+      --lineup-soft: var(--gray-1, #f4f7fb);
+      --lineup-ink: #172234;
+      --lineup-muted: #5e6878;
+      --lineup-link: var(--palette-brand, #265ca6);
+      --lineup-border: var(--palette-border, #d9e2ee);
+      --lineup-border-hover: var(--purple-4, #6ba3d4);
       --lineup-gutter: clamp(1.25rem, 4vw, 2.5rem);
 
       background: var(--lineup-bg);
@@ -642,8 +646,7 @@ const seriesItems = new Map(
     .product-lineup__series-title {
       color: var(--lineup-ink);
       font-size: clamp(1.125rem, 2vw, 1.5rem);
-      margin: 0 0 0.875rem;
-      padding-inline: var(--lineup-gutter);
+      margin: 0;
     }
 
     .product-lineup__chapternav-item[aria-current="true"] .product-lineup__chapternav-label,
@@ -655,7 +658,7 @@ const seriesItems = new Map(
     }
 
     .product-lineup__draft-marker {
-      background: #a44a13;
+      background: var(--lineup-link);
       clip-path: polygon(50% 0, 100% 100%, 0 100%);
       display: inline-block;
       width: 0.5rem;
@@ -748,7 +751,7 @@ const seriesItems = new Map(
     }
 
     .product-lineup__chapternav-badge {
-      color: #bf4800;
+      color: var(--palette-brand-bright, #2596d1);
       font-size: clamp(0.6875rem, 1.5vw, 0.75rem);
       font-weight: 400;
       line-height: 1;
@@ -757,8 +760,8 @@ const seriesItems = new Map(
     /* Explore the lineup gallery — gray band separates from chapternav */
     .product-lineup__gallery {
       background: var(--lineup-soft);
-      margin-top: 2.5rem;
-      padding-block: 1rem 2.5rem;
+      margin-top: 1.5rem;
+      padding-block: 1.5rem 2.5rem;
       width: 100%;
     }
 
@@ -870,7 +873,41 @@ const seriesItems = new Map(
       scroll-snap-align: start;
     }
 
+    .lineup-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-inline: auto;
+      max-width: 85rem;
+      padding-inline: var(--lineup-gutter);
+    }
+    .lineup-heading .product-lineup__controls {
+      margin: 0 0 0 auto;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .product-lineup__controls {
+      gap: 0.5rem;
+    }
+    .product-lineup__controls button {
+      border: 1px solid var(--lineup-border);
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      background: white;
+    }
+    .product-lineup__scroller {
+      padding-block: 1rem;
+    }
     .product-lineup__card-inner {
+      position: relative;
+      padding: 0.6rem 1.25rem 1.5rem;
+      background: white;
+      border: 1px solid var(--lineup-border);
+      border-radius: 1.1rem;
+      transition: border-color 0.2s;
+
       align-items: center;
       display: flex;
       flex-direction: column;
@@ -878,13 +915,21 @@ const seriesItems = new Map(
       text-align: center;
     }
 
-    /* One gray only — transparent cutouts float on the soft band */
     .product-lineup__card-media {
+      position: relative;
       background: transparent;
-      height: clamp(15rem, 24vw, 20rem);
+      height: clamp(12rem, 17vw, 15rem);
       margin-bottom: 1.25rem;
-      padding: 1rem;
+      padding: 1.5rem 1rem 1rem;
       width: 100%;
+    }
+
+    .product-lineup__image-label {
+      position: absolute;
+      inset: auto 0 -0.45rem;
+      font-size: 0.75rem;
+      color: #62666c;
+      text-align: center;
     }
 
     .product-lineup__card-media .image {
@@ -938,7 +983,7 @@ const seriesItems = new Map(
     }
 
     .product-lineup__card-primary {
-      background: var(--lineup-link);
+      background: #242628;
       border-radius: 999px;
       color: #fff;
       font-size: clamp(0.9375rem, 1.8vw, 1.0625rem);
@@ -948,13 +993,25 @@ const seriesItems = new Map(
       text-decoration: none;
     }
 
+    .product-lineup__card-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1.1rem;
+    }
+    .product-lineup__card-inner:has(a):is(:hover, :focus-within) {
+      border-color: var(--lineup-border-hover);
+    }
+    .product-lineup__card-inner:hover .product-lineup__card-primary {
+      background: var(--lineup-link);
+    }
     .product-lineup__card-primary:hover,
     .product-lineup__card-primary:focus-visible {
       opacity: 0.88;
     }
 
     .product-lineup__help {
-      border-top: 1px solid #d2d2d7;
+      border-top: 1px solid var(--lineup-border);
       margin-inline: auto;
       margin-top: clamp(3rem, 7vw, 5rem);
       max-width: 85rem;
@@ -1036,16 +1093,29 @@ const seriesItems = new Map(
       }
 
       .product-lineup__chapternav-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.25rem 0.75rem;
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        padding-bottom: 0.55rem;
+        gap: 0.75rem;
       }
 
-      #exoweld .product-lineup__chapternav-list:has(> :nth-child(2):last-child) {
-        grid-template-columns: 1fr;
+      .product-lineup__chapternav-list > li {
+        flex: 0 0 5.25rem;
+      }
+      .product-lineup__chapternav {
+        margin-top: 1rem;
+      }
+      .product-lineup__gallery {
+        margin-top: 0.75rem;
+        padding-block: 0.75rem 1rem;
+      }
+      .product-lineup__tagline {
+        font-size: 1rem;
       }
 
       .product-lineup__chapternav-media {
-        height: 5rem;
+        height: 3.8rem;
       }
 
       .product-lineup__card {
@@ -1057,7 +1127,7 @@ const seriesItems = new Map(
       }
 
       .product-lineup__card-media {
-        height: 17.5rem;
+        height: 13rem;
       }
     }
 

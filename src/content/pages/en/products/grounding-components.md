@@ -24,7 +24,7 @@ pageSections:
           - AG201-100
           - AG401-100
           - AG401-250
-        href: /en/contact/
+        href: /en/products/grounding-components/ground-plate/
       - id: terminal-plate
         category: Terminals
         title: Terminal plates
@@ -34,5 +34,5 @@ pageSections:
         specifications:
           - KS series
           - KZ series
-        href: /en/contact/
+        href: /en/products/grounding-components/terminal-plate/
 ---

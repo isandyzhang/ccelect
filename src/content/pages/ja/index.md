@@ -120,7 +120,7 @@ pageSections:
       - _component: building-blocks/core-elements/button
         text: 会社概要を見る
         hideText: false
-        link: /ja/about/
+        link: /ja/about/#certifications
         iconName: arrow-right
         iconPosition: after
         variant: primary

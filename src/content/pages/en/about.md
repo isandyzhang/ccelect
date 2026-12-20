@@ -184,7 +184,7 @@ pageSections:
                       color: brand
                     date: '2003'
                     heading: ISO 9001
-                    text: Transitioned to ISO 9001; current certificate listed under Certifications.
+                    text: The quality management system transitioned to ISO 9001.
               - _component: page-sections/features/business-scope
                 eyebrowText: Business scope
                 heading: Four business areas
@@ -315,31 +315,19 @@ pageSections:
                 backgroundColor: base
                 table:
                   headers:
-                    - text: Certification / standard
+                    - text: Certification and listing
                       hideText: false
-                    - text: Issue date
+                    - text: Scope and validity
                       hideText: false
                   sections:
-                    - sectionName: ISO & standards
+                    - sectionName: Quality management and product listing
                       rows:
                         - cells:
                             - ISO 9001:2015
-                            - Per certificate (valid to 2026-11-25; verify via QR)
+                            - DQS certificate 20000504 QM15, issued 2026-11-17 and valid until 2029-09-30.
                         - cells:
-                            - UL 467
-                            - —
-                        - cells:
-                            - IEEE Std. 837
-                            - —
-                        - cells:
-                            - IEEE Std. 80
-                            - —
-                        - cells:
-                            - IEEE Std. 1100
-                            - —
-                        - cells:
-                            - NEC Article 250
-                            - —
+                            - UL Product iQ · E305374
+                            - Grounding and bonding equipment. The record covers specific exothermic connection models. Check the UL Mark on the product.
               - _component: page-sections/builders/custom-section
                 maxContentWidth: 2xl
                 paddingHorizontal: md
@@ -357,7 +345,6 @@ pageSections:
                   - _component: building-blocks/core-elements/image
                     source: /src/assets/images/ccelect/certifications/iso-9001-2015-certificate.jpg
                     alt: CCElect ISO 9001:2015 quality management certificate
-                    aspectRatio: landscape
                     rounded: true
                   - _component: building-blocks/core-elements/text
                     alignmentHorizontal: center

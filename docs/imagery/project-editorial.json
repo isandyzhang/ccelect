@@ -1,0 +1,31 @@
+{
+  "usage": "中文版工程實績情境示意，原始施工紀錄另行保留。",
+  "common": "Edit the attached photograph for a Taiwanese engineering portfolio. Landscape 3:2 editorial photograph, restrained steel-gray shadows, natural copper highlights, soft daylight, clean tonal separation, believable material texture. Subtle professional photo correction. Keep the same subject and equipment, architecture, location and perspective. No text, graphics, invented signage, sparks or dramatic effects. ",
+  "images": [
+    {
+      "source": "src/assets/images/ccelect/projects/hsr.webp",
+      "output": "src/assets/images/ccelect/projects/hsr-editorial.webp",
+      "prompt": "Use ONLY the upper photograph above the horizontal seam. Discard the entire bottom panel. Single cohesive frame of the existing rebar foundation with green conduit and yellow hard hat worker at left. Keep worker visible, no collage."
+    },
+    {
+      "source": "src/assets/images/ccelect/projects/metro.webp",
+      "output": "src/assets/images/ccelect/projects/metro-editorial.webp",
+      "prompt": "Keep the crouching worker and white helmet fully visible centered, existing hand tools, ballast and horizontal copper lines. Crop away clutter above the retaining wall and reduce empty foreground."
+    },
+    {
+      "source": "src/assets/images/ccelect/projects/taipower.webp",
+      "output": "src/assets/images/ccelect/projects/taipower-editorial.webp",
+      "prompt": "Keep worker and gloved hands at the upper right, copper grounding conductor and fasteners in focus. Give the helmet breathing room. Keep steel supports and worksite natural."
+    },
+    {
+      "source": "src/assets/images/ccelect/projects/fab.webp",
+      "output": "src/assets/images/ccelect/projects/fab-editorial.webp",
+      "prompt": "Landscape architectural crop emphasizing the same modern plant facade and exterior piping. Maintain straight verticals, lift dark pipe shadows and soften the sky."
+    },
+    {
+      "source": "src/assets/images/ccelect/projects/incinerator.webp",
+      "output": "src/assets/images/ccelect/projects/incinerator-editorial.webp",
+      "prompt": "Keep the whole chimney and the existing building and conveyors in frame with a little sky above. Lift harsh shadows in the industrial structure, retain the distant hills."
+    }
+  ]
+}

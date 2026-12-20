@@ -1,11 +1,12 @@
 ---
+import RelatedProducts from "../RelatedProducts.astro";
 import Image from "@core-elements/image/Image.astro";
 import { localizedHref, type Locale } from "@i18n/config";
 import { experienceText } from "@i18n/experience";
-import { weldingToolsKey, type WeldingToolItem } from "../../../../utils/weldingTools";
+import { weldingToolsKey, type CatalogProduct } from "../../../../utils/catalogProducts";
 
 interface Props {
-  item: WeldingToolItem;
+  item: CatalogProduct;
   locale: Locale;
 }
 
@@ -51,13 +52,14 @@ const illustrationLabels = {
         class="tool-contact"
         href={localizedHref(locale, "contact")}
       >
-        {experienceText[locale].contact}
+        {experienceText[locale].askSpecs}
         <span aria-hidden="true">↗</span>
       </a>
     </div>
   </div>
 </section>
 
+<RelatedProducts />
 <style>
   .tool-detail {
     max-width: 69rem;
@@ -83,13 +85,14 @@ const illustrationLabels = {
     margin-block-start: 1rem;
   }
   .tool-media {
+    position: relative;
     display: grid;
     place-items: center;
     gap: 0.5rem;
     margin: 0;
     padding: clamp(1rem, 3vw, 2rem);
     border-radius: 0.75rem;
-    background: var(--color-bg);
+    background: linear-gradient(145deg, #faf9f7, #eeece8);
   }
   .tool-media :global(.image) {
     width: 100%;
@@ -119,7 +122,15 @@ const illustrationLabels = {
     line-height: 1.7;
   }
   .tool-contact {
-    margin-top: 0.7rem;
+    margin-top: 1.5rem;
+    background: #242628;
+    color: white;
+    border-radius: 999px;
+    padding: 0.85rem 1.15rem;
+    text-decoration: none;
+  }
+  .tool-contact:hover {
+    background: #87431e;
   }
   @media (max-width: 44rem) {
     .tool-layout {

@@ -3,7 +3,7 @@ import { locales, localizedHref, pageKeyFromContentId, parseLocaleId } from "./c
 import type { Locale } from "./config";
 import { isPublished } from "../utils/published";
 import { isProductAllListingKey } from "../utils/productVisibility";
-import { weldingToolItems, weldingToolsKey } from "../utils/weldingTools";
+import { catalogProducts, catalogPageKeys } from "../utils/catalogProducts";
 
 export const BLOG_PAGE_SIZE = 8;
 
@@ -19,11 +19,12 @@ export async function alternatePages(pathname: string): Promise<Partial<Record<L
     if (rest === "404" || rest === "blog") continue;
 
     const pageKey = pageKeyFromContentId(rest);
+
     routes.add(localizedHref(locale, pageKey));
 
-    if (pageKey === weldingToolsKey) {
-      for (const tool of weldingToolItems(page.data.pageSections)) {
-        routes.add(localizedHref(locale, `${weldingToolsKey}/${tool.id}`));
+    if (catalogPageKeys.has(pageKey)) {
+      for (const product of catalogProducts(page.data.pageSections)) {
+        routes.add(localizedHref(locale, `${pageKey}/${product.id}`));
       }
     }
 

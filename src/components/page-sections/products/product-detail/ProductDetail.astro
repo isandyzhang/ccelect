@@ -3,7 +3,8 @@ import { contactHref, experienceText, localeFromPath } from "@i18n/experience";
 
 const messages = experienceText[localeFromPath(Astro.url.pathname)];
 
-import Image from "@core-elements/image/Image.astro";
+import ProductMedia from "./ProductMedia.astro";
+import RelatedProducts from "../RelatedProducts.astro";
 import Icon from "@core-elements/icon/Icon.astro";
 import { exoweldSeriesHref, exoweldSeriesKey } from "../../../../utils/productVisibility";
 import MoldSelector from "../MoldSelector.astro";
@@ -48,7 +49,9 @@ const {
   secondaryCta,
   featuresHeading = messages.features,
   features = [],
-  specsHeading = messages.details,
+  specsHeading = { "zh-tw": "產品規格", en: "Specifications", ja: "製品仕様" }[
+    localeFromPath(Astro.url.pathname)
+  ],
   specifications = [],
   applicationHeading = messages.applications,
   applicationImages = [],
@@ -71,18 +74,10 @@ const secondaryHref = series
 >
   <div class="product-detail-shell">
     <div class="product-hero">
-      <figure class="product-media">
-        <div class="product-media-frame">
-          <Image
-            source={image}
-            alt={imageAlt}
-            aspectRatio="square"
-            sizes="(max-width: 900px) 100vw, 48vw"
-            priority={true}
-          />
-        </div>
-        <figcaption>{imageHint}</figcaption>
-      </figure>
+      <ProductMedia
+        photos={[{ image, imageAlt, caption: imageHint }, ...applicationImages]}
+        label={applicationHeading}
+      />
 
       <div class="product-copy">
         {
@@ -103,12 +98,31 @@ const secondaryHref = series
           )
         }
 
+        {
+          specifications.length > 0 && (
+            <div class="spec-block">
+              <h2>{specsHeading}</h2>
+              <dl class="product-specs">
+                {specifications.map((spec) => (
+                  <div>
+                    <dt>{spec.label}</dt>
+                    <dd>{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )
+        }
         <div class="product-actions">
           <a
             class="product-cta-primary"
             href={localizedContact(primaryCta.href)}
           >
-            {primaryCta.text}
+            {
+              localizedContact(primaryCta.href) === localizedContact("/contact/")
+                ? messages.askSpecs
+                : primaryCta.text
+            }
             <Icon
               name="arrow-right"
               size="none"
@@ -130,39 +144,17 @@ const secondaryHref = series
     </div>
 
     {
-      (features.length > 0 || specifications.length > 0) && (
+      features.length > 0 && (
         <section
           class="product-details-panel"
           aria-labelledby="product-details-heading"
         >
-          <h2 id="product-details-heading">詳細資訊</h2>
-
-          <div class="product-details-grid">
-            {features.length > 0 && (
-              <div>
-                <h3>{featuresHeading}</h3>
-                <ul class="product-features">
-                  {features.map((feature) => (
-                    <li>{feature}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {specifications.length > 0 && (
-              <div>
-                <h3>{specsHeading}</h3>
-                <dl class="product-specs">
-                  {specifications.map((spec) => (
-                    <div>
-                      <dt>{spec.label}</dt>
-                      <dd>{spec.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            )}
-          </div>
+          <h2 id="product-details-heading">{featuresHeading}</h2>
+          <ul class="product-features">
+            {features.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
         </section>
       )
     }
@@ -192,49 +184,14 @@ const secondaryHref = series
       )
     }
 
-    {
-      applicationImages.length > 0 && (
-        <section
-          class="product-applications"
-          aria-labelledby="product-applications-heading"
-        >
-          <h2 id="product-applications-heading">{applicationHeading}</h2>
-          <div class="product-applications-grid">
-            {applicationImages.map((item) => (
-              <figure>
-                <div class="product-media-frame">
-                  <Image
-                    source={item.image}
-                    alt={item.imageAlt || heading}
-                    aspectRatio="landscape"
-                    sizes="(max-width: 900px) 100vw, 30vw"
-                  />
-                </div>
-                {item.caption && <figcaption>{item.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
-        </section>
-      )
-    }
-
     {note && <p class="product-note">{note}</p>}
   </div>
 </section>
 
+<RelatedProducts />
 <style>
   .product-detail {
-    background:
-      radial-gradient(
-        circle at top left,
-        color-mix(in srgb, var(--color-bg-brand) 12%, transparent),
-        transparent 42%
-      ),
-      linear-gradient(
-        180deg,
-        var(--color-bg-base) 0%,
-        color-mix(in srgb, var(--color-bg-subtle) 70%, var(--color-bg-base)) 100%
-      );
+    background: white;
     color: var(--color-text);
     padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
   }
@@ -251,57 +208,15 @@ const secondaryHref = series
     gap: clamp(1.5rem, 4vw, 3rem);
   }
 
-  .product-media,
-  .product-applications figure {
-    margin: 0;
-  }
-
-  .product-media-frame {
-    background: linear-gradient(180deg, #f7f8fa 0%, #eef1f5 100%);
-    border: 1px solid var(--color-border);
-    display: grid;
-    overflow: hidden;
-  }
-
-  .product-media .product-media-frame {
-    aspect-ratio: 1 / 1;
-    min-height: 18rem;
-  }
-
-  .product-media-frame :global(.image) {
-    margin-top: 0;
-    width: 100%;
-  }
-
-  .product-media .product-media-frame :global(.image),
-  .product-media .product-media-frame :global(.image-inner),
-  .product-media .product-media-frame :global(picture) {
-    height: 100%;
-  }
-
-  .product-media :global(img),
-  .product-applications :global(img) {
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    width: 100%;
-  }
-
-  .product-media figcaption,
-  .product-applications figcaption {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-    margin-top: 0.75rem;
-  }
-
   .product-copy {
+    min-width: 0;
     display: grid;
     gap: 1rem;
     align-content: start;
   }
 
   .product-category {
-    color: var(--color-text-brand);
+    color: var(--palette-brand, #265ca6);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     letter-spacing: 0.04em;
@@ -357,8 +272,8 @@ const secondaryHref = series
   }
 
   .product-cta-primary {
-    background: var(--color-bg-brand);
-    color: var(--color-text-on-brand, #fff);
+    background: #242628;
+    color: #fff;
   }
 
   .product-cta-primary :global(svg) {
@@ -371,35 +286,37 @@ const secondaryHref = series
     color: var(--color-text-strong);
   }
 
-  /* Alternating tone blocks to separate detail / media sections */
-  .product-details-panel,
-  .product-applications,
-  .product-video {
-    border-top: none;
-    margin-inline: calc(50% - 50vw);
-    padding-block: clamp(1.75rem, 4.5vw, 3rem);
-    padding-inline: max(1rem, calc(50vw - 36rem));
-    width: 100vw;
+  .spec-block h2 {
+    font-size: 1rem;
+    margin: 0 0 0.65rem;
   }
-
+  .spec-block {
+    border-top: 1px solid var(--palette-border, #d9e2ee);
+    padding-top: 1rem;
+  }
   .product-details-panel {
-    background: #e8e8ed;
-    border-block: 1px solid #d2d2d7;
+    background: var(--gray-1, #f4f7fb);
+    border-radius: 1rem;
+    padding: clamp(1.2rem, 3vw, 2rem);
+  }
+  .product-cta-primary,
+  .product-cta-secondary {
+    border-radius: 999px;
+  }
+  .product-cta-primary:hover {
+    background: var(--palette-brand, #265ca6);
+  }
+  .product-cta-secondary:hover {
+    border-color: var(--palette-brand, #265ca6);
   }
 
-  .product-video {
-    background: #f5f5f7;
-    border-block: 1px solid #e5e5ea;
+  .product-hero {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .product-applications {
-    background: transparent;
-    border-top: 1px solid var(--color-border);
-    margin-inline: 0;
-    padding-inline: 0;
-    width: auto;
+  .product-specs > div {
+    grid-template-columns: minmax(5.5rem, 28%) minmax(0, 1fr);
+    overflow-wrap: anywhere;
   }
-
   .product-video-embed {
     aspect-ratio: 16 / 9;
     background: #111;
@@ -409,26 +326,14 @@ const secondaryHref = series
   }
 
   .product-details-panel h2,
-  .product-applications h2,
-  .product-video h2,
-  .product-details-panel h3 {
+  .product-video h2 {
     color: var(--color-text-strong);
     margin: 0 0 1rem;
   }
 
   .product-details-panel h2,
-  .product-applications h2,
   .product-video h2 {
     font-size: clamp(1.35rem, 3vw, 1.75rem);
-  }
-
-  .product-details-panel h3 {
-    font-size: var(--font-size-lg);
-  }
-
-  .product-details-grid {
-    display: grid;
-    gap: clamp(1.5rem, 4vw, 2.5rem);
   }
 
   .product-features {
@@ -440,7 +345,7 @@ const secondaryHref = series
   }
 
   .product-features li {
-    border-left: 3px solid var(--color-bg-brand);
+    border-left: 2px solid var(--palette-brand, #265ca6);
     line-height: 1.6;
     padding-left: 0.85rem;
   }
@@ -473,11 +378,6 @@ const secondaryHref = series
     margin: 0;
   }
 
-  .product-applications-grid {
-    display: grid;
-    gap: 1rem;
-  }
-
   .product-note {
     border-left: 3px solid var(--color-border-strong);
     color: var(--color-text-muted);
@@ -490,14 +390,9 @@ const secondaryHref = series
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     }
 
-    .product-details-grid {
+    .product-features {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .product-applications-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
     .product-specs > div {
       grid-template-columns: 8rem 1fr;
       gap: 1rem;

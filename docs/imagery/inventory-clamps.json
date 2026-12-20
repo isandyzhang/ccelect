@@ -1,0 +1,62 @@
+{
+  "note": "使用 AI 去背遮罩，按實拍校正外緣及開孔，保留原照本體並微調亮度。dir 下 id.webp 為去背圖，id-original.webp 為實拍網頁版。",
+  "common": "Transparent PNG cutout for precise industrial catalog masking. Use the exact supplied photograph. Remove only the gray tabletop and its cast shadow, leaving the complete real fastener assembly in place. No new objects, no changes to hardware, perspective, finish, geometry, wear, fastener positions or original texture. No labels. Keep 8% transparent margin. ",
+  "items": [
+    {
+      "id": "ab001",
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AB001 1／2″避雷針座 NO.60A(雙頭)100平方用.JPG",
+      "dir": "src/assets/images/ccelect/products/lightning-60-61",
+      "model": "60A",
+      "prompt": "60A: keep upper and lower cylindrical ends, two hex bolts and dark central gap."
+    },
+    {
+      "id": "ab003",
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AB003 1／2″避雷針座 NO.61A(平面型)100平方用.JPG",
+      "dir": "src/assets/images/ccelect/products/lightning-60-61",
+      "model": "61A",
+      "prompt": "61A: retain both threaded stud ends below the clamp, top bronze tube and both hex bolts."
+    },
+    {
+      "id": "ab009",
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AB009 5／8″避雷針座 NO.67A(壁式) 100平方用.JPG",
+      "dir": "src/assets/images/ccelect/products/lightning-67",
+      "model": "67A",
+      "prompt": "67A: keep both recessed mounting holes open, front tube and twin hex bolts."
+    },
+    {
+      "id": "ab010",
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AB010 1／2″避雷針座 NO.67B(壁式) 100平方用.JPG",
+      "dir": "src/assets/images/ccelect/products/lightning-67",
+      "model": "67B",
+      "prompt": "67B: retain both open bolt holes and bronze barrel, top plate and both bolts."
+    },
+    {
+      "id": "ac013",
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AC013 T型螺絲固定式連接器 NO.304A 60平方用.JPG",
+      "dir": "src/assets/images/ccelect/products/lightning-304",
+      "model": "304A",
+      "prompt": "304A: preserve both recessed screw locations and sideways branch, no cable."
+    },
+    {
+      "id": "ac014",
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AC014 T型螺絲固定式連接器 NO.304B 100平方用.JPG",
+      "dir": "src/assets/images/ccelect/products/lightning-304",
+      "model": "304B",
+      "prompt": "304B: preserve angled branch with visible bore and both screws."
+    },
+    {
+      "id": "be005",
+      "source": "assets/source/ccelect/inventory/b-接地棒材料與組件/BE005 GBS-250型鋼板面用接地線固定夾 2.JPG",
+      "dir": "src/assets/images/ccelect/products/gbs",
+      "model": "GBS-250",
+      "prompt": "GBS: retain left rolled edge, top hex bolt, lower threads and dark channels."
+    },
+    {
+      "id": "be008",
+      "source": "assets/source/ccelect/inventory/b-接地棒材料與組件/BE008 GCS型接地線固定夾(鍍錫).JPG",
+      "dir": "src/assets/images/ccelect/products/gcs",
+      "model": "GCS",
+      "prompt": "GCS: keep folded sides, washer, top bolt and threaded end underneath."
+    }
+  ]
+}

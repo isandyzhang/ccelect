@@ -159,15 +159,15 @@ pageSections:
             secondaryText: 查看全部工具
           - title: 鏈條模夾
             description: 鏈條模夾，型號包含 Chain CL-3CH、CL-3CV。
-            image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
-            imageAlt: 鏈條模夾
+            image: /src/assets/images/ccelect/accessories/clamp-chain/cutout.png
+            imageAlt: 鏈條模夾（AI 產品示意圖）
             href: /products/welding-tools/clamp-chain/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
           - title: 模夾 ML-3
             description: ML-3 模夾，供熔模固定使用。
-            image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
-            imageAlt: 模夾 ML-3
+            image: /src/assets/images/ccelect/accessories/clamp-ml3/cutout.png
+            imageAlt: 模夾 ML-3（AI 產品示意圖）
             href: /products/welding-tools/clamp-ml3/
             secondaryHref: /products/welding-tools/
             secondaryText: 查看全部工具
@@ -190,12 +190,12 @@ pageSections:
             description: 埋入型接地板，舊型錄包含 AG201-100、AG401-100、AG401-250。
             image: /src/assets/images/ccelect/products/ground-plate/cutout.png
             imageAlt: 埋入型接地板 AG201-100、AG401-100、AG401-250 (AI product illustration)
-            href: /products/grounding-components/#ground-plate
+            href: /products/grounding-components/ground-plate/
           - title: 接地端子板
             description: KS、KZ 接地端子板系列，供工程接地引接使用。
             image: /src/assets/images/ccelect/products/terminal-plate/cutout.png
             imageAlt: 接地端子板 KS、KZ (AI product illustration)
-            href: /products/grounding-components/#terminal-plate
+            href: /products/grounding-components/terminal-plate/
       - id: grounding-materials
         title: 一般接地用材料
         lineupHeading: 接地所需，一應俱全。
@@ -227,52 +227,64 @@ pageSections:
             description: 適用於不同土壤條件與接地電阻需求，可依施工環境選用。
             image: /src/assets/images/ccelect/products/iea/cutout.png
             imageAlt: 離子式接地棒 IEA（AI 產品示意圖）
-            href: /products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /products/grounding-materials/iea/
           - title: 銅包鋼接地棒 G
             description: 銅包鋼接地棒，可依土壤條件與接地電阻需求選用。
             image: /src/assets/images/ccelect/products/ground-rod-g/cutout.png
             imageAlt: 銅包鋼接地棒 G 系列（AI 產品示意圖）
-            href: /products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /products/grounding-materials/ground-rod-g/
           - title: 鋼芯鍍銅接地棒 B／NE
             description: 鋼芯鍍銅接地棒，適用於不同土壤條件與接地電阻需求。
             image: /src/assets/images/ccelect/products/ground-rod-bne/cutout.png
             imageAlt: 鋼芯鍍銅接地棒 B、NE 系列（AI 產品示意圖）
-            href: /products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /products/grounding-materials/ground-rod-bne/
           - title: 接地銅排
             description: 高導電性銅排，適用於接地匯流、配電盤與設備等電位連接。
             image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
             imageAlt: 接地銅排 C1020BB、C1100BB（AI 產品示意圖）
-            href: /products/grounding-materials/#copper-busbars
+            filter: copper-busbars
+            href: /products/grounding-materials/copper-busbar/
           - title: C 型壓接頭
             description: 用於銅導體分歧與接續，依導體尺寸選擇對應規格並搭配專用壓接工具。
-            image: /src/assets/images/ccelect/products/c-connector/cutout.png
-            imageAlt: C 型壓接頭（AI 產品示意圖）
-            href: /products/grounding-materials/#compression-connectors
+            image: /src/assets/images/ccelect/products/c-connector/bh007.webp
+            imageAlt: C 型壓接頭 BH007 — 實品去背照
+            filter: compression-connectors
+            href: /products/grounding-materials/c-connector/
           - title: 壓接端子
             description: 依導體尺寸選擇對應規格，並搭配專用壓接工具使用。
             image: /src/assets/images/ccelect/products/compression-terminal/cutout.png
             imageAlt: 壓接端子（AI 產品示意圖）
-            href: /products/grounding-materials/#compression-connectors
+            filter: compression-connectors
+            href: /products/grounding-materials/compression-terminal/
           - title: 接地線固定夾 GBS
             description: 提供接地導體定位與固定，適用於牆面、結構體及各類接地工程配置。
-            image: /src/assets/images/ccelect/products/gbs/cutout.png
-            imageAlt: 接地線固定夾 GBS（AI 產品示意圖）
-            href: /products/grounding-materials/#grounding-clamps
+            image: /src/assets/images/ccelect/products/gbs/be005-studio.webp
+            imageAlt: 接地線固定夾 GBS-250 BE005 — AI 示意圖
+            imageLabel: GBS-250 · AI 示意圖
+            filter: grounding-clamps
+            href: /products/grounding-materials/gbs/
           - title: 接地線固定夾 GCS
             description: 提供接地導體定位與固定，適用於牆面、結構體及各類接地工程配置。
-            image: /src/assets/images/ccelect/products/gcs/cutout.png
-            imageAlt: 接地線固定夾 GCS（AI 產品示意圖）
-            href: /products/grounding-materials/#grounding-clamps
+            image: /src/assets/images/ccelect/products/gcs/be008-studio.webp
+            imageAlt: 接地線固定夾 GCS BE008 — AI 示意圖
+            imageLabel: GCS · AI 示意圖
+            filter: grounding-clamps
+            href: /products/grounding-materials/gcs/
           - title: 止水板
             description: 接地工程所需的止水材料，可依現場條件搭配主要接地系統使用。
-            image: /src/assets/images/ccelect/products/sealing-plate/cutout.png
-            imageAlt: 止水板（AI 產品示意圖）
-            href: /products/grounding-materials/#accessories
+            image: /src/assets/images/ccelect/products/sealing-plate/bg003.webp
+            imageAlt: 止水板 BG003 — 實品去背照
+            filter: accessories
+            href: /products/grounding-materials/sealing-plate/
           - title: 土壤改良劑
             description: 接地工程所需的土壤改善材料，可依現場條件搭配主要接地系統使用。 圖為袋裝材料示意，非實際包裝。
             image: /src/assets/images/ccelect/products/bentonite/cutout.png
             imageAlt: 土壤改良劑 Bentonite（AI 產品示意圖）
-            href: /products/grounding-materials/#accessories
+            filter: accessories
+            href: /products/grounding-materials/bentonite/
       - id: lightning-protection
         title: 避雷組件
         lineupHeading: 穩固連接，串起避雷防線。
@@ -297,51 +309,54 @@ pageSections:
             href: /products/lightning-protection/#multi-clamps
         items:
           - title: "T 型導線接續夾 304A／304B"
-            image: /src/assets/images/ccelect/products/lightning-304/cutout.png
-            imageAlt: "Pressure T-Type Cable Splicer 304A／304B (AI product illustration)"
-            href: /products/lightning-protection/#cable-splicers
+            image: /src/assets/images/ccelect/products/lightning-304/ac013-studio.webp
+            imageAlt: T 型導線接續夾 304A AC013 — AI 示意圖
+            imageLabel: 304A · AI 示意圖
+            href: /products/lightning-protection/cable-splicers/
             secondaryHref: /products/lightning-protection/
             secondaryText: "查看全部避雷組件"
           - title: "十字導線夾 119"
-            image: /src/assets/images/ccelect/products/lightning-119/cutout.png
-            imageAlt: "Bronze Cross Run Clamp 119 (AI product illustration)"
-            href: /products/lightning-protection/#cross-run-clamp
+            image: /src/assets/images/ccelect/products/lightning-119/ac007.webp
+            imageAlt: 十字導線夾 119 AC007 — 實品去背照
+            href: /products/lightning-protection/cross-run-clamp/
             secondaryHref: /products/lightning-protection/
             secondaryText: "查看全部避雷組件"
           - title: "平行導線平面基座 62"
             image: /src/assets/images/ccelect/products/lightning-62/cutout.png
             imageAlt: "Parallel Wire Flat Surface Point Base 62 (AI product illustration)"
-            href: /products/lightning-protection/#point-base
+            href: /products/lightning-protection/point-base/
             secondaryHref: /products/lightning-protection/
             secondaryText: "查看全部避雷組件"
           - title: "可調式接閃桿轉接頭 63A"
             image: /src/assets/images/ccelect/products/lightning-63a/cutout.png
             imageAlt: "Bronze Adjustable Point Adapter 63A (AI product illustration)"
-            href: /products/lightning-protection/#point-adapter
+            href: /products/lightning-protection/point-adapter/
             secondaryHref: /products/lightning-protection/
             secondaryText: "查看全部避雷組件"
           - title: "平面接閃桿基座 60A／60B、61A／61B"
-            image: /src/assets/images/ccelect/products/lightning-60-61/cutout.png
-            imageAlt: "Flat Surface Point Base 60A／60B、61A／61B (AI product illustration)"
-            href: /products/lightning-protection/#flat-surface-base
+            image: /src/assets/images/ccelect/products/lightning-60-61/ab001-studio.webp
+            imageAlt: 平面接閃桿基座 60A AB001 — AI 示意圖
+            imageLabel: 60A · AI 示意圖
+            href: /products/lightning-protection/flat-surface-base/
             secondaryHref: /products/lightning-protection/
             secondaryText: "查看全部避雷組件"
           - title: "接閃桿支撐座 67A／67B"
-            image: /src/assets/images/ccelect/products/lightning-67/cutout.png
-            imageAlt: "Terminal Support 67A／67B (AI product illustration)"
-            href: /products/lightning-protection/#terminal-support
+            image: /src/assets/images/ccelect/products/lightning-67/ab009-studio.webp
+            imageAlt: 接閃桿支撐座 67A AB009 — AI 示意圖
+            imageLabel: 67A · AI 示意圖
+            href: /products/lightning-protection/terminal-support/
             secondaryHref: /products/lightning-protection/
             secondaryText: "查看全部避雷組件"
           - title: "大型多用途固定夾 297"
             image: /src/assets/images/ccelect/products/lightning-297/cutout.png
             imageAlt: "Bronze Large Multi Purpose Clamp 297 (AI product illustration)"
-            href: /products/lightning-protection/#multi-clamps
+            href: /products/lightning-protection/multi-clamps/
             secondaryHref: /products/lightning-protection/
             secondaryText: "查看全部避雷組件"
           - title: "平面固定夾 298A"
             image: /src/assets/images/ccelect/products/lightning-298a/cutout.png
             imageAlt: "Clamp to Flat Surface 298A (AI product illustration)"
-            href: /products/lightning-protection/#flat-surface-clamp
+            href: /products/lightning-protection/flat-surface-clamp/
             secondaryHref: /products/lightning-protection/
             secondaryText: "查看全部避雷組件"
     helpHeading: 需要協助選型嗎？

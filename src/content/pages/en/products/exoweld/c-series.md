@@ -46,7 +46,7 @@ pageSections:
       - id: cshea
         category: Exoweld / C series
         title: CSHEA
-        description: CSHEA is an Exoweld C series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: CSHEA is an Exoweld C series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/cshea/diagram.svg
         imageAlt: CSHEA connection diagram
         specifications:
@@ -55,7 +55,7 @@ pageSections:
       - id: cshta
         category: Exoweld / C series
         title: CSHTA
-        description: CSHTA is an Exoweld C series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: CSHTA is an Exoweld C series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/cshta/diagram.svg
         imageAlt: CSHTA connection diagram
         specifications:
@@ -64,7 +64,7 @@ pageSections:
       - id: csves
         category: Exoweld / C series
         title: CSVES
-        description: CSVES is an Exoweld C series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: CSVES is an Exoweld C series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/csves/diagram.svg
         imageAlt: CSVES connection diagram
         specifications:
@@ -73,7 +73,7 @@ pageSections:
       - id: cwl
         category: Exoweld / C series
         title: CWL
-        description: CWL is an Exoweld C series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: CWL is an Exoweld C series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/cwl/diagram.svg
         imageAlt: CWL connection diagram
         specifications:
@@ -82,7 +82,7 @@ pageSections:
       - id: cwe
         category: Exoweld / C series
         title: CWE
-        description: CWE is an Exoweld C series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: CWE is an Exoweld C series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/cwe/diagram.svg
         imageAlt: CWE connection diagram
         specifications:

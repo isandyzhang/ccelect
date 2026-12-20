@@ -1,5 +1,8 @@
 ---
 import Page from "@layouts/Page.astro";
+import ProductDetail from "../components/page-sections/products/product-detail/ProductDetail.astro";
+import { experienceText } from "@i18n/experience";
+import { localizedHref } from "@i18n/config";
 import WeldingToolDetail from "../components/page-sections/products/product-catalog/WeldingToolDetail.astro";
 import {
   defaultLocale,
@@ -11,14 +14,19 @@ import {
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { isPublished } from "../utils/published";
 import { isProductAllListingKey } from "../utils/productVisibility";
-import { weldingToolItems, weldingToolsKey, type WeldingToolItem } from "../utils/weldingTools";
+import {
+  catalogProducts,
+  catalogPageKeys,
+  weldingToolsKey,
+  type CatalogProduct,
+} from "../utils/catalogProducts";
 
 export interface Props {
   page: CollectionEntry<"pages">;
   locale: Locale;
   pageKey: string;
   showAllProducts?: boolean;
-  tool?: WeldingToolItem;
+  product?: CatalogProduct;
 }
 
 export async function getStaticPaths() {
@@ -44,12 +52,13 @@ export async function getStaticPaths() {
         },
       ];
 
-      if (pageKey === weldingToolsKey) {
-        for (const tool of weldingToolItems(page.data.pageSections)) {
-          const toolKey = `${weldingToolsKey}/${tool.id}`;
+      if (catalogPageKeys.has(pageKey)) {
+        for (const product of catalogProducts(page.data.pageSections)) {
+          const productKey = `${pageKey}/${product.id}`;
+
           paths.push({
-            params: { slug: pageSlugParam(locale, toolKey) },
-            props: { page, locale, pageKey: toolKey, tool },
+            params: { slug: pageSlugParam(locale, productKey) },
+            props: { page, locale, pageKey: productKey, product },
           });
         }
       }
@@ -57,6 +66,7 @@ export async function getStaticPaths() {
       // Demo twin: same content, unfiltered product listings at `/all/`.
       if (isProductAllListingKey(pageKey)) {
         const allRest = `${rest}/all`;
+
         paths.push({
           params: { slug: pageSlugParam(locale, allRest) },
           props: {
@@ -72,11 +82,19 @@ export async function getStaticPaths() {
     });
 }
 
-const { page, locale = defaultLocale, pageKey = "", showAllProducts = false, tool } = Astro.props;
-const rendered = tool ? undefined : await render(page);
+const {
+  page,
+  locale = defaultLocale,
+  pageKey = "",
+  showAllProducts = false,
+  product,
+} = Astro.props;
+const copy = experienceText[locale];
+const photos = product?.images?.filter((photo) => photo.image !== product.image) ?? [];
+const rendered = product ? undefined : await render(page);
 const Content = rendered?.Content;
-const frontmatter = tool
-  ? { title: tool.title, description: tool.description }
+const frontmatter = product
+  ? { title: product.title, description: product.description }
   : showAllProducts
     ? { ...page.data, noindex: true }
     : page.data;
@@ -91,10 +109,36 @@ const frontmatter = tool
   noindex={showAllProducts || Boolean(page.data.noindex)}
 >
   {
-    tool ? (
+    product && pageKey.startsWith(`${weldingToolsKey}/`) ? (
       <WeldingToolDetail
-        item={tool}
+        item={product}
         locale={locale}
+      />
+    ) : product ? (
+      <ProductDetail
+        category={product.category || page.data.title}
+        heading={product.title}
+        summary={product.description}
+        image={product.image}
+        imageAlt={product.imageAlt || product.title}
+        imageHint={
+          product.images?.find((photo) => photo.image === product.image)?.imageLabel ||
+          product.imageAlt
+        }
+        applicationImages={photos.map((photo) => ({
+          ...photo,
+          caption: photo.imageLabel || photo.imageAlt,
+        }))}
+        specifications={
+          product.specifications?.length
+            ? [{ label: copy.details, value: product.specifications.join(" · ") }]
+            : []
+        }
+        secondaryCta={{
+          text: copy.products,
+          href: `${localizedHref(locale, "products")}#${pageKey.split("/")[1]}`,
+        }}
+        note={product.note}
       />
     ) : (
       Content && <Content />

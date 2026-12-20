@@ -72,7 +72,7 @@ pageSections:
       - id: we
         category: Exoweld ／ W シリーズ
         title: WE
-        description: WE 銅導体接点型番（Demo）。溶模と導体仕様は営業へご確認ください。
+        description: WE は銅導体を直線状につなぐ接続形式です。
         image: /src/assets/images/ccelect/products/we/cutout.png
         imageAlt: WE ストレート図
         specifications:
@@ -81,7 +81,7 @@ pageSections:
       - id: wt
         category: Exoweld ／ W シリーズ
         title: WT
-        description: WT 銅導体接点型番（Demo）。溶模と導体仕様は営業へご確認ください。
+        description: WT は主導体から直角に分岐する T 字接続です。
         image: /src/assets/images/ccelect/products/wt/cutout.png
         imageAlt: WT T 接続図
         specifications:
@@ -90,7 +90,7 @@ pageSections:
       - id: wx
         category: Exoweld ／ W シリーズ
         title: WX
-        description: WX 銅導体接点型番（Demo）。溶模と導体仕様は営業へご確認ください。
+        description: WX は接地網で交差する銅導体をつなぐ十字接続です。
         image: /src/assets/images/ccelect/products/wx/cutout.png
         imageAlt: WX クロス図
         specifications:
@@ -99,7 +99,7 @@ pageSections:
       - id: wp
         category: Exoweld ／ W シリーズ
         title: WP
-        description: WP 銅導体接点型番（Demo）。溶模と導体仕様は営業へご確認ください。
+        description: WP は並行する銅導体を重ねて接続する形式です。
         image: /src/assets/images/ccelect/products/wp/cutout.png
         imageAlt: WP 平行図
         specifications:
@@ -108,7 +108,7 @@ pageSections:
       - id: wl
         category: Exoweld ／ W シリーズ
         title: WL
-        description: WL 銅導体接点型番（Demo）。溶模と導体仕様は営業へご確認ください。
+        description: WL は銅導体を直角に曲がる位置でつなぐ L 字接続です。
         image: /src/assets/images/ccelect/products/wl/cutout.png
         imageAlt: WL L 接続図
         specifications:
@@ -117,7 +117,7 @@ pageSections:
       - id: wxl
         category: Exoweld ／ W シリーズ
         title: WXL
-        description: WXL 銅導体接点型番（Demo）。溶模と導体仕様は営業へご確認ください。
+        description: WXL は高さの異なる銅導体をつなぐ立体交差接続です。
         image: /src/assets/images/ccelect/products/wxl/cutout.png
         imageAlt: WXL クロス図
         specifications:

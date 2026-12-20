@@ -124,7 +124,7 @@ pageSections:
       - _component: building-blocks/core-elements/button
         text: Learn about us
         hideText: false
-        link: /en/about/
+        link: /en/about/#certifications
         iconName: arrow-right
         iconPosition: after
         variant: primary

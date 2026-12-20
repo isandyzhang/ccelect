@@ -101,6 +101,7 @@ const sections = frontmatter?.pageSections ?? [];
   <main
     transition:name="page-main"
     transition:animate={fade({ duration: "0.2s" })}
+    data-home-page={locale === defaultLocale && Astro.url.pathname === "/" ? "" : undefined}
     data-pagefind-filter={disablePagefind
       ? undefined
       : `Type:${type === "article" ? "Article" : "Page"}`}

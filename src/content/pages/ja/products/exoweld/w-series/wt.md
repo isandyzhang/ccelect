@@ -2,15 +2,14 @@
 _schema: default
 permalink: null
 title: WT
-description: WT は W シリーズの銅導体熱熔接接点で、導体どうしの接続に適します。
+description: WT は主導体から直角に分岐する T 字接続です。
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld ／ W シリーズ
     heading: WT
-    summary: WT は W シリーズの銅導体熱熔接接点で、導体どうしの接続に適します。
+    summary: WT は主導体から直角に分岐する T 字接続です。
     description:
       - WT は W シリーズ銅導体接点形式で、線径と接点条件に応じた溶模・溶接剤と組み合わせます。
-      - 本ページは製品詳細テンプレートの Demo です。正式仕様、型番、溶接剤量は営業確認資料に従ってください。
       - 施工前に導体清掃、溶模乾燥、安全対策を確認し、手順書どおり点火と冷却を行ってください。
     image: /src/assets/images/ccelect/products/wt/cutout.png
     imageAlt: WT 熔接完了後の銅導体接点
@@ -40,8 +39,6 @@ pageSections:
         value: WT
       - label: 接点区分
         value: 銅導体接点
-      - label: 状態
-        value: Demo
     applicationHeading: 施工例
     applicationImages:
       - image: /src/assets/images/ccelect/products/wt/photo-mold-open.jpg
@@ -62,5 +59,5 @@ pageSections:
       - image: /src/assets/images/ccelect/products/wt/photo-hero.jpg
         imageAlt: WT 熔接完了後の銅導体接点
         caption: 熔接完了後の銅導体接点
-    note: Exoweld W シリーズ製品詳細の Demo です。正式仕様は営業確認に従ってください。
+    note: お問い合わせの際は接続型番、各導体の断面積、数量をお知らせください。適合する金型と溶接剤の使用量をご案内します。
 ---

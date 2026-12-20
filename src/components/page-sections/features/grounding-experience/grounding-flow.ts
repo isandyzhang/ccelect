@@ -425,9 +425,13 @@ class GroundingFlow extends HTMLElement {
 
   connectedCallback() {
     this.cleanup?.();
-    const structuresImage = this.querySelector<HTMLImageElement>("img.scene-structures")!;
-    const poweredImage = this.querySelector<HTMLImageElement>("img.scene-powered")!;
-    const copperImage = this.querySelector<HTMLImageElement>("img.scene-copper")!;
+    const asset = document.documentElement.getAttribute("data-home-theme") === "light" ? "light" : "dark";
+    const sceneImage = (name: string) =>
+      this.querySelector<HTMLImageElement>(`img[data-scene="${name}"][data-home-asset="${asset}"]`) ??
+      this.querySelector<HTMLImageElement>(`img.scene-${name}`)!;
+    const structuresImage = sceneImage("structures");
+    const poweredImage = sceneImage("powered");
+    const copperImage = sceneImage("copper");
     const canvas = this.querySelector<HTMLCanvasElement>(".copper-canvas")!;
     const button = this.querySelector<HTMLButtonElement>(".playback")!;
     const section = this.closest<HTMLElement>("section.grounding-experience")!;
@@ -605,6 +609,14 @@ class GroundingFlow extends HTMLElement {
     window.addEventListener("scroll", onScroll, { passive: true, signal });
     window.addEventListener("resize", onScroll, { passive: true, signal });
     reducedMotion.addEventListener("change", measure, { signal });
+    window.addEventListener(
+      "ccelect:home-theme",
+      () => {
+        this.cleanup?.();
+        this.connectedCallback();
+      },
+      { signal }
+    );
     void armMedia();
     observer.observe(track);
     measure();

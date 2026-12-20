@@ -25,7 +25,6 @@ const translations = {
     failed: "無法自動複製，請選取型號文字複製。",
     diagram: `${product} 導體 A、B 位置示意圖`,
     download: "下載全部組合 CSV",
-    downloadNote: "資料來源：《140828-修正W-G-S-R系列完整版》WE，公制 mm²。",
   },
   en: {
     title: "Mold type selector",
@@ -42,7 +41,6 @@ const translations = {
     failed: "Unable to copy automatically. Select and copy the mold type text.",
     diagram: `${product} conductor A and B diagram`,
     download: "Download all combinations CSV",
-    downloadNote: "Source: 140828 revised W–G–S–R catalog, WE (mm²).",
   },
   ja: {
     title: "モールド型番選択",
@@ -58,7 +56,6 @@ const translations = {
     failed: "自動コピーできません。型番のテキストを選択してコピーしてください。",
     diagram: `${product} 導体 A・B の位置図`,
     download: "全組み合わせ CSV をダウンロード",
-    downloadNote: "出典：140828 改訂 W・G・S・R カタログ、WE（mm²）。",
   },
 };
 const text = translations[locale];
@@ -160,7 +157,6 @@ const sizes = config
             >
               {text.download}
             </a>
-            <p>{text.downloadNote}</p>
           </div>
         </div>
       </div>
@@ -227,7 +223,7 @@ const sizes = config
 <style>
   .mold-selector {
     scroll-margin-top: 6rem;
-    background: var(--color-bg-surface);
+    background: var(--gray-1, #f4f7fb);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: clamp(1.25rem, 3vw, 2rem);
@@ -264,12 +260,6 @@ const sizes = config
   .mold-selector-controls {
     min-width: 0;
   }
-  .mold-selector-download p {
-    color: var(--color-text-muted);
-    font-size: 0.875rem;
-    line-height: 1.6;
-    margin: 0.75rem 0 1.25rem;
-  }
   .mold-selector-download {
     margin-top: 1.25rem;
   }
@@ -286,9 +276,6 @@ const sizes = config
   }
   .mold-selector-download a:hover {
     background: color-mix(in srgb, var(--color-bg-brand) 6%, var(--color-bg-surface));
-  }
-  .mold-selector-download p {
-    margin-bottom: 0;
   }
   .mold-selector-fields {
     display: grid;

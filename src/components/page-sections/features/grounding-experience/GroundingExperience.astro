@@ -3,6 +3,9 @@ import { Picture } from "astro:assets";
 import sceneStructures from "@assets/images/ccelect/grounding/scene-structures.jpg";
 import scenePowered from "@assets/images/ccelect/grounding/scene-powered.jpg";
 import sceneCopper from "@assets/images/ccelect/grounding/scene-copper.jpg";
+import sceneStructuresLight from "@assets/images/ccelect/grounding/scene-structures-light.jpg";
+import scenePoweredLight from "@assets/images/ccelect/grounding/scene-powered-light.jpg";
+import sceneCopperLight from "@assets/images/ccelect/grounding/scene-copper-light.jpg";
 import weJoint from "@assets/images/ccelect/products/we/cutout.png";
 import wtJoint from "@assets/images/ccelect/products/wt/cutout.png";
 import wxJoint from "@assets/images/ccelect/products/wx/cutout.png";
@@ -82,6 +85,24 @@ const annotations = [
               loading="eager"
               fetchpriority="low"
               decoding="async"
+              data-home-asset="dark"
+              data-scene="structures"
+            />
+            <Picture
+              class="scene-structures"
+              src={sceneStructuresLight}
+              alt=""
+              widths={sceneWidths}
+              sizes={sceneSizes}
+              formats={["webp"]}
+              width={1280}
+              height={720}
+              loading="eager"
+              fetchpriority="low"
+              decoding="async"
+              aria-hidden="true"
+              data-home-asset="light"
+              data-scene="structures"
             />
             <Picture
               class="scene-powered"
@@ -96,6 +117,24 @@ const annotations = [
               fetchpriority="low"
               decoding="async"
               aria-hidden="true"
+              data-home-asset="dark"
+              data-scene="powered"
+            />
+            <Picture
+              class="scene-powered"
+              src={scenePoweredLight}
+              alt=""
+              widths={sceneWidths}
+              sizes={sceneSizes}
+              formats={["webp"]}
+              width={1280}
+              height={720}
+              loading="eager"
+              fetchpriority="low"
+              decoding="async"
+              aria-hidden="true"
+              data-home-asset="light"
+              data-scene="powered"
             />
             <Picture
               class="scene-copper"
@@ -110,6 +149,24 @@ const annotations = [
               fetchpriority="low"
               decoding="async"
               aria-hidden="true"
+              data-home-asset="dark"
+              data-scene="copper"
+            />
+            <Picture
+              class="scene-copper"
+              src={sceneCopperLight}
+              alt=""
+              widths={[1280]}
+              sizes={sceneSizes}
+              formats={["webp"]}
+              width={1280}
+              height={720}
+              loading="eager"
+              fetchpriority="low"
+              decoding="async"
+              aria-hidden="true"
+              data-home-asset="light"
+              data-scene="copper"
             />
             <canvas
               class="copper-canvas"
@@ -544,10 +601,11 @@ const annotations = [
     align-items: center;
     gap: 0.65rem;
     padding: 0.45rem 0.75rem;
-    border: 1px solid rgb(255 255 255 / 21%);
+    border: 1px solid rgb(255 255 255 / 18%);
     border-radius: 0.4rem;
     color: #faf8f5;
-    background: rgb(20 21 22 / 95%);
+    background: rgb(42 44 48 / 62%);
+    backdrop-filter: blur(10px);
     text-decoration: none;
   }
   .anno-photo {
@@ -803,6 +861,104 @@ const annotations = [
     }
     .anno-beacon::after {
       animation: none;
+    }
+  }
+
+  html:not([data-home-theme="light"]) .grounding-stage > picture:has(img[data-home-asset="light"]),
+  html[data-home-theme="light"] .grounding-stage > picture:has(img[data-home-asset="dark"]) {
+    display: none;
+  }
+
+  html[data-home-theme="light"] .grounding-experience {
+    background: #fff;
+    color: #172234;
+  }
+
+  html[data-home-theme="light"] .grounding-heading {
+    background: linear-gradient(
+      90deg,
+      #fff 0%,
+      rgb(255 255 255 / 0.94) 45%,
+      rgb(255 255 255 / 0.42) 78%,
+      transparent 100%
+    );
+  }
+
+  html[data-home-theme="light"] .grounding-eyebrow {
+    color: #265ca6;
+  }
+
+  html[data-home-theme="light"] .grounding-heading h2 {
+    color: #172234;
+  }
+
+  html[data-home-theme="light"] .grounding-subtext {
+    color: #5e6878;
+  }
+
+  html[data-home-theme="light"] .scene-fade {
+    background: linear-gradient(to top, #fff, transparent 13%);
+  }
+
+  html[data-home-theme="light"] .scene-copper {
+    filter: grayscale(var(--copper-gray));
+  }
+
+  html[data-home-theme="light"] .anno-code {
+    background: #fff;
+    color: #172234;
+    border-color: rgb(38 92 166 / 35%);
+  }
+
+  html[data-home-theme="light"] .anno-hotspot[data-active] .anno-code {
+    color: #171009;
+    background: #ffcd81;
+  }
+
+  html[data-home-theme="light"] .anno-label {
+    border-color: rgb(255 255 255 / 22%);
+    color: #f4f1ec;
+    background: rgb(42 44 48 / 62%);
+    backdrop-filter: blur(10px);
+  }
+
+  html[data-home-theme="light"] .anno-model,
+  html[data-home-theme="light"] .anno-action {
+    color: #d5b58b;
+  }
+
+  html[data-home-theme="light"] .anno-label:is(:hover, :focus-visible, [data-active]) {
+    border-color: #d99558;
+  }
+
+  html[data-home-theme="light"] .playback {
+    border-color: #d9e2ee;
+    color: #172234;
+    background: rgb(255 255 255 / 92%);
+  }
+
+  html[data-home-theme="light"] .playback:hover {
+    color: #265ca6;
+  }
+
+  @media (width < 768px) {
+    html[data-home-theme="light"] .grounding-heading {
+      background: linear-gradient(
+        0deg,
+        #fff 0%,
+        rgb(255 255 255 / 0.94) 48%,
+        rgb(255 255 255 / 0.45) 78%,
+        transparent 100%
+      );
+    }
+
+    html[data-home-theme="light"] .anno-number {
+      color: #172234;
+      background: #fff;
+    }
+
+    html[data-home-theme="light"] .anno-labels {
+      scrollbar-color: #265ca6 #e8edf4;
     }
   }
 </style>

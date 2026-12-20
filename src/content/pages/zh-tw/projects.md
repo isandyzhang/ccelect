@@ -10,212 +10,93 @@ keywords:
   - 捷運接地
   - 接地測量
 pageSections:
-  - _component: page-sections/heroes/hero-center
-    eyebrowIcon:
-      _component: building-blocks/core-elements/icon
-      name: building-office
-      size: 2xl
-      color: brand
-      background: true
-    eyebrowText: 工程實績
+  - _component: page-sections/features/project-portfolio
     heading: 工程實績
-    headingSize: 3xl
-    subtext: 集集電工業接地、避雷材料供應與現場工程紀錄。
-    buttonSections: []
-    image: {}
-    icons: []
-    backgroundDecoration: false
-    sectionHeight: default
-    maxContentWidth: lg
-    colorScheme: inherit
-    backgroundColor: highlight-grid
-    contentBackground: true
-    verticalOffset:
-      size: nav-height
-      direction: back
-    rounded: false
-    paddingVertical: md
-  - _component: page-sections/features/feature-grid
-    id: thsrc
-    eyebrowIcon: {}
-    eyebrowText: 2000–2006
-    heading: 台灣高鐵工程-避雷及接地
-    subtext: |-
-      自2000-2006共提供台灣高鐵THSRC 接地避雷材料80%以及各項教育訓練和現場測量工作
-
-      The Major Supplier of the grounding material and lightning protection material ( Tai-Nan, Cha-Yee, Wu-Jih , Tso-Ying ,Liu-Ga, Station, Yan-Chao main workshop, Tso-Ying depot) , Earth resistivity measuring and calculation of earthing system. (2001 –2006)
-    featureGrid:
-      features:
-        - _component: page-sections/features/feature-grid/feature-item
-          title: 台灣高鐵工程現場紀錄
-          description: ''
-          image:
-            source: /src/assets/images/ccelect/projects/site-installation-1.jpg
-            alt: 台灣高鐵接地與避雷工程現場紀錄
-            rounded: true
-        - _component: page-sections/features/feature-grid/feature-item
-          title: 工程實績-高鐵接地工程
-          description: ''
-          image:
-            source: /src/assets/images/ccelect/projects/site-installation-2.jpg
-            alt: 工程實績-高鐵接地工程
-            rounded: true
-      gridMaxWidth: xl
-    maxContentWidth: xl
-    paddingVertical: 4xl
-    colorScheme: light
-    backgroundColor: base
-    contentBackground: false
-    rounded: false
-  - _component: page-sections/features/feature-grid
-    id: metro
-    eyebrowIcon: {}
-    eyebrowText: 軌道工程
-    heading: 捷運以及機場捷運線
-    subtext: 提供 捷運 木柵,淡水,新店,板橋,南港,土城,中和,內湖,新蘆,信義,以及桃園機場線之熔接需求
-    featureGrid:
-      features:
-        - _component: page-sections/features/feature-grid/feature-item
-          title: 淡水線道渣段洩漏電流回收
-          description: ''
-          image:
-            source: /src/assets/images/ccelect/projects/site-installation-3.jpg
+    intro: 從軌道交通到科技廠房，集集電工業提供接地與避雷材料、現場測量及熔接服務。
+    projects:
+      - id: thsrc
+        label: 台灣高鐵
+        title: 台灣高鐵工程
+        image: /src/assets/images/ccelect/projects/hsr-editorial.webp
+        alt: 鋼筋基礎與預埋管線施工示意
+        summary: 2000 至 2006 年間，集集電工業供應台灣高鐵約 80% 的接地與避雷材料，並提供教育訓練及現場測量服務。
+        records:
+          - name: 車站
+            detail: 台南、嘉義、烏日、左營、六家
+          - name: 機廠與基地
+            detail: 燕巢總機廠、左營基地
+          - name: 測量與計算
+            detail: 土壤電阻率測量、接地系統計算
+        archive:
+          - source: /src/assets/images/ccelect/projects/site-installation-1.jpg
+            alt: 台灣高鐵接地與避雷工程
+          - source: /src/assets/images/ccelect/projects/site-installation-2.jpg
+            alt: 高鐵接地工程
+      - id: metro
+        label: 捷運
+        title: 捷運與機場捷運工程
+        image: /src/assets/images/ccelect/projects/metro-editorial.webp
+        alt: 工作人員在道碴旁進行銅線熔接示意
+        summary: 為台北捷運多條路線及桃園機場捷運提供熔接服務。
+        records:
+          - name: 台北捷運
+            detail: 木柵、淡水、新店、板橋、南港、土城、中和、內湖、新蘆、信義線
+          - name: 機場捷運
+            detail: 桃園機場線
+        archive:
+          - source: /src/assets/images/ccelect/projects/site-installation-3.jpg
             alt: 淡水線道渣段洩漏電流回收
-            rounded: true
-        - _component: page-sections/features/feature-grid/feature-item
-          title: 土城動力線
-          description: ''
-          image:
-            source: /src/assets/images/ccelect/projects/site-installation-4.jpg
+          - source: /src/assets/images/ccelect/projects/site-installation-4.jpg
             alt: 土城動力線
-            rounded: true
-      gridMaxWidth: xl
-    maxContentWidth: xl
-    paddingVertical: 4xl
-    colorScheme: light
-    backgroundColor: surface-linear-gradient
-    contentBackground: false
-    rounded: false
-  - _component: page-sections/features/feature-grid
-    id: other-projects
-    eyebrowIcon: {}
-    eyebrowText: 工程分類
-    heading: 其他工程實績
-    subtext: ''
-    featureGrid:
-      features:
-        - _component: page-sections/features/feature-grid/feature-item
-          title: 台電工程
-          description: |-
-            - 士林水力
-            - 馬鞍水力
-            - 林口複循環
-            - 興達複循環
-            - 核四龍門
-            - 大潭火力
-            - 仙渡,竹工,竹園.超高壓變電所 1996 ~ 2009.
-          eyebrowIcon:
-            _component: building-blocks/core-elements/icon
-            name: bolt
-            size: 2xl
-            color: brand
-            background: true
-        - _component: page-sections/features/feature-grid/feature-item
-          title: 積體電路及光電廠
-          description: |-
-            - 台積電竹科主要廠房
-
-            **南科**
-
-            - 台積
-            - 彩晶
-            - 奇美
-            - 美商康寧
-
-            **中科**
-
-            - 友達
-            - 茂德
-            - 華邦
-            - 廣輝
-            - 力晶
-          eyebrowIcon:
-            _component: building-blocks/core-elements/icon
-            name: cpu-chip
-            size: 2xl
-            color: brand
-            background: true
-        - _component: page-sections/features/feature-grid/feature-item
-          title: 資源回收廠焚化爐-接地材料提供
-          description: |-
-            提供資源回收廠焚化爐接地材料
-
-            - 1996台中
-            - 1996 新店
-            - 1996樹林
-            - 1998 士林
-            - 1998 后里
-            - 2003 台東
-            - 2004 宜蘭利澤
-          eyebrowIcon:
-            _component: building-blocks/core-elements/icon
-            name: arrow-path
-            size: 2xl
-            color: brand
-            background: true
-      gridMaxWidth: 3xl
-    maxContentWidth: 2xl
-    paddingVertical: 4xl
-    colorScheme: light
-    backgroundColor: base
-    contentBackground: false
-    rounded: false
-  - _component: page-sections/info-blocks/table
-    id: project-contact
-    eyebrowIcon: {}
-    eyebrowText: 聯絡資訊
-    heading: 聯絡資訊
-    subtext: ''
-    maxContentWidth: xl
-    paddingVertical: 4xl
-    colorScheme: light
-    backgroundColor: surface-linear-gradient
-    table:
-      headers:
-        - text: 項目
-          hideText: false
-        - text: 資訊
-          hideText: false
-      sections:
-        - sectionName: 業務部
-          rows:
-            - cells:
-                - 聯絡人
-                - 業務部
-            - cells:
-                - 通訊地址
-                - 106 台北市雲和街2-2號
-            - cells:
-                - 電話
-                - 886-2-23632992
-            - cells:
-                - 傳真
-                - 886-2-23639044
-            - cells:
-                - Email
-                - cce@ccelect.com.tw
-            - cells:
-                - 網址
-                - http://www.ccelect.com.tw
-            - cells:
-                - 郵遞區號
-                - '106'
+      - id: taipower
+        label: 台電
+        title: 台電工程
+        image: /src/assets/images/ccelect/projects/taipower-editorial.webp
+        alt: 工程人員沿鋼構配置接地銅線示意
+        summary: 工程涵蓋發電廠與超高壓變電所，其中變電所工程集中於 1996 至 2009 年間。
+        records:
+          - name: 水力
+            detail: 士林、馬鞍
+          - name: 複循環
+            detail: 林口、興達
+          - name: 其他電廠
+            detail: 核四龍門、大潭火力
+          - name: 變電所
+            detail: 仙渡、竹工、竹園
+      - id: semiconductors
+        label: 科技廠房
+        title: 積體電路及光電廠
+        image: /src/assets/images/ccelect/projects/fab-editorial.webp
+        alt: 科技廠房外牆與管線示意
+        summary: 工程分布於新竹、中部與南部三大科學園區。
+        records:
+          - name: 竹科
+            detail: 台積電主要廠房
+          - name: 中科
+            detail: 友達、茂德、華邦、廣輝、力晶
+          - name: 南科
+            detail: 台積電、彩晶、奇美、美商康寧
+      - id: recycling
+        label: 資源回收廠
+        title: 資源回收廠
+        image: /src/assets/images/ccelect/projects/incinerator-editorial.webp
+        alt: 資源回收廠焚化設施與輸送設備示意
+        summary: 1996 至 2004 年間，為七處資源回收廠的焚化爐提供接地材料。
+        records:
+          - name: '1996'
+            detail: 台中、新店、樹林
+          - name: '1998'
+            detail: 士林、后里
+          - name: '2003'
+            detail: 台東
+          - name: '2004'
+            detail: 宜蘭利澤
   - _component: page-sections/ctas/cta-center
     id: contact-us
     eyebrowIcon: {}
     eyebrowText: 聯絡我們
     heading: 歡迎洽詢工程與材料需求
-    subtext: 請聯絡業務部取得進一步資訊。
+    subtext: 業務部電話 02-2363-2992　傳真 02-2363-9044
     buttonSections:
       - _component: building-blocks/core-elements/button
         text: Email 業務部

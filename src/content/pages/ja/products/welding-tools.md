@@ -48,14 +48,14 @@ pageSections:
       - id: clamp-chain
         title: チェーン式モールドクランプ
         description: モールドを固定するチェーン式クランプです。CL-3CH と CL-3CV があります。
-        image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
-        illustration: true
+        image: /src/assets/images/ccelect/accessories/clamp-chain/cutout.png
+        imageAlt: チェーン式モールドクランプ（AI製品イメージ）
         href: /ja/products/welding-tools/clamp-chain/
       - id: clamp-ml3
         title: ML-3 モールドクランプ
         description: モールドを所定の位置に固定する ML-3 型クランプです。
-        image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
-        illustration: true
+        image: /src/assets/images/ccelect/accessories/clamp-ml3/cutout.png
+        imageAlt: ML-3 モールドクランプ（AI製品イメージ）
         href: /ja/products/welding-tools/clamp-ml3/
       - id: brush
         title: モールド清掃ブラシ

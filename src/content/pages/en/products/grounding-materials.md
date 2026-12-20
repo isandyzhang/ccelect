@@ -13,23 +13,41 @@ pageSections:
     helpLink: /en/contact/
     helpLinkText: Contact sales
     items:
-      - id: grounding-rods
+      - id: iea
         category: Electrodes
-        title: Ground rods
-        description: Ionic and copper-clad steel rods for different soil and resistance targets.
+        title: IEA ionic rod
+        description: Ionic ground rod for different soil conditions and resistance targets.
         image: /src/assets/images/ccelect/products/iea/cutout.png
-        imageAlt: Ionic ground rod
+        imageAlt: IEA ionic ground rod (AI product illustration)
+        legacyId: grounding-rods
         specifications:
           - IEA ionic
+        href: /en/products/grounding-materials/iea/
+      - id: ground-rod-g
+        category: Electrodes
+        title: G copper-clad rod
+        description: Copper-clad steel rod for different soil conditions and resistance targets.
+        image: /src/assets/images/ccelect/products/ground-rod-g/cutout.png
+        imageAlt: G series copper-clad ground rod (AI product illustration)
+        specifications:
           - G series
+        href: /en/products/grounding-materials/ground-rod-g/
+      - id: ground-rod-bne
+        category: Electrodes
+        title: B/NE copper-plated rod
+        description: Steel-core copper-plated rod for different soil conditions and resistance targets.
+        image: /src/assets/images/ccelect/products/ground-rod-bne/cutout.png
+        imageAlt: B and NE series copper-plated ground rod (AI product illustration)
+        specifications:
           - B/NE series
-        href: /en/contact/
-      - id: copper-busbars
+        href: /en/products/grounding-materials/ground-rod-bne/
+      - id: copper-busbar
         category: Conductors
-        title: Copper busbars
+        title: Copper busbar
         description: High-conductivity busbars for grounding buses and equipotential bonding. Images also show an EBD450 assembly, with a retouched view and original photograph for comparison. Contact us to confirm available specifications.
         image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
-        imageAlt: Copper busbar
+        imageAlt: C1020BB and C1100BB copper busbar (AI product illustration)
+        legacyId: copper-busbars
         images:
           - image: /src/assets/images/ccelect/products/copper-busbar/ebd450-retouched.webp
             imageAlt: EBD450 busbar (AI-adjusted background and lighting)
@@ -40,36 +58,86 @@ pageSections:
         specifications:
           - C1020BB
           - C1100BB
-        href: /en/contact/
-      - id: compression-connectors
+        href: /en/products/grounding-materials/copper-busbar/
+      - id: c-connector
         category: Connectors
-        title: C-type connectors
-        description: Compression connectors for copper conductor taps and splices.
-        image: /src/assets/images/ccelect/products/c-connector/cutout.png
-        imageAlt: C-type compression connector
+        title: C-type connector
+        description: Compression connector for copper conductor taps and splices, sized to the conductor.
+        image: /src/assets/images/ccelect/products/c-connector/bh007.webp
+        imageAlt: C-type compression connector BH007 — isolated product photo
+        legacyId: compression-connectors
+        images:
+          - image: /src/assets/images/ccelect/products/c-connector/bh007.webp
+            imageAlt: C-type compression connector BH007 — isolated product photo
+          - image: /src/assets/images/ccelect/products/c-connector/bh007-original.webp
+            imageAlt: C-type compression connector BH007 — original photo
         specifications:
           - C-type
+        href: /en/products/grounding-materials/c-connector/
+      - id: compression-terminal
+        category: Connectors
+        title: Compression terminal
+        description: Terminal sized to the conductor and used with a matching compression tool.
+        image: /src/assets/images/ccelect/products/compression-terminal/cutout.png
+        imageAlt: Compression terminal (AI product illustration)
+        specifications:
           - Terminals
-        href: /en/contact/
-      - id: grounding-clamps
+        href: /en/products/grounding-materials/compression-terminal/
+      - id: gbs
         category: Clamps
-        title: Cable clamps
-        description: Clamps for positioning grounding conductors on walls and structures.
-        image: /src/assets/images/ccelect/products/gbs/cutout.png
-        imageAlt: GBS grounding clamp
+        title: GBS clamp
+        description: Clamp for positioning grounding conductors on walls and structures.
+        image: /src/assets/images/ccelect/products/gbs/be005-studio.webp
+        imageAlt: Grounding clamp GBS-250 BE005 — AI illustration
+        legacyId: grounding-clamps
+        images:
+          - image: /src/assets/images/ccelect/products/gbs/be005-studio.webp
+            imageAlt: Grounding clamp GBS-250 BE005 — AI illustration
+            imageLabel: GBS-250 · AI illustration
+          - image: /src/assets/images/ccelect/products/gbs/be005-original.webp
+            imageAlt: Grounding clamp GBS-250 BE005 — original photo
+            imageLabel: GBS-250 · Photo
         specifications:
           - GBS series
+        href: /en/products/grounding-materials/gbs/
+      - id: gcs
+        category: Clamps
+        title: GCS clamp
+        description: Clamp for positioning grounding conductors on walls and structures.
+        image: /src/assets/images/ccelect/products/gcs/be008-studio.webp
+        imageAlt: Grounding clamp GCS BE008 — AI illustration
+        images:
+          - image: /src/assets/images/ccelect/products/gcs/be008-studio.webp
+            imageAlt: Grounding clamp GCS BE008 — AI illustration
+            imageLabel: GCS · AI illustration
+          - image: /src/assets/images/ccelect/products/gcs/be008-original.webp
+            imageAlt: Grounding clamp GCS BE008 — original photo
+            imageLabel: GCS · Photo
+        specifications:
           - GCS series
-        href: /en/contact/
-      - id: accessories
+        href: /en/products/grounding-materials/gcs/
+      - id: sealing-plate
         category: Accessories
-        title: Other materials
-        description: Waterproofing and soil-improvement materials for grounding works.
-        image: /src/assets/images/ccelect/products/sealing-plate/cutout.png
-        imageAlt: Sealing plate
+        title: Sealing plate
+        description: Waterproofing board for grounding works, used with the main grounding system.
+        image: /src/assets/images/ccelect/products/sealing-plate/bg003.webp
+        imageAlt: Sealing plate BG003 — isolated product photo
+        legacyId: accessories
+        images:
+          - image: /src/assets/images/ccelect/products/sealing-plate/bg003.webp
+            imageAlt: Sealing plate BG003 — isolated product photo
+          - image: /src/assets/images/ccelect/products/sealing-plate/bg003-original.webp
+            imageAlt: Sealing plate BG003 — original photo
         specifications:
           - Waterproof boards
+        href: /en/products/grounding-materials/sealing-plate/
+      - id: bentonite
+        category: Accessories
+        title: Bentonite
+        description: Soil-improvement material for grounding works, matched to site conditions. Generic bag illustration; not actual packaging.
+        image: /src/assets/images/ccelect/products/bentonite/cutout.png
+        imageAlt: Bentonite soil conditioner (AI product illustration)
+        specifications:
           - Bentonite
-          - AG ground plate
-        href: /en/contact/
+        href: /en/products/grounding-materials/bentonite/
 ---

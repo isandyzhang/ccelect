@@ -1,0 +1,62 @@
+{
+  "note": "依庫存照片生成的商品示意，顏色、表面、螺紋與比例不作規格依據。60A 另參照 AB001 量測照修正上端。",
+  "items": [
+    {
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AB001 1／2″避雷針座 NO.60A(雙頭)100平方用.JPG",
+      "id": "ab001",
+      "model": "60A",
+      "output": "src/assets/images/ccelect/products/lightning-60-61/ab001-studio.webp",
+      "prompt": "Recreate the pictured SINGLE product as a premium industrial catalog 3D CAD illustration on transparent alpha. Use identical viewing angle, proportions and mechanical construction from the reference photo. Deliberately cleaner and more idealized than photography: smooth satin surfaces, subtle micrograin, continuous softbox highlights from upper left, crisp machined edges, gentle occlusion, luminous midtones, focus sharp throughout. No rough grain, wear, blemishes, grit, artificial sparkle, black outlines, lettering, markings on bolts, props, cables, floor, text or drop shadow. Preserve every opening, groove, bolt and joint. Center with a narrow clear margin. Light warm champagne bronze body, satin silver steel screws. 60A: keep upper and lower cylindrical ends, two hex bolts and dark central gap.",
+      "correction": "Edit the transparent product illustration supplied as FIRST image. A single specific correction: the upper cylindrical bronze socket should have a hollow open top with internal threads as evidenced by the reference photos of this lightning rod base. Show a small dark elliptical opening at the top consistent with this shallow camera angle. Keep the existing tall tubular upper end, short lower tube protruding below the base, two silver hex heads, curved central wire clamp gap, quality, smooth satin champagne bronze finish, camera angle and all other details as is. Transparent background, no tabletop, no tools or caliper, no text."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AB003 1／2″避雷針座 NO.61A(平面型)100平方用.JPG",
+      "id": "ab003",
+      "model": "61A",
+      "output": "src/assets/images/ccelect/products/lightning-60-61/ab003-studio.webp",
+      "prompt": "Recreate the pictured SINGLE product as a premium industrial catalog 3D CAD illustration on transparent alpha. Use identical viewing angle, proportions and mechanical construction from the reference photo. Deliberately cleaner and more idealized than photography: smooth satin surfaces, subtle micrograin, continuous softbox highlights from upper left, crisp machined edges, gentle occlusion, luminous midtones, focus sharp throughout. No rough grain, wear, blemishes, grit, artificial sparkle, black outlines, lettering, markings on bolts, props, cables, floor, text or drop shadow. Preserve every opening, groove, bolt and joint. Center with a narrow clear margin. Light warm champagne bronze body, satin silver steel screws. 61A: retain both threaded stud ends below the clamp, top bronze tube and both hex bolts."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AB009 5／8″避雷針座 NO.67A(壁式) 100平方用.JPG",
+      "id": "ab009",
+      "model": "67A",
+      "output": "src/assets/images/ccelect/products/lightning-67/ab009-studio.webp",
+      "prompt": "Recreate the pictured SINGLE product as a premium industrial catalog 3D CAD illustration on transparent alpha. Use identical viewing angle, proportions and mechanical construction from the reference photo. Deliberately cleaner and more idealized than photography: smooth satin surfaces, subtle micrograin, continuous softbox highlights from upper left, crisp machined edges, gentle occlusion, luminous midtones, focus sharp throughout. No rough grain, wear, blemishes, grit, artificial sparkle, black outlines, lettering, markings on bolts, props, cables, floor, text or drop shadow. Preserve every opening, groove, bolt and joint. Center with a narrow clear margin. Light warm champagne bronze body, satin silver steel screws. 67A: keep both recessed mounting holes open, front tube and twin hex bolts."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AB010 1／2″避雷針座 NO.67B(壁式) 100平方用.JPG",
+      "id": "ab010",
+      "model": "67B",
+      "output": "src/assets/images/ccelect/products/lightning-67/ab010-studio.webp",
+      "prompt": "Recreate the pictured SINGLE product as a premium industrial catalog 3D CAD illustration on transparent alpha. Use identical viewing angle, proportions and mechanical construction from the reference photo. Deliberately cleaner and more idealized than photography: smooth satin surfaces, subtle micrograin, continuous softbox highlights from upper left, crisp machined edges, gentle occlusion, luminous midtones, focus sharp throughout. No rough grain, wear, blemishes, grit, artificial sparkle, black outlines, lettering, markings on bolts, props, cables, floor, text or drop shadow. Preserve every opening, groove, bolt and joint. Center with a narrow clear margin. Light warm champagne bronze body, satin silver steel screws. 67B: retain both open bolt holes and bronze barrel, top plate and both bolts."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AC013 T型螺絲固定式連接器 NO.304A 60平方用.JPG",
+      "id": "ac013",
+      "model": "304A",
+      "output": "src/assets/images/ccelect/products/lightning-304/ac013-studio.webp",
+      "prompt": "Recreate the pictured SINGLE product as a premium industrial catalog 3D CAD illustration on transparent alpha. Use identical viewing angle, proportions and mechanical construction from the reference photo. Deliberately cleaner and more idealized than photography: smooth satin surfaces, subtle micrograin, continuous softbox highlights from upper left, crisp machined edges, gentle occlusion, luminous midtones, focus sharp throughout. No rough grain, wear, blemishes, grit, artificial sparkle, black outlines, lettering, markings on bolts, props, cables, floor, text or drop shadow. Preserve every opening, groove, bolt and joint. Center with a narrow clear margin. Light warm champagne bronze body, satin silver steel screws. 304A: preserve both recessed screw locations and sideways branch, no cable."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AC014 T型螺絲固定式連接器 NO.304B 100平方用.JPG",
+      "id": "ac014",
+      "model": "304B",
+      "output": "src/assets/images/ccelect/products/lightning-304/ac014-studio.webp",
+      "prompt": "Recreate the pictured SINGLE product as a premium industrial catalog 3D CAD illustration on transparent alpha. Use identical viewing angle, proportions and mechanical construction from the reference photo. Deliberately cleaner and more idealized than photography: smooth satin surfaces, subtle micrograin, continuous softbox highlights from upper left, crisp machined edges, gentle occlusion, luminous midtones, focus sharp throughout. No rough grain, wear, blemishes, grit, artificial sparkle, black outlines, lettering, markings on bolts, props, cables, floor, text or drop shadow. Preserve every opening, groove, bolt and joint. Center with a narrow clear margin. Light warm champagne bronze body, satin silver steel screws. 304B: preserve angled branch with visible bore and both screws."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/b-接地棒材料與組件/BE005 GBS-250型鋼板面用接地線固定夾 2.JPG",
+      "id": "be005",
+      "model": "GBS-250",
+      "output": "src/assets/images/ccelect/products/gbs/be005-studio.webp",
+      "prompt": "Recreate the pictured SINGLE product as a premium industrial catalog 3D CAD illustration on transparent alpha. Use identical viewing angle, proportions and mechanical construction from the reference photo. Deliberately cleaner and more idealized than photography: smooth satin surfaces, subtle micrograin, continuous softbox highlights from upper left, crisp machined edges, gentle occlusion, luminous midtones, focus sharp throughout. No rough grain, wear, blemishes, grit, artificial sparkle, black outlines, lettering, markings on bolts, props, cables, floor, text or drop shadow. Preserve every opening, groove, bolt and joint. Center with a narrow clear margin. Light warm champagne bronze body, satin silver steel screws. GBS: retain left rolled edge, top hex bolt, lower threads and dark channels."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/b-接地棒材料與組件/BE008 GCS型接地線固定夾(鍍錫).JPG",
+      "id": "be008",
+      "model": "GCS",
+      "output": "src/assets/images/ccelect/products/gcs/be008-studio.webp",
+      "prompt": "Recreate the pictured SINGLE product as a premium industrial catalog 3D CAD illustration on transparent alpha. Use identical viewing angle, proportions and mechanical construction from the reference photo. Deliberately cleaner and more idealized than photography: smooth satin surfaces, subtle micrograin, continuous softbox highlights from upper left, crisp machined edges, gentle occlusion, luminous midtones, focus sharp throughout. No rough grain, wear, blemishes, grit, artificial sparkle, black outlines, lettering, markings on bolts, props, cables, floor, text or drop shadow. Preserve every opening, groove, bolt and joint. Center with a narrow clear margin. Satin silver tinned metal, silver steel hardware. GCS: keep folded sides, washer, top bolt and threaded end underneath."
+    }
+  ]
+}

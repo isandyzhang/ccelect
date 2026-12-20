@@ -184,7 +184,7 @@ pageSections:
                       color: brand
                     date: '2003'
                     heading: ISO 9001
-                    text: ISO 9001 へ移行。現行証書は認証セクションを参照。
+                    text: 品質マネジメントシステムを ISO 9001 に移行。
               - _component: page-sections/features/business-scope
                 eyebrowText: 営業項目
                 heading: 4 つの事業領域
@@ -315,31 +315,19 @@ pageSections:
                 backgroundColor: base
                 table:
                   headers:
-                    - text: 認証 / 規格
+                    - text: 認証・登録
                       hideText: false
-                    - text: 授与日
+                    - text: 適用範囲・有効期限
                       hideText: false
                   sections:
-                    - sectionName: ISO認証
+                    - sectionName: 品質管理と製品登録
                       rows:
                         - cells:
                             - ISO 9001:2015
-                            - 証書記載（2026-11-25 まで、QR で確認）
+                            - DQS 登録番号 20000504 QM15。発行日 2026-11-17、有効期限 2029-09-30。
                         - cells:
-                            - UL 467
-                            - —
-                        - cells:
-                            - IEEE Std. 837
-                            - —
-                        - cells:
-                            - IEEE Std. 80
-                            - —
-                        - cells:
-                            - IEEE Std. 1100
-                            - —
-                        - cells:
-                            - NEC Article 250
-                            - —
+                            - UL Product iQ · E305374
+                            - 接地・ボンディング機器。登録対象は記載されたテルミット溶接接続システムの型番です。製品の UL マークをご確認ください。
               - _component: page-sections/builders/custom-section
                 maxContentWidth: 2xl
                 paddingHorizontal: md
@@ -357,7 +345,6 @@ pageSections:
                   - _component: building-blocks/core-elements/image
                     source: /src/assets/images/ccelect/certifications/iso-9001-2015-certificate.jpg
                     alt: 集集電工業 ISO 9001:2015 品質マネジメントシステム証書
-                    aspectRatio: landscape
                     rounded: true
                   - _component: building-blocks/core-elements/text
                     alignmentHorizontal: center

@@ -9,7 +9,7 @@ import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
 import type { Locale } from "@i18n/config";
 import { defaultLocale } from "@i18n/config";
 import { experienceText } from "@i18n/experience";
-import { getMobileProductGroups, getProductsNav } from "@i18n/loadData";
+import { getProductGroups, getProductsNav } from "@i18n/loadData";
 import { maybeAllListingHref } from "../../../utils/productVisibility";
 import type { NavButton } from "../../../types";
 
@@ -33,7 +33,7 @@ const {
 const includeDrafts = Boolean(showAllProducts);
 // Mega / mobile always list the full catalog; unpublished items render gray (not linked).
 const { navData: productsNavData } = await getProductsNav(locale, { includeDrafts: true });
-const mobileProductGroups = await getMobileProductGroups(productsNavData);
+const productGroups = await getProductGroups(productsNavData);
 const productsLabel = (experienceText[locale] ?? experienceText[defaultLocale]).products;
 
 function isProductsShowcaseItem(item: { name?: string; path?: string }) {
@@ -54,7 +54,7 @@ const mobileNavData = [
       ? {
           ...item,
           path: maybeAllListingHref(item.path, includeDrafts),
-          children: mobileProductGroups.map((group) => ({
+          children: productGroups.map((group) => ({
             ...group,
             path: maybeAllListingHref(group.path, includeDrafts) ?? group.path,
           })),
@@ -103,6 +103,36 @@ const mobileNavData = [
       pageKey={pageKey}
       availablePages={availablePages}
     />
+    <button
+      type="button"
+      class="home-theme-toggle"
+      data-home-theme-toggle
+      hidden
+      aria-pressed="false"
+      aria-label="切換為白色背景"
+    >
+      <svg
+        class="home-theme-icon home-theme-icon-sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 3v1.6M12 19.4V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.6M19.4 12H21M4.9 19.1 6 18M18 6l1.1-1.1"></path>
+      </svg>
+      <svg
+        class="home-theme-icon home-theme-icon-moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7.2 7.2 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z"></path>
+      </svg>
+    </button>
     <ButtonGroup
       direction="row"
       align="center"
@@ -113,7 +143,7 @@ const mobileNavData = [
     />
   </div>
   <ProductsMegaMenu
-    navData={productsNavData}
+    navData={productGroups}
     locale={locale}
     label={productsLabel}
   />
@@ -133,6 +163,12 @@ const mobileNavData = [
   import { onPageLoad } from "@components/utils/onPageLoad";
   import { isLocale, localeNames } from "@i18n/config";
   import { experienceText } from "@i18n/experience";
+  import {
+    applyHomeTheme,
+    currentHomeTheme,
+    setHomeTheme,
+    syncHomeThemeToggle,
+  } from "@components/utils/homeTheme";
 
   const hideDistance = 32;
   const showDistance = 16;
@@ -353,9 +389,25 @@ const mobileNavData = [
     }
   }
 
+  function bindHomeThemeToggle() {
+    const theme = applyHomeTheme();
+    syncHomeThemeToggle(theme);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-home-theme-toggle]").forEach((button) => {
+      if (button.dataset.themeBound === "true") return;
+      button.dataset.themeBound = "true";
+      button.addEventListener("click", () => {
+        const next = currentHomeTheme() === "light" ? "dark" : "light";
+        setHomeTheme(next);
+        syncHomeThemeToggle(next);
+      });
+    });
+  }
+
   onPageLoad(() => {
     syncPersistedMainNav();
     initProductsMega();
+    bindHomeThemeToggle();
   });
 </script>
 
@@ -611,6 +663,46 @@ const mobileNavData = [
           flex: 0 0 auto;
           width: auto;
         }
+      }
+
+      .home-theme-toggle {
+        align-items: center;
+        background: var(--color-bg-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        color: var(--color-text-strong);
+        cursor: pointer;
+        display: none;
+        flex: 0 0 auto;
+        height: 2.75rem;
+        justify-content: center;
+        padding: 0;
+        width: 2.75rem;
+      }
+
+      .home-theme-toggle:not([hidden]) {
+        display: inline-flex;
+      }
+
+      .home-theme-toggle:hover {
+        border-color: var(--color-brand);
+        color: var(--color-brand);
+      }
+
+      .home-theme-toggle:focus-visible {
+        box-shadow: 0 0 0 3px var(--color-focus-ring);
+        outline: none;
+      }
+
+      .home-theme-icon {
+        display: block;
+        height: 1.35rem;
+        width: 1.35rem;
+      }
+
+      .home-theme-toggle[data-theme="light"] .home-theme-icon-sun,
+      .home-theme-toggle:not([data-theme="light"]) .home-theme-icon-moon {
+        display: none;
       }
     }
   }

@@ -37,7 +37,7 @@ pageSections:
       - id: pk
         category: Exoweld ／ P 系列
         title: PK
-        description: PK 為 Exoweld P 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: PK 為 Exoweld P 系列銅熱熔接接點型號。實際熔模與導體規格請洽業務。
         image: /images/ccelect/products/pk/diagram.svg
         imageAlt: PK 接點示意圖
         specifications:
@@ -46,7 +46,7 @@ pageSections:
       - id: pt
         category: Exoweld ／ P 系列
         title: PT
-        description: PT 為 Exoweld P 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: PT 為 Exoweld P 系列銅熱熔接接點型號。實際熔模與導體規格請洽業務。
         image: /images/ccelect/products/pt/diagram.svg
         imageAlt: PT 接點示意圖
         specifications:

@@ -48,14 +48,14 @@ pageSections:
       - id: clamp-chain
         title: 鏈條模夾
         description: 鏈條式熔模固定工具，型號有 CL-3CH 與 CL-3CV。
-        image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
-        illustration: true
+        image: /src/assets/images/ccelect/accessories/clamp-chain/cutout.png
+        imageAlt: 鏈條模夾（AI 產品示意圖）
         href: /products/welding-tools/clamp-chain/
       - id: clamp-ml3
         title: ML-3 模夾
         description: 用於固定熔模的 ML-3 型模夾。
-        image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
-        illustration: true
+        image: /src/assets/images/ccelect/accessories/clamp-ml3/cutout.png
+        imageAlt: 模夾 ML-3（AI 產品示意圖）
         href: /products/welding-tools/clamp-ml3/
       - id: brush
         title: 清模毛刷

@@ -157,15 +157,15 @@ pageSections:
             secondaryText: View all tools
           - title: Chain clamp
             description: Chain clamp, including CL-3CH and CL-3CV.
-            image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
-            imageAlt: Chain mold clamp
+            image: /src/assets/images/ccelect/accessories/clamp-chain/cutout.png
+            imageAlt: Chain mold clamp (AI product illustration)
             href: /en/products/welding-tools/clamp-chain/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
           - title: ML-3 clamp
             description: ML-3 clamp for securing the mold.
-            image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
-            imageAlt: ML-3 mold clamp
+            image: /src/assets/images/ccelect/accessories/clamp-ml3/cutout.png
+            imageAlt: ML-3 mold clamp (AI product illustration)
             href: /en/products/welding-tools/clamp-ml3/
             secondaryHref: /en/products/welding-tools/
             secondaryText: View all tools
@@ -188,12 +188,12 @@ pageSections:
             description: Embedded ground plates. Legacy catalog includes AG201-100, AG401-100, and AG401-250.
             image: /src/assets/images/ccelect/products/ground-plate/cutout.png
             imageAlt: Embedded ground plates AG201-100, AG401-100, and AG401-250 (AI product illustration)
-            href: /en/products/grounding-components/#ground-plate
+            href: /en/products/grounding-components/ground-plate/
           - title: Terminal plates
             description: KS and KZ terminal plate series for grounding lead-ins.
             image: /src/assets/images/ccelect/products/terminal-plate/cutout.png
             imageAlt: KS and KZ terminal plates (AI product illustration)
-            href: /en/products/grounding-components/#terminal-plate
+            href: /en/products/grounding-components/terminal-plate/
       - id: grounding-materials
         title: General grounding materials
         lineupHeading: The essentials for grounding.
@@ -225,52 +225,64 @@ pageSections:
             description: Ionic ground rod for different soil conditions and resistance targets.
             image: /src/assets/images/ccelect/products/iea/cutout.png
             imageAlt: IEA ionic ground rod (AI product illustration)
-            href: /en/products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /en/products/grounding-materials/iea/
           - title: G copper-clad rod
             description: Copper-clad steel rod for different soil conditions and resistance targets.
             image: /src/assets/images/ccelect/products/ground-rod-g/cutout.png
             imageAlt: G series copper-clad ground rod (AI product illustration)
-            href: /en/products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /en/products/grounding-materials/ground-rod-g/
           - title: B/NE copper-plated rod
             description: Steel-core copper-plated rod for different soil conditions and resistance targets.
             image: /src/assets/images/ccelect/products/ground-rod-bne/cutout.png
             imageAlt: B and NE series copper-plated ground rod (AI product illustration)
-            href: /en/products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /en/products/grounding-materials/ground-rod-bne/
           - title: Copper busbar
             description: High-conductivity busbar for grounding buses and equipotential bonding.
             image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
             imageAlt: C1020BB and C1100BB copper busbar (AI product illustration)
-            href: /en/products/grounding-materials/#copper-busbars
+            filter: copper-busbars
+            href: /en/products/grounding-materials/copper-busbar/
           - title: C-type connector
             description: Compression connector for copper conductor taps and splices, sized to the conductor.
-            image: /src/assets/images/ccelect/products/c-connector/cutout.png
-            imageAlt: C-type compression connector (AI product illustration)
-            href: /en/products/grounding-materials/#compression-connectors
+            image: /src/assets/images/ccelect/products/c-connector/bh007.webp
+            imageAlt: C-type compression connector BH007 — isolated product photo
+            filter: compression-connectors
+            href: /en/products/grounding-materials/c-connector/
           - title: Compression terminal
             description: Terminal sized to the conductor and used with a matching compression tool.
             image: /src/assets/images/ccelect/products/compression-terminal/cutout.png
             imageAlt: Compression terminal (AI product illustration)
-            href: /en/products/grounding-materials/#compression-connectors
+            filter: compression-connectors
+            href: /en/products/grounding-materials/compression-terminal/
           - title: GBS clamp
             description: Clamp for positioning grounding conductors on walls and structures.
-            image: /src/assets/images/ccelect/products/gbs/cutout.png
-            imageAlt: GBS grounding clamp (AI product illustration)
-            href: /en/products/grounding-materials/#grounding-clamps
+            image: /src/assets/images/ccelect/products/gbs/be005-studio.webp
+            imageAlt: Grounding clamp GBS-250 BE005 — AI illustration
+            imageLabel: GBS-250 · AI illustration
+            filter: grounding-clamps
+            href: /en/products/grounding-materials/gbs/
           - title: GCS clamp
             description: Clamp for positioning grounding conductors on walls and structures.
-            image: /src/assets/images/ccelect/products/gcs/cutout.png
-            imageAlt: GCS grounding clamp (AI product illustration)
-            href: /en/products/grounding-materials/#grounding-clamps
+            image: /src/assets/images/ccelect/products/gcs/be008-studio.webp
+            imageAlt: Grounding clamp GCS BE008 — AI illustration
+            imageLabel: GCS · AI illustration
+            filter: grounding-clamps
+            href: /en/products/grounding-materials/gcs/
           - title: Sealing plate
             description: Waterproofing board for grounding works, used with the main grounding system.
-            image: /src/assets/images/ccelect/products/sealing-plate/cutout.png
-            imageAlt: Sealing plate (AI product illustration)
-            href: /en/products/grounding-materials/#accessories
+            image: /src/assets/images/ccelect/products/sealing-plate/bg003.webp
+            imageAlt: Sealing plate BG003 — isolated product photo
+            filter: accessories
+            href: /en/products/grounding-materials/sealing-plate/
           - title: Bentonite
             description: Soil-improvement material for grounding works, matched to site conditions. Generic bag illustration; not actual packaging.
             image: /src/assets/images/ccelect/products/bentonite/cutout.png
             imageAlt: Bentonite soil conditioner (AI product illustration)
-            href: /en/products/grounding-materials/#accessories
+            filter: accessories
+            href: /en/products/grounding-materials/bentonite/
       - id: lightning-protection
         title: Lightning components
         lineupHeading: Connect, secure, and support your lightning protection.
@@ -295,51 +307,54 @@ pageSections:
             href: /en/products/lightning-protection/#multi-clamps
         items:
           - title: "Pressure T-Type Cable Splicer 304A／304B"
-            image: /src/assets/images/ccelect/products/lightning-304/cutout.png
-            imageAlt: "Pressure T-Type Cable Splicer 304A／304B (AI product illustration)"
-            href: /en/products/lightning-protection/#cable-splicers
+            image: /src/assets/images/ccelect/products/lightning-304/ac013-studio.webp
+            imageAlt: T-type cable splicer 304A AC013 — AI illustration
+            imageLabel: 304A · AI illustration
+            href: /en/products/lightning-protection/cable-splicers/
             secondaryHref: /en/products/lightning-protection/
             secondaryText: "View all lightning components"
           - title: "Bronze Cross Run Clamp 119"
-            image: /src/assets/images/ccelect/products/lightning-119/cutout.png
-            imageAlt: "Bronze Cross Run Clamp 119 (AI product illustration)"
-            href: /en/products/lightning-protection/#cross-run-clamp
+            image: /src/assets/images/ccelect/products/lightning-119/ac007.webp
+            imageAlt: Bronze cross run clamp 119 AC007 — isolated product photo
+            href: /en/products/lightning-protection/cross-run-clamp/
             secondaryHref: /en/products/lightning-protection/
             secondaryText: "View all lightning components"
           - title: "Parallel Wire Flat Surface Point Base 62"
             image: /src/assets/images/ccelect/products/lightning-62/cutout.png
             imageAlt: "Parallel Wire Flat Surface Point Base 62 (AI product illustration)"
-            href: /en/products/lightning-protection/#point-base
+            href: /en/products/lightning-protection/point-base/
             secondaryHref: /en/products/lightning-protection/
             secondaryText: "View all lightning components"
           - title: "Bronze Adjustable Point Adapter 63A"
             image: /src/assets/images/ccelect/products/lightning-63a/cutout.png
             imageAlt: "Bronze Adjustable Point Adapter 63A (AI product illustration)"
-            href: /en/products/lightning-protection/#point-adapter
+            href: /en/products/lightning-protection/point-adapter/
             secondaryHref: /en/products/lightning-protection/
             secondaryText: "View all lightning components"
           - title: "Flat Surface Point Base 60A／60B、61A／61B"
-            image: /src/assets/images/ccelect/products/lightning-60-61/cutout.png
-            imageAlt: "Flat Surface Point Base 60A／60B、61A／61B (AI product illustration)"
-            href: /en/products/lightning-protection/#flat-surface-base
+            image: /src/assets/images/ccelect/products/lightning-60-61/ab001-studio.webp
+            imageAlt: Flat surface point base 60A AB001 — AI illustration
+            imageLabel: 60A · AI illustration
+            href: /en/products/lightning-protection/flat-surface-base/
             secondaryHref: /en/products/lightning-protection/
             secondaryText: "View all lightning components"
           - title: "Terminal Support 67A／67B"
-            image: /src/assets/images/ccelect/products/lightning-67/cutout.png
-            imageAlt: "Terminal Support 67A／67B (AI product illustration)"
-            href: /en/products/lightning-protection/#terminal-support
+            image: /src/assets/images/ccelect/products/lightning-67/ab009-studio.webp
+            imageAlt: Terminal support 67A AB009 — AI illustration
+            imageLabel: 67A · AI illustration
+            href: /en/products/lightning-protection/terminal-support/
             secondaryHref: /en/products/lightning-protection/
             secondaryText: "View all lightning components"
           - title: "Bronze Large Multi Purpose Clamp 297"
             image: /src/assets/images/ccelect/products/lightning-297/cutout.png
             imageAlt: "Bronze Large Multi Purpose Clamp 297 (AI product illustration)"
-            href: /en/products/lightning-protection/#multi-clamps
+            href: /en/products/lightning-protection/multi-clamps/
             secondaryHref: /en/products/lightning-protection/
             secondaryText: "View all lightning components"
           - title: "Clamp to Flat Surface 298A"
             image: /src/assets/images/ccelect/products/lightning-298a/cutout.png
             imageAlt: "Clamp to Flat Surface 298A (AI product illustration)"
-            href: /en/products/lightning-protection/#flat-surface-clamp
+            href: /en/products/lightning-protection/flat-surface-clamp/
             secondaryHref: /en/products/lightning-protection/
             secondaryText: "View all lightning components"
     helpHeading: Need help choosing?

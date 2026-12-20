@@ -2,19 +2,18 @@
 _schema: default
 permalink: null
 title: WL
-description: WL は W シリーズの銅導体熱熔接接点で、導体どうしの接続に適します。
+description: WL は銅導体を直角に曲がる位置でつなぐ L 字接続です。
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld ／ W シリーズ
     heading: WL
-    summary: WL は W シリーズの銅導体熱熔接接点で、導体どうしの接続に適します。
+    summary: WL は銅導体を直角に曲がる位置でつなぐ L 字接続です。
     description:
       - WL は W シリーズ銅導体接点形式で、線径と接点条件に応じた溶模・溶接剤と組み合わせます。
-      - 本ページは製品詳細テンプレートの Demo です。正式仕様、型番、溶接剤量は営業確認資料に従ってください。
       - 施工前に導体清掃、溶模乾燥、安全対策を確認し、手順書どおり点火と冷却を行ってください。
     image: /src/assets/images/ccelect/products/wl/cutout.png
     imageAlt: WL (AI product illustration)
-    imageHint: 画像をクリックして拡大（Demo）
+    imageHint: WL 接続イメージ
     primaryCta:
       text: 営業へ連絡
       href: /ja/contact/
@@ -36,7 +35,5 @@ pageSections:
         value: WL
       - label: 接点区分
         value: 銅導体接点
-      - label: 状態
-        value: Demo
-    note: Exoweld W シリーズ製品詳細の Demo です。正式仕様は営業確認に従ってください。
+    note: お問い合わせの際は接続型番、各導体の断面積、数量をお知らせください。適合する金型と溶接剤の使用量をご案内します。
 ---

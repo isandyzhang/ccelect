@@ -37,7 +37,7 @@ pageSections:
       - id: pk
         category: Exoweld / P series
         title: PK
-        description: PK is an Exoweld P series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: PK is an Exoweld P series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/pk/diagram.svg
         imageAlt: PK connection diagram
         specifications:
@@ -46,7 +46,7 @@ pageSections:
       - id: pt
         category: Exoweld / P series
         title: PT
-        description: PT is an Exoweld P series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: PT is an Exoweld P series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/pt/diagram.svg
         imageAlt: PT connection diagram
         specifications:

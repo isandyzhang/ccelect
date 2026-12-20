@@ -48,14 +48,14 @@ pageSections:
       - id: clamp-chain
         title: Chain mold clamp
         description: A chain-style mold clamp available in CL-3CH and CL-3CV models.
-        image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
-        illustration: true
+        image: /src/assets/images/ccelect/accessories/clamp-chain/cutout.png
+        imageAlt: Chain mold clamp (AI product illustration)
         href: /en/products/welding-tools/clamp-chain/
       - id: clamp-ml3
         title: ML-3 mold clamp
         description: The ML-3 clamp is used to hold the mold in position.
-        image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
-        illustration: true
+        image: /src/assets/images/ccelect/accessories/clamp-ml3/cutout.png
+        imageAlt: ML-3 mold clamp (AI product illustration)
         href: /en/products/welding-tools/clamp-ml3/
       - id: brush
         title: Mold cleaning brush

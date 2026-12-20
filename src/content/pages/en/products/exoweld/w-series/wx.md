@@ -2,15 +2,14 @@
 _schema: default
 permalink: null
 title: WX
-description: WX is a W series wire-to-wire copper exothermic joint for conductor-to-conductor connections.
+description: WX joins crossing copper conductors in a grounding grid.
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld / W series
     heading: WX
-    summary: WX is a W series wire-to-wire copper exothermic joint for conductor-to-conductor connections.
+    summary: WX joins crossing copper conductors in a grounding grid.
     description:
       - WX belongs to the W series copper conductor joint family and can be paired with matching molds and welding powder by conductor size.
-      - This page is a product-detail template demo. Confirm final specs, mold numbers, and powder amounts with sales.
       - Before welding, clean conductors, dry the mold, follow safety procedures, and complete ignition and cooling per the manual.
     image: /src/assets/images/ccelect/products/wx/cutout.png
     imageAlt: WX completed copper conductor joint
@@ -40,8 +39,6 @@ pageSections:
         value: WX
       - label: Joint family
         value: Copper conductor joints
-      - label: Status
-        value: Demo
     applicationHeading: Application photos
     applicationImages:
       - image: /src/assets/images/ccelect/products/wx/photo-mold-open.jpg
@@ -62,5 +59,5 @@ pageSections:
       - image: /src/assets/images/ccelect/products/wx/photo-hero.jpg
         imageAlt: WX Completed copper conductor joint
         caption: Completed copper conductor joint
-    note: Demo product detail for Exoweld W series. Confirm final specs with sales.
+    note: Include the joint model, cross-sectional area of each conductor and quantity so we can confirm the mold and weld powder charge.
 ---

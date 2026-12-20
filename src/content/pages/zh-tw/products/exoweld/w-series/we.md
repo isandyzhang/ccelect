@@ -2,16 +2,15 @@
 _schema: default
 permalink: null
 title: WE
-description: WE 屬 W 系列銅導體熱熔接接點，適用導體對導體之熔接配置。
+description: WE 直通接點，用於在同一直線上接續兩段銅導體。
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld ／ W 系列
     moldSelector: WE
     heading: WE
-    summary: WE 屬 W 系列銅導體熱熔接接點，適用導體對導體之熔接配置。
+    summary: WE 直通接點，用於在同一直線上接續兩段銅導體。
     description:
       - WE 屬於 W 系列銅導體接點形式，可依現場導體尺寸與接點需求搭配對應熔模與熔接劑。
-      - 本頁為單品詳情公版 Demo。正式規格、模具編號與焊接劑用量請以業務確認資料為準。
       - 施工前請確認導體清潔、模具乾燥與安全防護，並依操作手冊完成點火與冷卻程序。
     image: /src/assets/images/ccelect/products/we/cutout.png
     imageAlt: WE 熔接完成的銅導體接點
@@ -53,5 +52,5 @@ pageSections:
       - image: /src/assets/images/ccelect/products/we/photo-hero.jpg
         imageAlt: WE 熔接完成的銅導體接點
         caption: 成品接點
-    note: 本頁為 Exoweld W 系列單品詳情 Demo。正式規格請以業務確認為準。
+    note: 詢價時請提供接點型號、各導體截面積與數量，以便確認熔模編號及熔接劑用量。
 ---

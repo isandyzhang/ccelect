@@ -1,0 +1,24 @@
+{
+  "note": "AI 去背遮罩依原照校正邊緣，商品色彩與細節取自原照，略調亮度。dir 內 id.webp 為去背版，id-original.webp 為原照網頁版。",
+  "common": "Precision background removal from supplied real catalog photo, transparent PNG alpha cutout. Keep the original object as photographed, same perspective, shape, proportions, colors, tooling marks, patina, roughness and imperfections. Remove gray ribbed tabletop and all cast shadows only. Very subtle lift to dark exposure. No redesign or beautification. Entire isolated product centered with 8% clear padding. No added text or graphics. ",
+  "items": [
+    {
+      "source": "assets/source/ccelect/inventory/b-接地棒材料與組件/BH007 C型銅接頭No.8A 單C(60-60／100-100).JPG",
+      "dir": "src/assets/images/ccelect/products/c-connector",
+      "id": "bh007",
+      "prompt": "Retain the exact C-shaped bare copper compression connector and gap, no cable. Preserve die stamps exactly as photographed including 60 60, 100 100, DIE D3 and diamond TT. Do not re-type."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/b-接地棒材料與組件/BG003 100x100x3止水板100平方(1／2”(Φ12.8)).JPG",
+      "dir": "src/assets/images/ccelect/products/sealing-plate",
+      "id": "bg003",
+      "prompt": "Keep the copper waterstop square plate edge-on at the exact same diagonal with round conductor through it. Preserve the small irregular dark joint and all discoloration, scratched face, straight edges, and both rod ends exactly."
+    },
+    {
+      "source": "assets/source/ccelect/inventory/a-避雷針與組件/AC007 鑄銅製十字線夾-大HD NO.119 100平方用.JPG",
+      "dir": "src/assets/images/ccelect/products/lightning-119",
+      "id": "ac007",
+      "prompt": "Keep the dark rough cast bronze two-piece cross clamp and exactly four silver rounded screw heads, the rear one partially occluded. Preserve both perpendicular cable channels and the visible seam."
+    }
+  ]
+}

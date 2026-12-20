@@ -157,15 +157,15 @@ pageSections:
             secondaryText: すべての工具を見る
           - title: チェーン模夾
             description: チェーン模夾。CL-3CH、CL-3CV を含みます。
-            image: /src/assets/images/ccelect/accessories/clamp-chain/diagram.jpg
-            imageAlt: チェーン模夾
+            image: /src/assets/images/ccelect/accessories/clamp-chain/cutout.png
+            imageAlt: チェーン模夾（AI製品イメージ）
             href: /ja/products/welding-tools/clamp-chain/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
           - title: ML-3 模夾
             description: 溶模を固定する ML-3 模夾。
-            image: /src/assets/images/ccelect/accessories/clamp-ml3/diagram.jpg
-            imageAlt: ML-3 模夾
+            image: /src/assets/images/ccelect/accessories/clamp-ml3/cutout.png
+            imageAlt: ML-3 模夾（AI製品イメージ）
             href: /ja/products/welding-tools/clamp-ml3/
             secondaryHref: /ja/products/welding-tools/
             secondaryText: すべての工具を見る
@@ -188,12 +188,12 @@ pageSections:
             description: 埋込型接地板。旧カタログには AG201-100、AG401-100、AG401-250 があります。
             image: /src/assets/images/ccelect/products/ground-plate/cutout.png
             imageAlt: 埋込型接地板 AG201-100、AG401-100、AG401-250 (AI product illustration)
-            href: /ja/products/grounding-components/#ground-plate
+            href: /ja/products/grounding-components/ground-plate/
           - title: 接地端子板
             description: KS・KZ 接地端子板シリーズ。接地引込みに使用します。
             image: /src/assets/images/ccelect/products/terminal-plate/cutout.png
             imageAlt: 接地端子板 KS、KZ (AI product illustration)
-            href: /ja/products/grounding-components/#terminal-plate
+            href: /ja/products/grounding-components/terminal-plate/
       - id: grounding-materials
         title: 一般接地材料
         lineupHeading: 接地に必要な材料を、ひと通り。
@@ -225,52 +225,64 @@ pageSections:
             description: 土壌条件と接地抵抗目標に応じて選ぶイオン式接地棒。
             image: /src/assets/images/ccelect/products/iea/cutout.png
             imageAlt: イオン式接地棒 IEA（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /ja/products/grounding-materials/iea/
           - title: 銅被覆鋼接地棒 G
             description: 土壌条件と接地抵抗目標に応じて選ぶ銅被覆鋼棒。
             image: /src/assets/images/ccelect/products/ground-rod-g/cutout.png
             imageAlt: 銅被覆鋼接地棒 G シリーズ（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /ja/products/grounding-materials/ground-rod-g/
           - title: 鋼芯銅めっき接地棒 B／NE
             description: 土壌条件と接地抵抗目標に応じて選ぶ鋼芯銅めっき棒。
             image: /src/assets/images/ccelect/products/ground-rod-bne/cutout.png
             imageAlt: 鋼芯銅めっき接地棒 B、NE シリーズ（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#grounding-rods
+            filter: grounding-rods
+            href: /ja/products/grounding-materials/ground-rod-bne/
           - title: 接地銅バー
             description: 接地母線や等電位接続向けの高導電銅バー。
             image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
             imageAlt: 接地銅バー C1020BB、C1100BB（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#copper-busbars
+            filter: copper-busbars
+            href: /ja/products/grounding-materials/copper-busbar/
           - title: C 型圧着端子
             description: 銅導体の分岐・接続用。導体サイズに合わせて圧着工具と併用。
-            image: /src/assets/images/ccelect/products/c-connector/cutout.png
-            imageAlt: C 型圧着端子（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#compression-connectors
+            image: /src/assets/images/ccelect/products/c-connector/bh007.webp
+            imageAlt: C 型圧着端子 BH007 — 背景を除去した製品写真
+            filter: compression-connectors
+            href: /ja/products/grounding-materials/c-connector/
           - title: 圧着端子
             description: 導体サイズに合わせて選び、専用圧着工具と併用。
             image: /src/assets/images/ccelect/products/compression-terminal/cutout.png
             imageAlt: 圧着端子（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#compression-connectors
+            filter: compression-connectors
+            href: /ja/products/grounding-materials/compression-terminal/
           - title: 接地線固定夾 GBS
             description: 壁面・構造体などへの接地導体固定用。
-            image: /src/assets/images/ccelect/products/gbs/cutout.png
-            imageAlt: 接地線固定夾 GBS（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#grounding-clamps
+            image: /src/assets/images/ccelect/products/gbs/be005-studio.webp
+            imageAlt: 接地線固定クランプ GBS-250 BE005 — AI イメージ
+            imageLabel: GBS-250 · AI イメージ
+            filter: grounding-clamps
+            href: /ja/products/grounding-materials/gbs/
           - title: 接地線固定夾 GCS
             description: 壁面・構造体などへの接地導体固定用。
-            image: /src/assets/images/ccelect/products/gcs/cutout.png
-            imageAlt: 接地線固定夾 GCS（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#grounding-clamps
+            image: /src/assets/images/ccelect/products/gcs/be008-studio.webp
+            imageAlt: 接地線固定クランプ GCS BE008 — AI イメージ
+            imageLabel: GCS · AI イメージ
+            filter: grounding-clamps
+            href: /ja/products/grounding-materials/gcs/
           - title: 止水板
             description: 接地工事用の止水材料。現場条件に合わせて主接地系統と併用。
-            image: /src/assets/images/ccelect/products/sealing-plate/cutout.png
-            imageAlt: 止水板（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#accessories
+            image: /src/assets/images/ccelect/products/sealing-plate/bg003.webp
+            imageAlt: 止水板 BG003 — 背景を除去した製品写真
+            filter: accessories
+            href: /ja/products/grounding-materials/sealing-plate/
           - title: 土壌改良剤
             description: 接地工事用の土壌改良材料。現場条件に合わせて主接地系統と併用。 袋入り材料のイメージであり、実際の包装ではありません。
             image: /src/assets/images/ccelect/products/bentonite/cutout.png
             imageAlt: 土壌改良剤 Bentonite（AI 製品イメージ）
-            href: /ja/products/grounding-materials/#accessories
+            filter: accessories
+            href: /ja/products/grounding-materials/bentonite/
       - id: lightning-protection
         title: 避雷部品
         lineupHeading: 接続・固定・支持で、避雷設備を支える。
@@ -295,51 +307,54 @@ pageSections:
             href: /ja/products/lightning-protection/#multi-clamps
         items:
           - title: "T形導線接続クランプ 304A／304B"
-            image: /src/assets/images/ccelect/products/lightning-304/cutout.png
-            imageAlt: "Pressure T-Type Cable Splicer 304A／304B (AI product illustration)"
-            href: /ja/products/lightning-protection/#cable-splicers
+            image: /src/assets/images/ccelect/products/lightning-304/ac013-studio.webp
+            imageAlt: T 型導線接続クランプ 304A AC013 — AI イメージ
+            imageLabel: 304A · AI イメージ
+            href: /ja/products/lightning-protection/cable-splicers/
             secondaryHref: /ja/products/lightning-protection/
             secondaryText: "避雷部品をすべて見る"
           - title: "交差導線クランプ 119"
-            image: /src/assets/images/ccelect/products/lightning-119/cutout.png
-            imageAlt: "Bronze Cross Run Clamp 119 (AI product illustration)"
-            href: /ja/products/lightning-protection/#cross-run-clamp
+            image: /src/assets/images/ccelect/products/lightning-119/ac007.webp
+            imageAlt: 十字導線クランプ 119 AC007 — 背景を除去した製品写真
+            href: /ja/products/lightning-protection/cross-run-clamp/
             secondaryHref: /ja/products/lightning-protection/
             secondaryText: "避雷部品をすべて見る"
           - title: "平行導線用平面ベース 62"
             image: /src/assets/images/ccelect/products/lightning-62/cutout.png
             imageAlt: "Parallel Wire Flat Surface Point Base 62 (AI product illustration)"
-            href: /ja/products/lightning-protection/#point-base
+            href: /ja/products/lightning-protection/point-base/
             secondaryHref: /ja/products/lightning-protection/
             secondaryText: "避雷部品をすべて見る"
           - title: "可変式受雷部アダプター 63A"
             image: /src/assets/images/ccelect/products/lightning-63a/cutout.png
             imageAlt: "Bronze Adjustable Point Adapter 63A (AI product illustration)"
-            href: /ja/products/lightning-protection/#point-adapter
+            href: /ja/products/lightning-protection/point-adapter/
             secondaryHref: /ja/products/lightning-protection/
             secondaryText: "避雷部品をすべて見る"
           - title: "平面取付ベース 60A／60B、61A／61B"
-            image: /src/assets/images/ccelect/products/lightning-60-61/cutout.png
-            imageAlt: "Flat Surface Point Base 60A／60B、61A／61B (AI product illustration)"
-            href: /ja/products/lightning-protection/#flat-surface-base
+            image: /src/assets/images/ccelect/products/lightning-60-61/ab001-studio.webp
+            imageAlt: 平面用避雷針基台 60A AB001 — AI イメージ
+            imageLabel: 60A · AI イメージ
+            href: /ja/products/lightning-protection/flat-surface-base/
             secondaryHref: /ja/products/lightning-protection/
             secondaryText: "避雷部品をすべて見る"
           - title: "受雷部支持金具 67A／67B"
-            image: /src/assets/images/ccelect/products/lightning-67/cutout.png
-            imageAlt: "Terminal Support 67A／67B (AI product illustration)"
-            href: /ja/products/lightning-protection/#terminal-support
+            image: /src/assets/images/ccelect/products/lightning-67/ab009-studio.webp
+            imageAlt: 避雷針支持金具 67A AB009 — AI イメージ
+            imageLabel: 67A · AI イメージ
+            href: /ja/products/lightning-protection/terminal-support/
             secondaryHref: /ja/products/lightning-protection/
             secondaryText: "避雷部品をすべて見る"
           - title: "大型多目的クランプ 297"
             image: /src/assets/images/ccelect/products/lightning-297/cutout.png
             imageAlt: "Bronze Large Multi Purpose Clamp 297 (AI product illustration)"
-            href: /ja/products/lightning-protection/#multi-clamps
+            href: /ja/products/lightning-protection/multi-clamps/
             secondaryHref: /ja/products/lightning-protection/
             secondaryText: "避雷部品をすべて見る"
           - title: "平面固定クランプ 298A"
             image: /src/assets/images/ccelect/products/lightning-298a/cutout.png
             imageAlt: "Clamp to Flat Surface 298A (AI product illustration)"
-            href: /ja/products/lightning-protection/#flat-surface-clamp
+            href: /ja/products/lightning-protection/flat-surface-clamp/
             secondaryHref: /ja/products/lightning-protection/
             secondaryText: "避雷部品をすべて見る"
     helpHeading: 選定でお困りですか？

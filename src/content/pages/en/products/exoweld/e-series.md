@@ -40,7 +40,7 @@ pageSections:
       - id: erb
         category: Exoweld / E series
         title: ERB
-        description: ERB is an Exoweld E series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: ERB is an Exoweld E series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/erb/diagram.svg
         imageAlt: ERB connection diagram
         specifications:
@@ -49,7 +49,7 @@ pageSections:
       - id: erw
         category: Exoweld / E series
         title: ERW
-        description: ERW is an Exoweld E series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: ERW is an Exoweld E series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/erw/diagram.svg
         imageAlt: ERW connection diagram
         specifications:
@@ -58,7 +58,7 @@ pageSections:
       - id: ert
         category: Exoweld / E series
         title: ERT
-        description: ERT is an Exoweld E series copper exothermic joint model (Demo). Confirm mold and conductor specs with sales.
+        description: ERT is an Exoweld E series copper exothermic joint model. Confirm mold and conductor specs with sales.
         image: /images/ccelect/products/ert/diagram.svg
         imageAlt: ERT connection diagram
         specifications:

@@ -2,19 +2,18 @@
 _schema: default
 permalink: null
 title: WL
-description: WL is a W series wire-to-wire copper exothermic joint for conductor-to-conductor connections.
+description: WL connects copper conductors at a right-angle turn.
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld / W series
     heading: WL
-    summary: WL is a W series wire-to-wire copper exothermic joint for conductor-to-conductor connections.
+    summary: WL connects copper conductors at a right-angle turn.
     description:
       - WL belongs to the W series copper conductor joint family and can be paired with matching molds and welding powder by conductor size.
-      - This page is a product-detail template demo. Confirm final specs, mold numbers, and powder amounts with sales.
       - Before welding, clean conductors, dry the mold, follow safety procedures, and complete ignition and cooling per the manual.
     image: /src/assets/images/ccelect/products/wl/cutout.png
     imageAlt: WL (AI product illustration)
-    imageHint: Click image to enlarge (Demo)
+    imageHint: WL joint illustration
     primaryCta:
       text: Contact sales
       href: /en/contact/
@@ -36,7 +35,5 @@ pageSections:
         value: WL
       - label: Joint family
         value: Copper conductor joints
-      - label: Status
-        value: Demo
-    note: Demo product detail for Exoweld W series. Confirm final specs with sales.
+    note: Include the joint model, cross-sectional area of each conductor and quantity so we can confirm the mold and weld powder charge.
 ---

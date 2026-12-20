@@ -99,6 +99,29 @@ const faviconHref = `${faviconSrc}?v=${faviconVersion}`;
     <!-- Page Layout 可透過這個 slot 加入該頁專屬的 head 內容。 -->
     <slot name="head" />
     <script is:inline>
+      (function () {
+        var KEY = "ccelect-home-theme";
+        function isHome() {
+          var path = location.pathname;
+          return path === "/" || path === "";
+        }
+        function apply() {
+          if (!isHome()) {
+            document.documentElement.removeAttribute("data-home-theme");
+            return;
+          }
+          var stored = "dark";
+          try {
+            stored = localStorage.getItem(KEY) === "light" ? "light" : "dark";
+          } catch (e) {}
+          document.documentElement.setAttribute("data-home-theme", stored);
+        }
+        apply();
+        document.addEventListener("astro:after-swap", apply);
+        document.addEventListener("astro:page-load", apply);
+      })();
+    </script>
+    <script is:inline>
       // 不讓瀏覽器自動回到舊捲動位置，避免切換頁面時上下跳動。
       if ("scrollRestoration" in history) {
         history.scrollRestoration = "manual";

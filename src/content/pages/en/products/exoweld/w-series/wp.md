@@ -2,19 +2,18 @@
 _schema: default
 permalink: null
 title: WP
-description: WP is a W series wire-to-wire copper exothermic joint for conductor-to-conductor connections.
+description: WP joins two overlapping copper conductors running in parallel.
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld / W series
     heading: WP
-    summary: WP is a W series wire-to-wire copper exothermic joint for conductor-to-conductor connections.
+    summary: WP joins two overlapping copper conductors running in parallel.
     description:
       - WP belongs to the W series copper conductor joint family and can be paired with matching molds and welding powder by conductor size.
-      - This page is a product-detail template demo. Confirm final specs, mold numbers, and powder amounts with sales.
       - Before welding, clean conductors, dry the mold, follow safety procedures, and complete ignition and cooling per the manual.
     image: /src/assets/images/ccelect/products/wp/cutout.png
     imageAlt: WP (AI product illustration)
-    imageHint: Click image to enlarge (Demo)
+    imageHint: WP joint illustration
     primaryCta:
       text: Contact sales
       href: /en/contact/
@@ -36,7 +35,5 @@ pageSections:
         value: WP
       - label: Joint family
         value: Copper conductor joints
-      - label: Status
-        value: Demo
-    note: Demo product detail for Exoweld W series. Confirm final specs with sales.
+    note: Include the joint model, cross-sectional area of each conductor and quantity so we can confirm the mold and weld powder charge.
 ---

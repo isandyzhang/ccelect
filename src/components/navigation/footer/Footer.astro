@@ -34,13 +34,32 @@ const {
   >
     <div class="footer-content">
       <div class="content-container">
-        <Image
-          source={homeStyle ? logoAlternateSource || logoSource : logoSource}
-          alternateSource={homeStyle ? undefined : logoAlternateSource}
-          alt={logoAlt}
-          class="footer-logo"
-          useDefaultEditableBinding={false}
-        />
+        {
+          homeStyle ? (
+            <>
+              <Image
+                source={logoAlternateSource || logoSource}
+                alt={logoAlt}
+                class="footer-logo footer-logo-on-dark"
+                useDefaultEditableBinding={false}
+              />
+              <Image
+                source={logoSource}
+                alt={logoAlt}
+                class="footer-logo footer-logo-on-light"
+                useDefaultEditableBinding={false}
+              />
+            </>
+          ) : (
+            <Image
+              source={logoSource}
+              alternateSource={logoAlternateSource}
+              alt={logoAlt}
+              class="footer-logo"
+              useDefaultEditableBinding={false}
+            />
+          )
+        }
       </div>
       <div class="content-container">
         <Bar

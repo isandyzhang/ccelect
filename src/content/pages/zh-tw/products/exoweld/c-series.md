@@ -46,7 +46,7 @@ pageSections:
       - id: cshea
         category: Exoweld ／ C 系列
         title: CSHEA
-        description: CSHEA 為 Exoweld C 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: CSHEA 為 Exoweld C 系列銅熱熔接接點型號。實際熔模與導體規格請洽業務。
         image: /images/ccelect/products/cshea/diagram.svg
         imageAlt: CSHEA 接點示意圖
         specifications:
@@ -55,7 +55,7 @@ pageSections:
       - id: cshta
         category: Exoweld ／ C 系列
         title: CSHTA
-        description: CSHTA 為 Exoweld C 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: CSHTA 為 Exoweld C 系列銅熱熔接接點型號。實際熔模與導體規格請洽業務。
         image: /images/ccelect/products/cshta/diagram.svg
         imageAlt: CSHTA 接點示意圖
         specifications:
@@ -64,7 +64,7 @@ pageSections:
       - id: csves
         category: Exoweld ／ C 系列
         title: CSVES
-        description: CSVES 為 Exoweld C 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: CSVES 為 Exoweld C 系列銅熱熔接接點型號。實際熔模與導體規格請洽業務。
         image: /images/ccelect/products/csves/diagram.svg
         imageAlt: CSVES 接點示意圖
         specifications:
@@ -73,7 +73,7 @@ pageSections:
       - id: cwl
         category: Exoweld ／ C 系列
         title: CWL
-        description: CWL 為 Exoweld C 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: CWL 為 Exoweld C 系列銅熱熔接接點型號。實際熔模與導體規格請洽業務。
         image: /images/ccelect/products/cwl/diagram.svg
         imageAlt: CWL 接點示意圖
         specifications:
@@ -82,7 +82,7 @@ pageSections:
       - id: cwe
         category: Exoweld ／ C 系列
         title: CWE
-        description: CWE 為 Exoweld C 系列銅熱熔接接點型號（Demo）。實際熔模與導體規格請洽業務。
+        description: CWE 為 Exoweld C 系列銅熱熔接接點型號。實際熔模與導體規格請洽業務。
         image: /images/ccelect/products/cwe/diagram.svg
         imageAlt: CWE 接點示意圖
         specifications:

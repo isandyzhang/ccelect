@@ -1,0 +1,111 @@
+---
+import { getCollection } from "astro:content";
+import Image from "@core-elements/image/Image.astro";
+import { localeFromPath } from "@i18n/experience";
+import { parseLocaleId } from "@i18n/config";
+import { getDraftProductPaths, isDraftHref } from "../../../utils/productVisibility";
+import type { CatalogItem } from "./product-catalog/types";
+const current = Astro.url.pathname.replace(/\/?$/, "/");
+const locale = localeFromPath(current);
+const parentPath = current.replace(/[^/]+\/$/, "");
+const parent = parseLocaleId(parentPath.slice(1, -1)).rest;
+const [page] = await getCollection(
+  "pages",
+  ({ id, data }) =>
+    !data.draft && parseLocaleId(id).locale === locale && parseLocaleId(id).rest === parent
+);
+const drafts = await getDraftProductPaths();
+const items = (page?.data.pageSections?.find((block) => Array.isArray(block.items))?.items ??
+  []) as CatalogItem[];
+// Show the nearest entries in the catalog so different models have different recommendations.
+const position = items.findIndex((item) => item.href === current);
+const related = [...items.slice(position + 1), ...items.slice(0, position + 1)]
+  .filter(
+    (item) =>
+      item.image &&
+      item.href &&
+      item.href !== current &&
+      item.href.startsWith(parentPath) &&
+      !isDraftHref(item.href, drafts)
+  )
+  .slice(0, 3);
+const title = { "zh-tw": "相關產品", en: "Related products", ja: "関連製品" }[locale];
+---
+
+{
+  related.length > 0 && (
+    <section
+      class="related-products"
+      data-theme="light"
+    >
+      <h2>{title}</h2>
+      <div>
+        {related.map((item) => (
+          <a href={item.href}>
+            <Image
+              source={item.image!}
+              alt=""
+              widths={[120, 240]}
+              sizes="88px"
+            />
+            <span>{item.title}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+<style>
+  .related-products {
+    max-width: 76rem;
+    padding: 1.75rem 1.5rem 3.5rem;
+    margin: auto;
+    color: #24272b;
+  }
+  h2 {
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+    margin: 0 0 1.2rem;
+  }
+  section > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  a {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--palette-border, #d9e2ee);
+    border-radius: 0.85rem;
+    padding: 1rem;
+    font-weight: 600;
+  }
+  a:hover,
+  a:focus-visible {
+    border-color: var(--palette-brand, #265ca6);
+  }
+  a span:last-child {
+    color: var(--palette-brand, #265ca6);
+  }
+  a :global(.image) {
+    margin: 0;
+  }
+  a :global(img) {
+    width: 100%;
+    height: 4.5rem;
+    object-fit: contain;
+  }
+  @media (max-width: 850px) {
+    section > div {
+      grid-template-columns: 1fr;
+    }
+    a {
+      padding: 0.6rem 1rem;
+    }
+  }
+</style>

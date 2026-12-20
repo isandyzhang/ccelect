@@ -15,6 +15,10 @@ interface Props {
 const { item, fallbackHref, draft = false } = Astro.props as Props;
 
 const href = contactHref(Astro.url.pathname, item.href || fallbackHref);
+const actionLabel =
+  href.split(/[?#]/)[0] === contactHref(Astro.url.pathname)
+    ? messages.askSpecs
+    : messages.viewProduct;
 const gallery =
   item.images && item.images.length > 0
     ? item.images
@@ -28,6 +32,15 @@ const gallery =
   id={item.id}
   data-catalog-card
 >
+  {
+    item.legacyId && (
+      <span
+        class="legacy-anchor"
+        id={item.legacyId}
+        aria-hidden="true"
+      />
+    )
+  }
   <div class:list={["catalog-card-media", gallery.length === 0 && "icon-media"]}>
     {
       gallery.length > 0 ? (
@@ -47,6 +60,7 @@ const gallery =
                   sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw"
                   widths={[320, 480, 640, 960]}
                 />
+                {slide.imageLabel && <span class="catalog-image-label">{slide.imageLabel}</span>}
               </div>
             ))}
           </div>
@@ -133,7 +147,7 @@ const gallery =
         <span class="catalog-card-link catalog-card-link--draft">{messages.planned}</span>
       ) : (
         <span class="catalog-card-link">
-          {messages.viewProduct}
+          {actionLabel}
           <Icon
             name="arrow-right"
             size="none"
@@ -150,7 +164,7 @@ const gallery =
         href={href}
       >
         <span class="sr-only">
-          {messages.viewProduct}: {item.title}
+          {actionLabel}: {item.title}
         </span>
       </a>
     )
@@ -235,6 +249,11 @@ const gallery =
 </script>
 
 <style>
+  .legacy-anchor {
+    position: absolute;
+    top: 0;
+    scroll-margin-top: 9rem;
+  }
   .catalog-card {
     background: #fff;
     border: 1px solid var(--color-border);
@@ -325,10 +344,22 @@ const gallery =
   }
 
   .catalog-card-slide {
+    position: relative;
     flex: 0 0 100%;
     height: 100%;
     min-width: 100%;
     scroll-snap-align: start;
+  }
+
+  .catalog-image-label {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.5rem;
+    padding: 0.1rem 0.35rem;
+    background: #ffffffeb;
+    color: #51565b;
+    font-size: 0.75rem;
+    border-radius: 0.2rem;
   }
 
   .catalog-card-media :global(.image),
@@ -340,7 +371,7 @@ const gallery =
     width: 100%;
   }
 
-  .catalog-card-media :global(img) {
+  .catalog-card-slide :global(img) {
     background: transparent;
     box-sizing: border-box;
     height: 100% !important;
@@ -352,15 +383,15 @@ const gallery =
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .catalog-card:hover .catalog-card-media :global(img),
-    .catalog-card:focus-within .catalog-card-media :global(img) {
+    .catalog-card:hover .catalog-card-slide :global(img),
+    .catalog-card:focus-within .catalog-card-slide :global(img) {
       transform: scale(1.05);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .catalog-card,
-    .catalog-card-media :global(img) {
+    .catalog-card-slide :global(img) {
       transition: none;
     }
 
@@ -434,7 +465,7 @@ const gallery =
   .catalog-card-media.icon-media {
     align-items: center;
     background: #fff;
-    color: var(--color-text-brand);
+    color: #8a431e;
     display: flex;
     justify-content: center;
   }
@@ -512,13 +543,14 @@ const gallery =
 
   .catalog-card-link {
     align-items: center;
-    color: var(--color-text-brand);
+    color: #88421d;
     display: flex;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     gap: var(--spacing-sm);
     margin-top: auto;
-    padding-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ebe8e3;
   }
 
   .catalog-card-link--draft {

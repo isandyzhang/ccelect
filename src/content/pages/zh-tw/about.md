@@ -184,7 +184,7 @@ pageSections:
                       color: brand
                     date: '2003'
                     heading: ISO 9001
-                    text: 品質系統轉為 ISO 9001；現行證書版本另列於認證區。
+                    text: 品質管理系統轉為 ISO 9001。
               - _component: page-sections/features/business-scope
                 eyebrowText: 營業項目
                 heading: 四大業務範圍
@@ -315,31 +315,19 @@ pageSections:
                 backgroundColor: base
                 table:
                   headers:
-                    - text: 認証
+                    - text: 認證與登錄
                       hideText: false
-                    - text: 頒授日期
+                    - text: 範圍與效期
                       hideText: false
                   sections:
-                    - sectionName: ISO認證
+                    - sectionName: 品質管理與產品登錄
                       rows:
                         - cells:
                             - ISO 9001:2015
-                            - 證書所載（效期至 2026-11-25，以 QR 驗證為準）
+                            - DQS 證書 20000504 QM15，2026-11-17 核發，有效至 2029-09-30。
                         - cells:
-                            - UL 467
-                            - —
-                        - cells:
-                            - IEEE Std. 837
-                            - —
-                        - cells:
-                            - IEEE Std. 80
-                            - —
-                        - cells:
-                            - IEEE Std. 1100
-                            - —
-                        - cells:
-                            - NEC Article 250
-                            - —
+                            - UL Product iQ · E305374
+                            - 接地與搭接設備，涵蓋文件所列的熱熔接連接系統型號。請核對產品上的 UL 標誌。
               - _component: page-sections/builders/custom-section
                 maxContentWidth: 2xl
                 paddingHorizontal: md
@@ -357,7 +345,6 @@ pageSections:
                   - _component: building-blocks/core-elements/image
                     source: /src/assets/images/ccelect/certifications/iso-9001-2015-certificate.jpg
                     alt: 集集電工業 ISO 9001:2015 品質管理系統證書
-                    aspectRatio: landscape
                     rounded: true
                   - _component: building-blocks/core-elements/text
                     alignmentHorizontal: center
