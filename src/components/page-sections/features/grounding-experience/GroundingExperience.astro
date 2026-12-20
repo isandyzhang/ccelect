@@ -18,14 +18,14 @@ const sceneSizes = "100vw";
 const annotations = [
   {
     model: "wt",
-    title: "T 接",
+    title: "T 形熔接",
     photo: wtJoint,
     alt: "WT 銅導體 T 形熔接接頭實拍",
     x: 289,
     y: 509,
     marks: "M269 495L289 509M266 514L313 504",
     leader: "M289 509L227 566",
-    card: "left: 2%; top: 78.611%;",
+    card: "left: 17.734375%; top: 78.611%;",
   },
   {
     model: "wx",
@@ -200,11 +200,11 @@ const annotations = [
           <div class="anno-labels">
             {
               annotations.map(({ model, title, photo, alt, card }) => (
-                <div
+                <a
+                  href={`/products/exoweld/w-series/${model}/`}
                   class:list={["anno-label", `anno-label--${model}`]}
                   data-model={model}
                   id={`${id}-${model}`}
-                  tabindex="0"
                   style={card}
                 >
                   <span class="anno-photo">
@@ -223,7 +223,8 @@ const annotations = [
                     <span class="anno-model">{model.toUpperCase()}</span>
                     <strong class="anno-text">{title}</strong>
                   </span>
-                </div>
+                  <span class="anno-action" aria-hidden="true">查看接點 →</span>
+                </a>
               ))
             }
           </div>
@@ -250,8 +251,8 @@ const annotations = [
     --copper-base: 1;
     --copper-gray: 0;
     --anno-progress: 1;
-    --hotspot-red: #ef4444;
-    --hotspot-red-light: #fca5a5;
+    --hotspot-copper: #f18b42;
+    --hotspot-copper-light: #ffd19e;
     background: #000;
     color: #e8e8e8;
   }
@@ -429,16 +430,16 @@ const annotations = [
     vector-effect: non-scaling-stroke;
   }
   .anno-leader {
-    stroke: rgb(249 178 94 / 58%);
+    stroke: rgb(242 166 99 / 45%);
     stroke-width: 1;
   }
   .anno-overlay g[data-active] .anno-leader {
     stroke: rgb(249 178 94 / 85%);
   }
   .anno-joint {
-    stroke: var(--hotspot-red-light);
+    stroke: var(--hotspot-copper-light);
     stroke-width: 2;
-    filter: drop-shadow(0 0 4px var(--hotspot-red));
+    filter: drop-shadow(0 0 4px var(--hotspot-copper));
     opacity: 0;
   }
   .anno-overlay g[data-active] .anno-joint {
@@ -472,12 +473,12 @@ const annotations = [
   }
   .anno-beacon,
   .anno-beacon::after {
-    width: 0.7rem;
-    height: 0.7rem;
-    border: 1px solid var(--hotspot-red-light);
+    width: 0.6rem;
+    height: 0.6rem;
+    border: 1px solid var(--hotspot-copper-light);
     border-radius: 50%;
-    background: var(--hotspot-red);
-    box-shadow: 0 0 10px rgb(239 68 68 / 75%);
+    background: var(--hotspot-copper);
+    box-shadow: 0 0 10px rgb(241 139 66 / 75%);
   }
   .anno-beacon {
     position: relative;
@@ -530,7 +531,7 @@ const annotations = [
     outline-offset: 3px;
   }
   .anno-hotspot:focus-visible {
-    outline: 2px solid var(--hotspot-red-light);
+    outline: 2px solid var(--hotspot-copper-light);
     outline-offset: 3px;
   }
   .anno-labels {
@@ -541,26 +542,20 @@ const annotations = [
   .anno-label {
     display: flex;
     align-items: center;
-    gap: clamp(0.5rem, 1vw, 0.85rem);
-    padding: 0.625rem;
-    border: 1px solid rgb(255 255 255 / 10%);
-    border-left-color: #d28339;
-    border-radius: 0.75rem;
-    color: #fff;
-    background: rgb(23 23 23 / 80%);
-    backdrop-filter: blur(12px);
+    gap: 0.65rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 21%);
+    border-radius: 0.4rem;
+    color: #faf8f5;
+    background: rgb(20 21 22 / 95%);
     text-decoration: none;
   }
   .anno-photo {
     display: block;
     flex: none;
-    width: clamp(3rem, 6vw, 6rem);
+    width: clamp(3rem, 5vw, 4.25rem);
     aspect-ratio: 1;
-    overflow: hidden;
-    padding: 0.25rem;
-    border: 1px solid rgb(245 158 11 / 40%);
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 35%, #262626, #0a0a0a);
+    filter: brightness(1.25);
   }
   .anno-photo picture,
   .anno-photo img {
@@ -576,16 +571,33 @@ const annotations = [
   .anno-model {
     color: #ffc584;
     font:
-      700 clamp(1.25rem, 2vw, 1.625rem) / 1.1 ui-monospace,
+      600 0.8125rem / 1.1 ui-monospace,
       monospace;
   }
   .anno-text {
     font-size: 1rem;
     line-height: 1.25;
   }
-  .anno-label:hover .anno-text,
-  .anno-label:focus-visible .anno-text {
-    color: #ffd4a0;
+  .anno-label:is(:hover, :focus-visible, [data-active]) {
+    border-color: #d99558;
+  }
+  .anno-action {
+    margin-left: auto;
+    color: #ffc584;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  @media (width >= 768px) {
+    .anno-action {
+      display: none;
+    }
+    .anno-label:is(:hover, :focus-visible, [data-active]) .anno-action {
+      display: block;
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      line-height: 1;
+    }
   }
   [hidden] {
     display: none !important;
@@ -630,6 +642,7 @@ const annotations = [
   @media (width >= 768px) {
     grounding-flow[data-interactive] .grounding-map {
       --we-card-space: 7rem;
+      container-type: inline-size;
       width: min(100%, 1440px, calc((100svh - 15rem) * 16 / 9));
       min-width: min(100%, 28rem);
       padding-top: var(--we-card-space);
@@ -642,8 +655,8 @@ const annotations = [
     grounding-flow[data-interactive] .anno-label {
       position: absolute;
       z-index: 2;
-      width: max-content;
-      max-width: 31%;
+      width: min(12rem, 24%);
+      transform: translateX(-50%);
       visibility: hidden;
       pointer-events: auto;
       opacity: 0;
@@ -654,19 +667,35 @@ const annotations = [
         visibility 160ms;
     }
     grounding-flow[data-interactive] .anno-label--we {
-      right: 2%;
+      left: 82.96875%;
       bottom: 100%;
-      width: min(20rem, 55%);
-      max-width: none;
-    }
-    .anno-label--we .anno-photo {
-      width: 3.75rem;
     }
     grounding-flow[data-interactive] .anno-label[data-active],
     grounding-flow[data-interactive] .anno-label[data-revealed] {
       visibility: visible;
       opacity: 1;
       translate: 0;
+    }
+  }
+  @container (width < 1000px) {
+    .playback {
+      left: auto;
+      right: 12px;
+    }
+  }
+  @container (width < 800px) {
+    .anno-label {
+      gap: 0.35rem;
+      padding: 0.35rem;
+    }
+    .anno-photo {
+      width: min(2.5rem, 7cqw);
+    }
+    .anno-text {
+      font-size: 0.875rem;
+    }
+    .anno-label:is(:hover, :focus-visible, [data-active]) .anno-action {
+      display: none;
     }
   }
   @media (width < 768px) {
@@ -685,11 +714,12 @@ const annotations = [
       min-height: 100svh;
       position: sticky;
     }
+    grounding-flow {
+      min-width: 0;
+    }
     .grounding-heading {
-      top: auto;
-      bottom: 0;
-      left: 0;
-      inset-inline-start: 0;
+      position: static;
+      max-width: none;
       width: 100%;
       padding: 1.35rem 1rem 1.5rem;
       background: linear-gradient(
@@ -715,7 +745,7 @@ const annotations = [
       margin-right: 0;
     }
     .grounding-stage {
-      margin-inline: -0.5rem;
+      margin-inline: 0;
     }
     .anno-leader,
     .anno-bridge,
@@ -732,15 +762,15 @@ const annotations = [
       place-items: center;
       width: 1.55rem;
       height: 1.55rem;
-      border: 1px solid var(--hotspot-red);
+      border: 1px solid var(--hotspot-copper);
       border-radius: 50%;
-      color: #ffe4e6;
-      background: #2b1010;
-      box-shadow: 0 0 10px rgb(239 68 68 / 55%);
+      color: #ffe6ca;
+      background: #28190e;
+      box-shadow: 0 0 10px rgb(241 139 66 / 55%);
     }
     .anno-hotspot[data-active] .anno-number {
-      color: #2b1010;
-      background: var(--hotspot-red-light);
+      color: #28190e;
+      background: var(--hotspot-copper-light);
     }
     .anno-labels {
       display: flex;

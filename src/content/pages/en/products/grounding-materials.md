@@ -27,9 +27,16 @@ pageSections:
       - id: copper-busbars
         category: Conductors
         title: Copper busbars
-        description: High-conductivity busbars for grounding buses and equipotential bonding.
+        description: High-conductivity busbars for grounding buses and equipotential bonding. Images also show an EBD450 assembly, with a retouched view and original photograph for comparison. Contact us to confirm available specifications.
         image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
         imageAlt: Copper busbar
+        images:
+          - image: /src/assets/images/ccelect/products/copper-busbar/ebd450-retouched.webp
+            imageAlt: EBD450 busbar (AI-adjusted background and lighting)
+          - image: /src/assets/images/ccelect/products/copper-busbar/ebd450-original.webp
+            imageAlt: EBD450 busbar original photograph
+          - image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
+            imageAlt: Copper busbar
         specifications:
           - C1020BB
           - C1100BB

@@ -77,24 +77,27 @@ const isSpacexBand = classNames.includes("home-spacex-band");
             data-children-prop="buttonSections"
           />
         </div>
-        <div
-          class="home-spacex-media"
-          aria-hidden="true"
-        >
-          {
-            imageSource ? (
+        {
+          imageSource ? (
+            <div
+              class="home-spacex-media"
+              aria-hidden="true"
+            >
               <Image
                 source={imageSource}
                 alt={imageAlt || ""}
                 aspectRatio="none"
                 background={true}
                 rounded={false}
+                sizes="100vw"
+                widths={[960, 1280, 1920, 2400]}
+                quality={86}
                 data-prop-src="imageSource"
                 data-prop-alt="imageAlt"
               />
-            ) : null
-          }
-        </div>
+            </div>
+          ) : null
+        }
       </div>
     ) : (
       <>

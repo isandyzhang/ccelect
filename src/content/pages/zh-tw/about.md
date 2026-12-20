@@ -90,6 +90,43 @@ pageSections:
                     alignmentHorizontal: start
                     text: >-
                       集集電工業股份有限公司成立於 1979 年，製造接地用鋁熱熔接材料與石墨模具。1981 年通過台電型式試驗。1987 年與美國 ERICO 技術合作，並提供接地設計、土壤電阻測量與現場施工。1999 年熔接試樣通過 UL 檢驗（File E305374）。品質系統自 2003 年起依 ISO 9001 運作。
+              - _component: page-sections/features/feature-grid
+                id: factory-manufacturing
+                eyebrowText: 廠內製造
+                heading: 從石墨模具到熔接劑
+                subtext: 走進集集電的製造現場，查看模具加工與熔接劑充填。
+                featureGrid:
+                  features:
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: 石墨模具加工
+                      description: 廠內石墨模具加工現場。
+                      image:
+                        source: /src/assets/images/ccelect/factory/mold-machining.webp
+                        alt: 石墨模具加工
+                        aspectRatio: landscape
+                        rounded: true
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: 加工中的模具
+                      description: 工作台上的石墨模具與加工工具。
+                      image:
+                        source: /src/assets/images/ccelect/factory/molds-on-bench.webp
+                        alt: 加工中的模具
+                        aspectRatio: landscape
+                        rounded: true
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: 熔接劑充填
+                      description: 熔接劑充填作業實景。
+                      image:
+                        source: /src/assets/images/ccelect/factory/weld-powder-filling.webp
+                        alt: 熔接劑充填
+                        aspectRatio: landscape
+                        rounded: true
+                  gridMaxWidth: 2xl
+                  gridBackgroundMaxWidth: none
+                  backgroundColor: base
+                maxContentWidth: 2xl
+                paddingVertical: 2xl
+                backgroundColor: base
               - _component: page-sections/info-blocks/timeline
                 eyebrowIcon: {}
                 eyebrowText: 公司沿革

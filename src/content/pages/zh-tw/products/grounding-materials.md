@@ -27,9 +27,16 @@ pageSections:
       - id: copper-busbars
         category: 接地導體
         title: 接地銅排
-        description: 高導電性銅排，適用於接地匯流、配電盤與設備等電位連接。
+        description: 高導電性銅排，適用於接地匯流、配電盤與設備等電位連接。 圖片另展示 EBD450 組件，提供整理版與原始實拍對照；實際供應規格請洽業務。
         image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
         imageAlt: 接地銅排
+        images:
+          - image: /src/assets/images/ccelect/products/copper-busbar/ebd450-retouched.webp
+            imageAlt: EBD450 銅排實品（背景與亮度經 AI 調整）
+          - image: /src/assets/images/ccelect/products/copper-busbar/ebd450-original.webp
+            imageAlt: EBD450 銅排原始實拍
+          - image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
+            imageAlt: 接地銅排
         iconName: bars-3
         specifications:
           - C1020BB

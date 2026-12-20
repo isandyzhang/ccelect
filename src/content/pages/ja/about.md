@@ -90,6 +90,43 @@ pageSections:
                     alignmentHorizontal: start
                     text: >-
                       集集電工業は 1979 年に創業し、接地用テルミット溶接材料と黒鉛金型を製造しています。1981 年に台湾電力のタイプ試験に合格。1987 年に米国 ERICO と技術提携し、接地設計、土壌抵抗率測定、現場施工を提供しています。1999 年に溶接試料が UL 試験に合格（File E305374）。品質システムは 2003 年から ISO 9001 で運用しています。
+              - _component: page-sections/features/feature-grid
+                id: factory-manufacturing
+                eyebrowText: 製造現場
+                heading: 石墨金型から溶接剤まで
+                subtext: 集集電の工場で行う石墨金型の加工と溶接剤の充填をご紹介します。
+                featureGrid:
+                  features:
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: 石墨金型の加工
+                      description: 工場内での石墨金型加工作業。
+                      image:
+                        source: /src/assets/images/ccelect/factory/mold-machining.webp
+                        alt: 石墨金型の加工
+                        aspectRatio: landscape
+                        rounded: true
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: 作業台の金型
+                      description: 加工中の石墨金型と加工工具。
+                      image:
+                        source: /src/assets/images/ccelect/factory/molds-on-bench.webp
+                        alt: 作業台の金型
+                        aspectRatio: landscape
+                        rounded: true
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: 溶接剤の充填
+                      description: 溶接剤の充填作業の様子。
+                      image:
+                        source: /src/assets/images/ccelect/factory/weld-powder-filling.webp
+                        alt: 溶接剤の充填
+                        aspectRatio: landscape
+                        rounded: true
+                  gridMaxWidth: 2xl
+                  gridBackgroundMaxWidth: none
+                  backgroundColor: base
+                maxContentWidth: 2xl
+                paddingVertical: 2xl
+                backgroundColor: base
               - _component: page-sections/info-blocks/timeline
                 eyebrowIcon: {}
                 eyebrowText: 沿革

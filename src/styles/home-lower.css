@@ -23,6 +23,10 @@
     width: 100%;
   }
 
+  .home-spacex-band .home-spacex-inner:not(:has(.home-spacex-media)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .home-spacex-band.is-flipped .home-spacex-inner {
     direction: rtl;
   }
@@ -219,23 +223,151 @@
     }
   }
 
+  #credentials.home-spacex-band .home-spacex-inner,
+  #credentials.home-spacex-band.is-flipped .home-spacex-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: min(78vh, 42rem);
+    direction: ltr;
+  }
+
+  #credentials.home-spacex-band .home-spacex-media {
+    position: absolute;
+    inset: 0;
+    order: 0;
+    z-index: 0;
+    min-height: 100%;
+  }
+
+  #credentials.home-spacex-band .home-spacex-media img {
+    object-position: 62% 42%;
+  }
+
+  #credentials.home-spacex-band .home-spacex-copy {
+    position: relative;
+    z-index: 1;
+    order: 0;
+    justify-content: center;
+    max-width: min(42rem, 100%);
+    min-height: inherit;
+    background: linear-gradient(
+      90deg,
+      rgb(5 5 5 / 0.92) 0%,
+      rgb(5 5 5 / 0.8) 46%,
+      rgb(5 5 5 / 0.42) 74%,
+      transparent 100%
+    );
+  }
+
+  @media (width < 960px) {
+    #credentials.home-spacex-band .home-spacex-inner {
+      min-height: min(86vh, 38rem);
+    }
+
+    #credentials.home-spacex-band .home-spacex-media img {
+      object-position: 58% 38%;
+    }
+
+    #credentials.home-spacex-band .home-spacex-copy {
+      justify-content: flex-end;
+      max-width: none;
+      padding: 9rem 1.25rem 2rem;
+      background: linear-gradient(
+        0deg,
+        rgb(5 5 5 / 0.94) 0%,
+        rgb(5 5 5 / 0.8) 36%,
+        rgb(5 5 5 / 0.34) 68%,
+        transparent 100%
+      );
+    }
+  }
+
   #products.home-products {
-    background: linear-gradient(180deg, #f4f7fb 0%, #eef2f7 55%, #e8edf4 100%);
+    background: #050505;
+    isolation: isolate;
   }
 
   #products.home-products > .outer-content > .content {
     padding-block: 0;
   }
 
+  #products.home-products product-showcase.is-light-split .showcase-media::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    height: clamp(10rem, 42%, 18rem);
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgb(5 5 5 / 0.22) 32%,
+      rgb(5 5 5 / 0.72) 68%,
+      #050505 100%
+    );
+  }
+
   #project-fields.home-projects {
-    background: linear-gradient(#050505, #0b0a09 65%, #050505);
+    background: #050505;
 
     > .outer-content > .content {
-      padding-top: clamp(2rem, 5vw, 3.5rem);
+      padding-top: clamp(1.25rem, 3.5vh, 2.25rem);
+      padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
     }
 
     .feature-grid-content {
-      display: none;
+      background: #050505;
+      padding-bottom: clamp(1.75rem, 3.2vw, 2.75rem);
+
+      > .outer-content > .content {
+        padding-top: 0;
+      }
+    }
+
+    .feature-grid-content .eyebrow,
+    .feature-grid-content .heading,
+    .feature-grid-content .feature-grid-subtext,
+    .feature-grid-content .simple-text-content,
+    .feature-grid-content .heading-inner,
+    .feature-grid-content .text-inner {
+      text-align: start;
+    }
+
+    .feature-grid-content .eyebrow {
+      margin: 0 0 0.85rem;
+    }
+
+    .feature-grid-content .eyebrow .simple-text-content {
+      color: #d5b58b;
+      font-size: clamp(0.65rem, 0.9vw, 0.75rem);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .feature-grid-content .heading {
+      margin: 0;
+    }
+
+    .feature-grid-content .heading-inner {
+      color: #fff;
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .feature-grid-content .feature-grid-subtext {
+      --color-text: #d8d2c8;
+      color: #d8d2c8;
+      max-width: 40em;
+      margin-top: 0.95rem;
+    }
+
+    .feature-grid-content .text-inner {
+      font-size: clamp(0.875rem, 1.1vw, 1.05rem);
+      line-height: 1.7;
     }
 
     .bento-box-grid-inner {
@@ -273,6 +405,12 @@
       .bento-box-grid-item:nth-child(-n + 2) .feature-item > .card-inner {
         min-height: clamp(17rem, 27vw, 24rem);
       }
+    }
+  }
+
+  @media (width < 960px) {
+    #products.home-products {
+      --showcase-copy-bottom: 4rem;
     }
   }
 

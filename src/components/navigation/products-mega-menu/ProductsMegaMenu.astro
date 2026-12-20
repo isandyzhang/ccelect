@@ -136,8 +136,8 @@ const regionLabel = label || copy.products;
       --mega-link-secondary: clamp(0.9375rem, 0.78rem + 0.32vw, 1.0625rem);
       --mega-pad-block: clamp(2.5rem, 4vw, 3.5rem);
       --mega-pad-inline: clamp(1.5rem, 5vw, 3rem);
-      --mega-gap: clamp(2rem, 4vw, 3.5rem);
-      --mega-max: 78rem;
+      --mega-gap: clamp(1.25rem, 2.2vw, 2.25rem);
+      --mega-max: 90rem;
 
       background: var(--color-bg-surface);
       border-bottom: 1px solid rgb(0 0 0 / 8%);
@@ -205,7 +205,7 @@ const regionLabel = label || copy.products;
       align-items: start;
       display: grid;
       gap: var(--mega-gap);
-      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
     .products-mega-menu__column {
@@ -279,11 +279,11 @@ const regionLabel = label || copy.products;
       cursor: default;
     }
 
-    /* ~Apple medium desktop: tighten band, keep 5 cols if possible */
+    /* Medium desktop: keep six columns so 型錄瀏覽 stays on the right */
     @media (max-width: 84rem) {
       .products-mega-menu {
-        --mega-max: 72rem;
-        --mega-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+        --mega-max: 84rem;
+        --mega-gap: clamp(1rem, 1.8vw, 1.75rem);
       }
     }
 
@@ -310,6 +310,10 @@ const regionLabel = label || copy.products;
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
         row-gap: 0.65rem;
+      }
+
+      .products-mega-menu__column:last-child {
+        grid-column: 3;
       }
     }
 

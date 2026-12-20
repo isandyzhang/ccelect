@@ -37,6 +37,7 @@
 | --- | --- |
 | [products/缺少實拍的產品.md](./products/缺少實拍的產品.md) | 網站尚缺實拍的產品清單 |
 | [../assets/source/ccelect/inventory/README.md](../assets/source/ccelect/inventory/README.md) | 庫存照片。依品名編號分類，尚未選進網站 |
+| [../assets/source/ccelect/factory/2026-12-10/README.md](../assets/source/ccelect/factory/2026-12-10/README.md) | 2026-12-10 廠區照片與影片。首頁 Quality Journey 使用 1639 檢視石墨模具 |
 
 ## 作業程序
 

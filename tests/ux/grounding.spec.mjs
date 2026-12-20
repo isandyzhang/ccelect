@@ -95,18 +95,18 @@ test("grounding waits for every image and reveals the current scroll frame", asy
   await scrollToProgress(page, 0.8);
   await expect(revealedCards).toHaveCount(0);
   await scrollToProgress(page, 0.84);
-  await expect(revealedCards.locator(".anno-text")).toHaveText(["T 接"]);
+  await expect(revealedCards.locator(".anno-text")).toHaveText(["T 形熔接"]);
   await scrollToProgress(page, 0.88);
-  await expect(revealedCards.locator(".anno-text")).toHaveText(["T 接", "十字熔接"]);
+  await expect(revealedCards.locator(".anno-text")).toHaveText(["T 形熔接", "十字熔接"]);
   await scrollToProgress(page, 0.94);
-  await expect(revealedCards.locator(".anno-text")).toHaveText(["T 接", "十字熔接", "直通熔接"]);
+  await expect(revealedCards.locator(".anno-text")).toHaveText(["T 形熔接", "十字熔接", "直通熔接"]);
   await expect(revealedCards.last()).toHaveCSS("opacity", "1");
   const weCard = await revealedCards.last().boundingBox();
   const factoryImage = await scene.locator("img.scene-structures").boundingBox();
   expect(weCard.y + weCard.height).toBeLessThanOrEqual(factoryImage.y + 1);
   await expect(scene.locator(".anno-overlay g[data-revealed]")).toHaveCount(3);
   for (const [model, title] of [
-    ["wt", "T 接"],
+    ["wt", "T 形熔接"],
     ["wx", "十字熔接"],
     ["we", "直通熔接"],
   ]) {
@@ -117,7 +117,7 @@ test("grounding waits for every image and reveals the current scroll frame", asy
     await hotspot.hover();
     await expect(hotspot).toHaveAttribute("aria-expanded", "true");
     await expect(callout.locator(".anno-details > *")).toHaveText([model.toUpperCase(), title]);
-    await expect(callout.locator(".anno-model")).toHaveCSS("font-size", "26px");
+    await expect(callout.locator(".anno-model")).toHaveCSS("font-size", "13px");
     await expect(callout).toBeVisible();
     await expect(scene.locator(".anno-overlay g[data-active]")).toHaveCount(1);
     await expect(route.locator(".anno-leader")).toHaveCSS("stroke-width", "1px");
@@ -141,7 +141,7 @@ test("grounding waits for every image and reveals the current scroll frame", asy
   await expect(scene.locator(".anno-label[data-active]")).toHaveCount(0);
   await expect(revealedCards).toHaveCount(3);
   await scene.getByRole("button", { name: "暫停動畫" }).click();
-  await expect(we.locator(".anno-beacon")).toHaveCSS("background-color", "rgb(239, 68, 68)");
+  await expect(we.locator(".anno-beacon")).toHaveCSS("background-color", "rgb(241, 139, 66)");
   expect(
     await we
       .locator(".anno-beacon")
@@ -178,7 +178,7 @@ test("grounding waits for every image and reveals the current scroll frame", asy
   expect(errors).toEqual([]);
   await scrollToProgress(page, 0.95);
   await scene.locator('.anno-label[data-model="we"]').click();
-  await expect(page).toHaveURL(/\/(?:$|\?|#)/);
+  await expect(page).toHaveURL(/\/products\/exoweld\/w-series\/we\/$/);
 });
 
 test("homepage hero copy holds its position on entry and while fading out", async ({ page }) => {
@@ -260,7 +260,7 @@ test("grounding reveals mobile layers before synchronizing the carousel and numb
   await expect(hotspots.nth(0)).toHaveAttribute("aria-current", "true");
   await expect(hotspots.nth(0).locator(".anno-number")).toHaveCSS(
     "background-color",
-    "rgb(252, 165, 165)"
+    "rgb(255, 209, 158)"
   );
   await hotspots.nth(2).tap();
   await expect(hotspots.nth(2)).toHaveAttribute("aria-current", "true");
@@ -272,10 +272,10 @@ test("grounding reveals mobile layers before synchronizing the carousel and numb
   await scrollToProgress(page, 0.95);
   const wtCard = carousel.locator('.anno-label[data-model="wt"]');
 
-  await expect(wtCard.locator(".anno-details > *")).toHaveText(["WT", "T 接"]);
-  await expect(wtCard.locator(".anno-model")).toHaveCSS("font-size", "20px");
+  await expect(wtCard.locator(".anno-details > *")).toHaveText(["WT", "T 形熔接"]);
+  await expect(wtCard.locator(".anno-model")).toHaveCSS("font-size", "13px");
   await wtCard.tap();
-  await expect(page).toHaveURL(/\/(?:$|\?|#)/);
+  await expect(page).toHaveURL(/\/products\/exoweld\/w-series\/wt\/$/);
 });
 
 test("grounding tolerates a failed image and respects reduced motion", async ({ page }) => {

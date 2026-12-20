@@ -6,7 +6,7 @@
 
 | 目錄 | 用途與命名 |
 | --- | --- |
-| `home/` | 首頁：`ignition-poster.jpg`、`product-display.webp` |
+| `home/` | 首頁：`ignition-poster.jpg`、`product-display.webp`、`credentials-mold-inspect.jpg` |
 | `projects/` | 工程實績與施工照片 |
 | `products/<model>/` | 各型號的去背圖、圖面、實拍照片 |
 | `accessories/` | 配件與工具情境成品 |
@@ -59,6 +59,7 @@ WP、WL、WXL 的 `cutout.png` 是參照 WX 材質生成的 AI 示意圖，不�
 - `assets/source/ccelect/products/`：產品原始照片。
 - `assets/source/ccelect/accessories/`：配件原始照片；相機編號保留在描述性檔名中，方便回查。鍊條模夾使用影片在 `accessories/clamp-chain/usage/`。
 - `assets/source/ccelect/inventory/`：庫存照片。依品名編號分類，對照 `庫存圖片清單.xlsx`，尚未選進網站。
+- `assets/source/ccelect/factory/`：廠區拍攝。`2026-12-10/` 是當日的照片與影片。首頁 Quality Journey 使用其中 `1639-檢視石墨模具.jpg` 的裁切加強版 `home/credentials-mold-inspect.jpg`。
 - `assets/archive/ccelect/public/`：舊公開素材、未採用版本與修圖前備份。
 - `assets/archive/ccelect/astro/`：原本放在 Astro 素材區但已無引用的舊圖。
 

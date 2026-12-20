@@ -17,7 +17,7 @@ const {
 } = Astro.props;
 const resolvedCopySide = copySide === "end" ? "end" : "start";
 const uid = `weld-${crypto.randomUUID()}`;
-const photoSizes = "(width < 768px) 92vw, (width < 1210px) 46vw, 640px";
+const photoSizes = "100vw";
 const paint = (name: string) => `url(#${uid}-${name})`;
 const chapters = [
   { title: "精準成型", label: "開模", text: "從模腔到導體，讓連接細節清晰可見。" },
@@ -594,8 +594,8 @@ const chapters = [
     color: #eee9df;
   }
   product-showcase.is-light-split {
-    background: linear-gradient(180deg, #f4f7fb 0%, #eef2f7 55%, #e8edf4 100%);
-    color: #172234;
+    background: #050505;
+    color: #eee9df;
   }
   .showcase-media {
     aspect-ratio: 16 / 10;
@@ -604,14 +604,13 @@ const chapters = [
     background: #050505;
   }
   product-showcase.is-light-split .showcase-media {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    align-items: center;
-    gap: clamp(1.25rem, 3vw, 3rem);
+    display: block;
+    position: relative;
     aspect-ratio: auto;
-    min-height: clamp(28rem, 62vh, 40rem);
-    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem);
-    background: transparent;
+    min-height: min(78vh, 42rem);
+    padding: 0;
+    background: #111214;
+    overflow: hidden;
   }
   .showcase-copy {
     position: absolute;
@@ -635,13 +634,20 @@ const chapters = [
     pointer-events: none;
   }
   product-showcase.is-light-split .showcase-copy {
-    position: relative;
-    inset: auto;
-    z-index: 1;
-    width: auto;
-    max-width: 32rem;
-    padding: 0;
-    background: none;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 3;
+    width: min(42%, 34rem);
+    max-width: 100%;
+    padding: clamp(1.5rem, 4.5vw, 3.75rem) clamp(1.5rem, 5vw, 4.75rem);
+    background: linear-gradient(
+      90deg,
+      rgb(5 5 5 / 0.9) 0%,
+      rgb(5 5 5 / 0.72) 38%,
+      rgb(5 5 5 / 0.28) 68%,
+      transparent 100%
+    );
   }
   product-showcase.is-flipped:not(.is-light-split) .showcase-copy {
     left: auto;
@@ -658,9 +664,19 @@ const chapters = [
       );
   }
   product-showcase.is-light-split.is-flipped .showcase-media {
-    direction: rtl;
+    direction: ltr;
   }
-  product-showcase.is-light-split.is-flipped .showcase-copy,
+  product-showcase.is-light-split.is-flipped .showcase-copy {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    background: linear-gradient(
+      270deg,
+      rgb(5 5 5 / 0.94) 0%,
+      rgb(5 5 5 / 0.84) 42%,
+      rgb(5 5 5 / 0.42) 72%,
+      transparent 100%
+    );
+  }
   product-showcase.is-light-split.is-flipped .product-photo {
     direction: ltr;
   }
@@ -673,7 +689,7 @@ const chapters = [
     text-transform: uppercase;
   }
   product-showcase.is-light-split .showcase-eyebrow {
-    color: #265ca6;
+    color: #d5b58b;
   }
   .showcase-heading {
     margin: 0;
@@ -684,7 +700,7 @@ const chapters = [
     line-height: 1.15;
   }
   product-showcase.is-light-split .showcase-heading {
-    color: #172234;
+    color: #fff;
     font-size: clamp(2rem, 4vw, 3.25rem);
   }
   .showcase-subtext {
@@ -695,7 +711,7 @@ const chapters = [
     line-height: 1.7;
   }
   product-showcase.is-light-split .showcase-subtext {
-    color: #5e6878;
+    color: #d8d2c8;
   }
   .showcase-cta {
     pointer-events: auto;
@@ -722,13 +738,13 @@ const chapters = [
     color: #050505;
   }
   product-showcase.is-light-split .showcase-cta {
-    border-color: #172234;
-    color: #172234;
+    border-color: #fff;
+    color: #fff;
   }
   product-showcase.is-light-split .showcase-cta:hover {
-    background: #172234;
-    border-color: #172234;
-    color: #fff;
+    background: #fff;
+    border-color: #fff;
+    color: #050505;
   }
   .showcase-cta span {
     font-size: 1.05em;
@@ -744,10 +760,9 @@ const chapters = [
     inset: 0;
   }
   product-showcase.is-light-split .product-photo {
-    position: relative;
-    inset: auto;
-    display: grid;
-    place-items: center;
+    position: absolute;
+    inset: 0;
+    display: block;
     padding: 0;
     overflow: hidden;
     background: #050505;
@@ -778,8 +793,9 @@ const chapters = [
   }
   product-showcase.is-light-split .product-photo-frame {
     width: 100%;
-    max-width: 40rem;
-    aspect-ratio: 4 / 3;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
     mask-image: none;
   }
   .product-cad,
@@ -817,7 +833,16 @@ const chapters = [
   }
   product-showcase.is-light-split .product-photo :global(.product-photo-real img) {
     object-fit: cover;
-    object-position: center;
+    object-position: 54% 50%;
+  }
+  product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real img) {
+    position: absolute;
+    left: -42%;
+    top: -8%;
+    width: 152%;
+    max-width: none;
+    height: 116%;
+    object-position: 0% 48%;
   }
   product-showcase[data-media-ready] .product-photo {
     opacity: 1;
@@ -855,19 +880,41 @@ const chapters = [
   @media (width < 960px) {
     product-showcase.is-light-split .showcase-media,
     product-showcase.is-light-split.is-flipped .showcase-media {
-      grid-template-columns: 1fr;
+      display: block;
       direction: ltr;
-      min-height: 0;
-      padding: 2rem 1.25rem 2.5rem;
-      row-gap: 1.5rem;
+      min-height: min(86vh, 38rem);
+      padding: 0;
     }
-    product-showcase.is-light-split .showcase-copy {
-      order: 1;
+    product-showcase.is-light-split .showcase-copy,
+    product-showcase.is-light-split.is-flipped .showcase-copy {
+      inset-block: auto 0;
+      inset-inline: 0;
+      width: 100%;
       max-width: none;
+      padding: 9rem 1.25rem var(--showcase-copy-bottom, 2.25rem);
+      background: linear-gradient(
+        0deg,
+        rgb(5 5 5 / 0.94) 0%,
+        rgb(5 5 5 / 0.82) 40%,
+        rgb(5 5 5 / 0.38) 70%,
+        transparent 100%
+      );
     }
     product-showcase.is-light-split .product-photo {
-      order: 2;
-      min-height: clamp(14rem, 55vw, 22rem);
+      position: absolute;
+      inset: 0;
+      min-height: 100%;
+    }
+    product-showcase.is-light-split .product-photo :global(.product-photo-real img) {
+      object-position: 55% 42%;
+    }
+    product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real img) {
+      left: -56%;
+      top: 0;
+      width: 176%;
+      max-width: none;
+      height: 100%;
+      object-position: 0% 36%;
     }
     product-showcase.is-light-split .showcase-heading {
       font-size: clamp(1.75rem, 7vw, 2.35rem);

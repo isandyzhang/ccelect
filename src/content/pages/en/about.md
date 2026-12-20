@@ -90,6 +90,43 @@ pageSections:
                     alignmentHorizontal: start
                     text: >-
                       CCElect Industrial Co., Ltd. was founded in 1979 and manufactures exothermic welding materials and graphite molds for grounding conductors. Products passed Taiwan Power Company type tests in 1981. A technology partnership with ERICO began in 1987, together with grounding design, soil-resistivity measurement, and field installation. Welding samples passed UL testing in 1999 (File E305374). The quality system has operated under ISO 9001 since 2003.
+              - _component: page-sections/features/feature-grid
+                id: factory-manufacturing
+                eyebrowText: Manufacturing
+                heading: Inside our workshop
+                subtext: A closer look at graphite mold machining and weld powder filling at CCElect.
+                featureGrid:
+                  features:
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: Graphite mold machining
+                      description: Graphite molds being machined in our workshop.
+                      image:
+                        source: /src/assets/images/ccelect/factory/mold-machining.webp
+                        alt: Graphite mold machining
+                        aspectRatio: landscape
+                        rounded: true
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: Molds on the workbench
+                      description: Graphite molds and machining tools on the workbench.
+                      image:
+                        source: /src/assets/images/ccelect/factory/molds-on-bench.webp
+                        alt: Molds on the workbench
+                        aspectRatio: landscape
+                        rounded: true
+                    - _component: page-sections/features/feature-grid/feature-item
+                      title: Weld powder filling
+                      description: A view of the weld powder filling operation.
+                      image:
+                        source: /src/assets/images/ccelect/factory/weld-powder-filling.webp
+                        alt: Weld powder filling
+                        aspectRatio: landscape
+                        rounded: true
+                  gridMaxWidth: 2xl
+                  gridBackgroundMaxWidth: none
+                  backgroundColor: base
+                maxContentWidth: 2xl
+                paddingVertical: 2xl
+                backgroundColor: base
               - _component: page-sections/info-blocks/timeline
                 eyebrowIcon: {}
                 eyebrowText: Company history

@@ -27,9 +27,16 @@ pageSections:
       - id: copper-busbars
         category: 導体
         title: 接地銅バー
-        description: 接地母線や等電位接続向けの高導電銅バー。
+        description: 接地母線や等電位接続向けの高導電銅バー。 EBD450 組立品の調整画像と元写真も掲載しています。供給仕様は担当者にご確認ください。
         image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
         imageAlt: 接地銅バー
+        images:
+          - image: /src/assets/images/ccelect/products/copper-busbar/ebd450-retouched.webp
+            imageAlt: EBD450 銅バー（背景と明るさを AI 調整）
+          - image: /src/assets/images/ccelect/products/copper-busbar/ebd450-original.webp
+            imageAlt: EBD450 銅バーの元写真
+          - image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
+            imageAlt: 接地銅バー
         specifications:
           - C1020BB
           - C1100BB

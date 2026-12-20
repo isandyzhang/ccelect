@@ -39,7 +39,7 @@ pageSections:
         - _component: page-sections/products/product-showcase
           link: /products/exoweld/
           columnSpan: 12
-          copySide: start
+          copySide: end
           eyebrow: EXOWELD / EXOTHERMIC WELDING
           heading: 永久穩固的<br />接地連接
           subtext: 從火泥熔模到銅導體接點，以分子級熔接留下低阻抗、高可靠的永久連接。
@@ -52,14 +52,18 @@ pageSections:
       gridMaxWidth: none
     maxContentWidth: none
     paddingVertical: none
-    colorScheme: light
+    colorScheme: dark
     backgroundColor: none
     contentBackground: false
     rounded: false
   - _component: page-sections/features/feature-grid
     id: project-fields
     class: feature-grid-mosaic home-projects
-    showContent: false
+    showContent: true
+    eyebrowIcon: {}
+    eyebrowText: PROJECTS
+    heading: 工程實績
+    subtext: 高鐵、捷運、台電、科技廠房與資源回收設施的接地與避雷工程紀錄。
     featureGrid:
       features:
         - _component: page-sections/features/feature-grid/feature-item
@@ -97,7 +101,7 @@ pageSections:
             alt: 資源回收廠焚化爐外觀
       gridMaxWidth: 2xl
     maxContentWidth: 2xl
-    paddingVertical: 4xl
+    paddingVertical: none
     colorScheme: dark
   - _component: page-sections/ctas/cta-center
     id: credentials
@@ -107,8 +111,8 @@ pageSections:
     heading: 從型式試驗<br />到品質系統
     subtext: >-
       歷史紀錄包含 1981 年台電型式試驗、1999 年 UL 熔接試樣檢驗及後續 ISO 品質系統認證；現行證書與歷史測試分開呈現。
-    imageSource: /src/assets/images/ccelect/home/credentials-lab-bg.jpg
-    imageAlt: 專業工程師於實驗室測量接地電阻
+    imageSource: /src/assets/images/ccelect/home/credentials-mold-inspect.jpg
+    imageAlt: 廠內檢視石墨熔模
     buttonSections:
       - _component: building-blocks/core-elements/button
         text: 查看認證
@@ -128,8 +132,6 @@ pageSections:
     eyebrowText: PROJECT INQUIRY
     heading: 需要選型、測量<br />或設計支援？
     subtext: 台北市雲和街 2-2 號 · 886-2-23632992 · cce@ccelect.com.tw
-    imageSource: /src/assets/images/ccelect/home/contact-consult-bg.jpg
-    imageAlt: 工程師與客戶對圖討論接地選型
     buttonSections:
       - _component: building-blocks/core-elements/button
         text: Email 業務部

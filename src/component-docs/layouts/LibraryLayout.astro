@@ -26,7 +26,7 @@ const pageTitle = props.frontmatter?.title || "Component Library";
 const pageDescription = props.frontmatter?.description;
 const contentSections = props.frontmatter?.contentSections || [];
 const faviconSrc = siteConfig.faviconSrc || "/favicon.png";
-const faviconVersion = "2";
+const faviconVersion = "3";
 const faviconHref = `${faviconSrc}?v=${faviconVersion}`;
 ---
 
@@ -43,8 +43,8 @@ const faviconHref = `${faviconSrc}?v=${faviconVersion}`;
     />
     <link
       rel="icon"
-      href="/favicon.ico?v=2"
-      sizes="any"
+      href={`/favicon.ico?v=${faviconVersion}`}
+      sizes="16x16 32x32 48x48"
     />
     <link
       rel="icon"
