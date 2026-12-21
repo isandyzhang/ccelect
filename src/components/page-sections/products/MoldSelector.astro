@@ -65,9 +65,10 @@ const csv = config
       ...config.options.map(({ a, b, model }) => [a, b, model].join(",")),
     ].join("\r\n")
   : "";
-const csvHref = product === "WE"
-  ? "/downloads/we-mold-combinations-demo.csv"
-  : `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`;
+const csvHref =
+  product === "WE"
+    ? "/downloads/we-mold-combinations-demo.csv"
+    : `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`;
 const id = `mold-selector-${crypto.randomUUID()}`;
 const sizes = config
   ? [...new Set(config.options.map((option) => option.a))].sort((a, b) => Number(a) - Number(b))
@@ -156,15 +157,17 @@ const sizes = config
             </label>
           </div>
           {locale === "zh-tw" && (product === "WP" || product === "WXL") && (
-            <p class="mold-selector-note">未列出的規格請洽<a href="/contact/">工程業務</a>確認。</p>
+            <p class="mold-selector-note">
+              未列出的規格請洽<a href="/contact/">工程業務</a>確認。
+            </p>
           )}
         </div>
       </div>
 
       <div class="mold-selector-result">
         <div class="mold-selector-output">
-          <div class="mold-selector-model">
-            <label for={`${id}-model`}>{text.model}</label>
+          <label for={`${id}-model`}>{text.model}</label>
+          <div class="mold-selector-model-row">
             <input
               id={`${id}-model`}
               data-model
@@ -172,36 +175,54 @@ const sizes = config
               placeholder="—"
               autocomplete="off"
             />
-            <p
-              data-selector-status
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
+            <button
+              type="button"
+              class="mold-selector-copy"
+              data-copy-model
+              disabled
             >
-              {text.empty}
-            </p>
+              {text.copy}
+            </button>
           </div>
-          <button
-            type="button"
-            class="mold-selector-copy"
-            data-copy-model
-            disabled
+          <p
+            data-selector-status
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
           >
-            {text.copy}
-          </button>
+            {text.empty}
+          </p>
         </div>
 
         {locale === "zh-tw" && (
           <div class="mold-selector-quote">
-            <form class="mold-selector-add" data-mold-add-form>
+            <form
+              class="mold-selector-add"
+              data-mold-add-form
+            >
               <label for={`${id}-quote-quantity`}>
                 <span>數量</span>
-                <input id={`${id}-quote-quantity`} type="number" min="1" max={Number.MAX_SAFE_INTEGER}
-                  step="1" value="1" required />
+                <input
+                  id={`${id}-quote-quantity`}
+                  type="number"
+                  min="1"
+                  max={Number.MAX_SAFE_INTEGER}
+                  step="1"
+                  value="1"
+                  required
+                />
               </label>
-              <button type="submit" disabled>加入詢價清單</button>
+              <button
+                type="submit"
+                disabled
+              >
+                加入詢價清單
+              </button>
             </form>
-            <p data-mold-add-status role="status"></p>
+            <p
+              data-mold-add-status
+              role="status"
+            />
           </div>
         )}
       </div>
@@ -228,7 +249,8 @@ const sizes = config
       const quantity = addForm?.querySelector<HTMLInputElement>("input");
       const add = addForm?.querySelector<HTMLButtonElement>("button");
       const addStatus = root.querySelector<HTMLElement>("[data-mold-add-status]");
-      const currentOption = () => options.find((option) => option.a === a.value && option.b === b.value);
+      const currentOption = () =>
+        options.find((option) => option.a === a.value && option.b === b.value);
 
       addForm?.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -236,9 +258,10 @@ const sizes = config
         if (!option || !quantity?.validity.valid || !addStatus) return;
 
         const total = addToMoldQuote(option, quantity.valueAsNumber);
-        addStatus.textContent = total === undefined
-          ? "請輸入有效數量。"
-          : `已加入 ${option.model}，清單中的數量為 ${total}。`;
+        addStatus.textContent =
+          total === undefined
+            ? "請輸入有效數量。"
+            : `已加入 ${option.model}，清單中的數量為 ${total}。`;
       });
       const updateModel = () => {
         const match = currentOption();
@@ -378,7 +401,7 @@ const sizes = config
   }
 
   .mold-selector-fields label,
-  .mold-selector-model label,
+  .mold-selector-output label,
   .mold-selector-add label {
     color: var(--color-text-strong);
     display: grid;
@@ -459,28 +482,30 @@ const sizes = config
   }
 
   .mold-selector-output {
-    align-items: end;
     display: grid;
-    gap: 0.85rem 1rem;
-    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem;
   }
 
-  .mold-selector-model {
-    min-width: 0;
-  }
-
-  .mold-selector-model label {
+  .mold-selector-output label {
     color: var(--color-text-muted);
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.02em;
   }
 
-  .mold-selector-model input {
+  .mold-selector-model-row {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .mold-selector-output input {
     background: transparent;
     border: 0;
     box-shadow: none;
     color: var(--color-text-muted);
+    flex: 1 1 auto;
     font-family: var(--font-mono, ui-monospace, monospace);
     font-size: clamp(1.45rem, 3vw, 1.85rem);
     font-weight: 600;
@@ -490,11 +515,11 @@ const sizes = config
     width: 100%;
   }
 
-  .mold-selector.is-ready .mold-selector-model input {
+  .mold-selector.is-ready .mold-selector-output input {
     color: var(--color-text-brand);
   }
 
-  .mold-selector-model input::placeholder {
+  .mold-selector-output input::placeholder {
     color: var(--color-text-muted);
   }
 
@@ -609,8 +634,9 @@ const sizes = config
   }
 
   @media (max-width: 559px) {
-    .mold-selector-output {
-      grid-template-columns: 1fr;
+    .mold-selector-model-row {
+      align-items: stretch;
+      flex-direction: column;
     }
 
     .mold-selector-copy,
