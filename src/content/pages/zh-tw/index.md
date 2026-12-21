@@ -59,11 +59,8 @@ pageSections:
   - _component: page-sections/features/feature-grid
     id: project-fields
     class: feature-grid-mosaic home-projects
-    showContent: true
-    eyebrowIcon: {}
-    eyebrowText: PROJECTS
-    heading: 工程實績
-    subtext: 高鐵、捷運、台電、科技廠房與資源回收設施的接地與避雷工程紀錄。
+    showContent: false
+    aria-label: 工程實績
     featureGrid:
       features:
         - _component: page-sections/features/feature-grid/feature-item

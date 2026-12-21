@@ -50,8 +50,7 @@ export function syncHomeThemeToggle(theme = currentHomeTheme()) {
 
   document.querySelectorAll<HTMLButtonElement>("[data-home-theme-toggle]").forEach((button) => {
     button.hidden = !onHome;
-    button.setAttribute("aria-pressed", String(light));
     button.setAttribute("aria-label", light ? "切換為黑色背景" : "切換為白色背景");
-    button.dataset.theme = light ? "light" : "dark";
+    button.dataset.homeThemeState = light ? "light" : "dark";
   });
 }

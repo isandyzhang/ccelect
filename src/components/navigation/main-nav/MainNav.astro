@@ -108,7 +108,6 @@ const mobileNavData = [
       class="home-theme-toggle"
       data-home-theme-toggle
       hidden
-      aria-pressed="false"
       aria-label="切換為白色背景"
     >
       <svg
@@ -532,7 +531,7 @@ const mobileNavData = [
 
           .button > .button-inner.icon-only:hover {
             background: var(--color-bg-surface);
-            border-color: var(--color-brand);
+            border-color: var(--color-border);
             color: var(--color-brand);
           }
 
@@ -567,7 +566,7 @@ const mobileNavData = [
 
       .nav-hamburger.mobile-button .button > .button-inner:hover {
         background: var(--color-bg-surface);
-        border-color: var(--color-brand);
+        border-color: var(--color-border);
         color: var(--color-brand);
       }
 
@@ -667,7 +666,7 @@ const mobileNavData = [
 
       .home-theme-toggle {
         align-items: center;
-        background: var(--color-bg-surface);
+        background: transparent;
         border: 1px solid var(--color-border);
         border-radius: 999px;
         color: var(--color-text-strong);
@@ -681,11 +680,13 @@ const mobileNavData = [
       }
 
       .home-theme-toggle:not([hidden]) {
-        display: inline-flex;
+        display: inline-grid;
       }
 
-      .home-theme-toggle:hover {
-        border-color: var(--color-brand);
+      .home-theme-toggle:hover,
+      .home-theme-toggle:active {
+        background: transparent;
+        border-color: var(--color-border);
         color: var(--color-brand);
       }
 
@@ -695,14 +696,20 @@ const mobileNavData = [
       }
 
       .home-theme-icon {
-        display: block;
+        grid-area: 1 / 1;
+        transition: opacity 240ms ease, transform 240ms ease;
         height: 1.35rem;
         width: 1.35rem;
       }
 
-      .home-theme-toggle[data-theme="light"] .home-theme-icon-sun,
-      .home-theme-toggle:not([data-theme="light"]) .home-theme-icon-moon {
-        display: none;
+      .home-theme-toggle[data-home-theme-state="light"] .home-theme-icon-moon,
+      .home-theme-toggle:not([data-home-theme-state="light"]) .home-theme-icon-sun {
+        opacity: 0;
+        transform: rotate(-45deg) scale(0.55);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .home-theme-icon { transition: none; }
       }
     }
   }
