@@ -31,8 +31,8 @@ pageSections:
         illustration: true
         href: /products/welding-tools/wear-plate/
       - id: powder
-        title: 鋁箔包熔接劑
-        description: '配合對應熔模使用的鋁箔包熔接劑，照片為 #45 包裝。'
+        title: 熔接劑
+        description: '配合對應熔模使用的熔接劑，照片為 #45 包裝。'
         image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
         href: /products/welding-tools/powder/
       - id: igniter
@@ -58,10 +58,17 @@ pageSections:
         imageAlt: 模夾 ML-3（AI 產品示意圖）
         href: /products/welding-tools/clamp-ml3/
       - id: brush
-        title: 清模毛刷
-        description: 供模具清潔使用的木柄毛刷。
-        image: /src/assets/images/ccelect/accessories/brush/cutout.png
+        title: 清模圓刷
+        description: 木柄圓刷，適用於清潔熔模。
+        image: /src/assets/images/ccelect/accessories/brush/bp002-cutout.webp
+        imageAlt: 清模圓刷 BP002（原始照片經 AI 去背）
         href: /products/welding-tools/brush/
+      - id: flat-brush
+        title: 清模平刷
+        description: 木柄平刷，適用於清理熔模表面。
+        image: /src/assets/images/ccelect/accessories/brush/bp001-cutout.webp
+        imageAlt: BP001 木柄平毛刷（原始照片經 AI 去背）
+        href: /products/welding-tools/flat-brush/
       - id: scraper
         title: 清模鏟
         description: 供模具清理使用的彎柄清模鏟。

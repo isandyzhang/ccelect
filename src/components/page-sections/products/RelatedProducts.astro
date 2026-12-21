@@ -1,61 +1,79 @@
 ---
 import { getCollection } from "astro:content";
-import Image from "@core-elements/image/Image.astro";
 import { localeFromPath } from "@i18n/experience";
 import { parseLocaleId } from "@i18n/config";
-import { getDraftProductPaths, isDraftHref } from "../../../utils/productVisibility";
+import { getDraftProductPaths, isDraftHref, normalizeProductPath } from "../../../utils/productVisibility";
+import { weldingToolsKey } from "../../../utils/catalogProducts";
+import ProductLineupCard from "./product-lineup/ProductLineupCard.astro";
 import type { CatalogItem } from "./product-catalog/types";
+
+interface LineupFamily {
+  catalogHref?: string;
+  items?: { href?: string; filter?: string }[];
+}
+
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 const locale = localeFromPath(current);
 const parentPath = current.replace(/[^/]+\/$/, "");
 const parent = parseLocaleId(parentPath.slice(1, -1)).rest;
-const [page] = await getCollection(
-  "pages",
-  ({ id, data }) =>
-    !data.draft && parseLocaleId(id).locale === locale && parseLocaleId(id).rest === parent
-);
+const showWeldingTools = locale === "zh-tw" && /^products\/exoweld\/[a-z]-series$/.test(parent);
+const sourcePage = showWeldingTools ? weldingToolsKey : parent;
+const pages = await getCollection("pages", ({ id, data }) => {
+  const route = parseLocaleId(id);
+  return !data.draft && route.locale === locale &&
+    (route.rest === sourcePage || (!showWeldingTools && route.rest === "products"));
+});
+const findPage = (path: string) => pages.find(({ id }) => parseLocaleId(id).rest === path);
+const items = (findPage(sourcePage)?.data.pageSections?.find((block) => Array.isArray(block.items))?.items ?? []) as CatalogItem[];
+const currentIndex = items.findIndex((item) => normalizeProductPath(item.href) === current);
+const currentItem = items[currentIndex];
 const drafts = await getDraftProductPaths();
-const items = (page?.data.pageSections?.find((block) => Array.isArray(block.items))?.items ??
-  []) as CatalogItem[];
-// Show the nearest entries in the catalog so different models have different recommendations.
-const position = items.findIndex((item) => item.href === current);
-const related = [...items.slice(position + 1), ...items.slice(0, position + 1)]
-  .filter(
-    (item) =>
-      item.image &&
-      item.href &&
-      item.href !== current &&
-      item.href.startsWith(parentPath) &&
-      !isDraftHref(item.href, drafts)
-  )
-  .slice(0, 3);
-const title = { "zh-tw": "相關產品", en: "Related products", ja: "関連製品" }[locale];
+const candidates = [...items.slice(currentIndex + 1), ...items.slice(0, currentIndex + 1)]
+  .flatMap((item) => {
+    if (!item.image || !item.href || normalizeProductPath(item.href) === current || isDraftHref(item.href, drafts)) return [];
+    return [{ ...item, href: item.href }];
+  });
+
+const lineup = findPage("products")?.data.pageSections?.find(
+  (block) => block._component === "page-sections/products/product-lineup"
+);
+const families = (lineup?.families ?? []) as LineupFamily[];
+const family = families.find(({ catalogHref }) => normalizeProductPath(catalogHref) === parentPath);
+const filtersByPath = new Map(
+  (family?.items ?? []).map(({ href, filter }) => [normalizeProductPath(href), filter])
+);
+const currentFilter = filtersByPath.get(current);
+const catalogPeers = candidates.filter(({ href }) => normalizeProductPath(href)?.startsWith(parentPath));
+const tabPeers = currentFilter
+  ? catalogPeers.filter(({ href }) => filtersByPath.get(normalizeProductPath(href)) === currentFilter)
+  : [];
+const categoryPeers = currentItem?.category
+  ? catalogPeers.filter(({ category }) => category === currentItem.category)
+  : [];
+
+// Keep recommendations in the closest available group.
+const related = showWeldingTools
+  ? ["molds", "powder", "brush"].flatMap((id) => candidates.find((item) => item.id === id) ?? [])
+  : (tabPeers.length ? tabPeers : categoryPeers.length ? categoryPeers : catalogPeers).slice(0, 3);
+const labels = {
+  "zh-tw": { title: "相關產品", action: "查看規格" },
+  en: { title: "Related products", action: "View specifications" },
+  ja: { title: "関連製品", action: "仕様を見る" },
+}[locale];
 ---
 
-{
-  related.length > 0 && (
-    <section
-      class="related-products"
-      data-theme="light"
-    >
-      <h2>{title}</h2>
-      <div>
-        {related.map((item) => (
-          <a href={item.href}>
-            <Image
-              source={item.image!}
-              alt=""
-              widths={[120, 240]}
-              sizes="88px"
-            />
-            <span>{item.title}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  )
-}
+{related.length > 0 && (
+  <section class="related-products" data-theme="light">
+    <h2>{labels.title}</h2>
+    <ul class="related-products__cards">
+      {related.map((item) => (
+        <li>
+          <ProductLineupCard item={item} actionLabel={labels.action} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 <style>
   .related-products {
     max-width: 76rem;
@@ -67,45 +85,20 @@ const title = { "zh-tw": "相關產品", en: "Related products", ja: "関連製�
     font-size: clamp(1.4rem, 2vw, 1.8rem);
     margin: 0 0 1.2rem;
   }
-  section > div {
+  .related-products__cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-  }
-  a {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr auto;
-    align-items: center;
-    gap: 1rem;
-    background: white;
-    color: inherit;
-    text-decoration: none;
-    border: 1px solid var(--palette-border, #d9e2ee);
-    border-radius: 0.85rem;
-    padding: 1rem;
-    font-weight: 600;
-  }
-  a:hover,
-  a:focus-visible {
-    border-color: var(--palette-brand, #265ca6);
-  }
-  a span:last-child {
-    color: var(--palette-brand, #265ca6);
-  }
-  a :global(.image) {
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  a :global(img) {
-    width: 100%;
-    height: 4.5rem;
-    object-fit: contain;
+  .related-products__cards li {
+    min-width: 0;
   }
-  @media (max-width: 850px) {
-    section > div {
-      grid-template-columns: 1fr;
-    }
-    a {
-      padding: 0.6rem 1rem;
+  @media (width < 48rem) {
+    .related-products__cards {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

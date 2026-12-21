@@ -80,118 +80,136 @@ pageSections:
         catalogHref: /products/welding-tools/
         catalogLabel: 查看全部商品
         navItems:
-          - title: 點火機
-            image: /images/ccelect/accessories/lighter/diagram.svg
-            imageAlt: 點火機
-            href: /products/welding-tools/#igniter
           - title: 模夾
             image: /images/ccelect/accessories/handle/diagram.svg
             imageAlt: 雙把手模夾
             href: /products/welding-tools/#clamps
-          - title: 毛刷
+          - title: 清模工具
             image: /images/ccelect/accessories/brush/diagram.svg
-            imageAlt: 木柄毛刷
-            href: /products/welding-tools/#brush
-          - title: 清模鏟
-            image: /images/ccelect/accessories/clean-shave/diagram.svg
-            imageAlt: 清模鏟
-            href: /products/welding-tools/#scraper
+            imageAlt: 清模圓刷
+            href: /products/welding-tools/#cleaning-tools
           - title: 熔模
             image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
             imageAlt: 分割型熔模
             href: /products/welding-tools/#molds
-          - title: 熔接劑
+          - title: 熔接劑與點火
             image: /src/assets/images/ccelect/accessories/foil-pack/diagram.jpg
-            imageAlt: 鋁箔包熔接劑
+            imageAlt: 熔接劑
             href: /products/welding-tools/#powder
+          - title: 施工附屬工具
+            image: /src/assets/images/ccelect/accessories/wear-plate/diagram.jpg
+            imageAlt: 耐磨板
+            href: /products/welding-tools/#field-tools
         items:
           - title: 火泥熔模
+            filter: molds
+            filterAnchor: true
+            ctaText: 查看規格
             description: 火泥熔模，配合接點形式選用的石墨模具。
             image: /src/assets/images/ccelect/accessories/investment-casting/cutout.png
             imageAlt: 火泥熔模
             href: /products/welding-tools/molds/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
-          - title: 鋁箔包熔接劑
-            description: 鋁箔包熔接劑，配合熔模與點火工具使用。
-            image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
-            imageAlt: 鋁箔包熔接劑
-            href: /products/welding-tools/powder/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
-          - title: 點火機
-            description: 手持式點火工具，供熱熔接作業使用。
-            image: /src/assets/images/ccelect/accessories/lighter/cutout.png
-            href: /products/welding-tools/igniter/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
-          - title: 模夾
-            description: 雙把手模夾，協助固定熔模。
-            image: /src/assets/images/ccelect/accessories/handle/cutout.png
-            href: /products/welding-tools/clamps/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
-          - title: 毛刷
-            description: 木柄毛刷，供模具清潔作業使用。
-            image: /src/assets/images/ccelect/accessories/brush/cutout.png
-            href: /products/welding-tools/brush/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
-          - title: 清模鏟
-            description: 彎柄清模鏟，供模具清理作業使用。
-            image: /src/assets/images/ccelect/accessories/clean-shave/cutout.png
-            href: /products/welding-tools/scraper/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
           - title: 分割型熔模
+            filter: molds
+            ctaText: 查看規格
             description: 分割型熔模，可依接點形式拆開使用。
             image: /src/assets/images/ccelect/accessories/split-mold/diagram.jpg
             imageAlt: 分割型熔模
             href: /products/welding-tools/split-mold/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
+          - title: 熔接劑
+            filter: powder
+            filterAnchor: true
+            ctaText: 查看規格
+            description: 熔接劑，配合熔模與點火工具使用。
+            image: /src/assets/images/ccelect/accessories/foil-pack/foil-pack-45-cutout.png
+            imageAlt: 熔接劑
+            href: /products/welding-tools/powder/
+          - title: 點火機
+            filter: powder
+            ctaText: 查看規格
+            description: 手持式點火工具，供熱熔接作業使用。
+            image: /src/assets/images/ccelect/accessories/lighter/cutout.png
+            href: /products/welding-tools/igniter/
+          - title: 雙把手模夾
+            filter: clamps
+            filterAnchor: true
+            ctaText: 查看規格
+            description: 雙把手設計，用於夾合與固定熔模。
+            image: /src/assets/images/ccelect/accessories/handle/cutout.png
+            imageAlt: 雙把手模夾
+            href: /products/welding-tools/clamps/
+          - title: 鏈條模夾
+            filter: clamps
+            ctaText: 查看規格
+            description: 鏈條式模夾，型號包含 CL-3CH、CL-3CV。
+            image: /src/assets/images/ccelect/accessories/clamp-chain/cutout.png
+            imageAlt: 鏈條模夾（AI 產品示意圖）
+            href: /products/welding-tools/clamp-chain/
+          - title: ML-3 模夾
+            filter: clamps
+            ctaText: 查看規格
+            description: ML-3 型模夾，用於固定熔模。
+            image: /src/assets/images/ccelect/accessories/clamp-ml3/cutout.png
+            imageAlt: ML-3 模夾（AI 產品示意圖）
+            href: /products/welding-tools/clamp-ml3/
+          - title: 清模圓刷
+            filter: cleaning-tools
+            filterAnchor: true
+            ctaText: 查看規格
+            description: 木柄圓刷，適用於清潔熔模。
+            image: /src/assets/images/ccelect/accessories/brush/bp002-cutout.webp
+            imageAlt: 清模圓刷 BP002（原始照片經 AI 去背）
+            href: /products/welding-tools/brush/
+          - title: 清模平刷
+            filter: cleaning-tools
+            ctaText: 查看規格
+            description: 木柄平刷，適用於清理熔模表面。
+            image: /src/assets/images/ccelect/accessories/brush/bp001-cutout.webp
+            imageAlt: BP001 木柄平毛刷（原始照片經 AI 去背）
+            href: /products/welding-tools/flat-brush/
+          - title: 清模鏟
+            filter: cleaning-tools
+            ctaText: 查看規格
+            description: 彎柄清模鏟，供模具清理作業使用。
+            image: /src/assets/images/ccelect/accessories/clean-shave/cutout.png
+            href: /products/welding-tools/scraper/
           - title: 耐磨板
+            filter: field-tools
+            filterAnchor: true
+            ctaText: 查看規格
             description: 耐磨板，配合石墨熔模使用。
             image: /src/assets/images/ccelect/accessories/wear-plate/diagram.jpg
             imageAlt: 耐磨板
             href: /products/welding-tools/wear-plate/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
-          - title: 鏈條模夾
-            description: 鏈條模夾，型號包含 Chain CL-3CH、CL-3CV。
-            image: /src/assets/images/ccelect/accessories/clamp-chain/cutout.png
-            imageAlt: 鏈條模夾（AI 產品示意圖）
-            href: /products/welding-tools/clamp-chain/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
-          - title: 模夾 ML-3
-            description: ML-3 模夾，供熔模固定使用。
-            image: /src/assets/images/ccelect/accessories/clamp-ml3/cutout.png
-            imageAlt: 模夾 ML-3（AI 產品示意圖）
-            href: /products/welding-tools/clamp-ml3/
-            secondaryHref: /products/welding-tools/
-            secondaryText: 查看全部工具
+          - title: 現場施工工具組
+            filter: field-tools
+            ctaText: 查看規格
+            description: 供現場備料與作業使用的工具組，包含剪線鉗、卡式噴燈及工具箱等。
+            image: /src/assets/images/ccelect/accessories/field-tools.jpg
+            imageAlt: 現場施工工具組
+            href: /products/welding-tools/field-tools/
       - id: grounding-components
         title: 熱熔接型接地組件
         lineupHeading: 連接每個接點，建構接地系統。
         catalogHref: /products/grounding-components/
         catalogLabel: 查看全部商品
         navItems:
-          - title: Ground Plate
+          - title: 接地板與端子板
             image: /src/assets/images/ccelect/products/ground-plate/diagram.jpg
             imageAlt: 埋入型接地板
-            href: /products/grounding-components/#ground-plate
-          - title: 端子板
-            image: /src/assets/images/ccelect/products/terminal-plate/diagram.jpg
-            imageAlt: 接地端子板 KS、KZ
-            href: /products/grounding-components/#terminal-plate
+            href: /products/grounding-components/#plates
         items:
           - title: 埋入型接地板
+            filter: plates
+            filterAnchor: true
+            ctaText: 查看規格
             description: 埋入型接地板，舊型錄包含 AG201-100、AG401-100、AG401-250。
             image: /src/assets/images/ccelect/products/ground-plate/cutout.png
             imageAlt: 埋入型接地板 AG201-100、AG401-100、AG401-250 (AI product illustration)
             href: /products/grounding-components/ground-plate/
           - title: 接地端子板
+            filter: plates
+            ctaText: 查看規格
             description: KS、KZ 接地端子板系列，供工程接地引接使用。
             image: /src/assets/images/ccelect/products/terminal-plate/cutout.png
             imageAlt: 接地端子板 KS、KZ (AI product illustration)
@@ -206,15 +224,15 @@ pageSections:
             image: /images/ccelect/products/iea/diagram.svg
             imageAlt: 離子式接地棒（向量示意圖）
             href: /products/grounding-materials/#grounding-rods
-          - title: 銅排
+          - title: 接地銅排
             image: /images/ccelect/products/copper-busbar/diagram.svg
             imageAlt: 接地銅排（向量示意圖）
             href: /products/grounding-materials/#copper-busbars
-          - title: 壓接頭
+          - title: 壓接配件
             image: /images/ccelect/products/c-connector/diagram.svg
             imageAlt: C 型壓接頭（向量示意圖）
             href: /products/grounding-materials/#compression-connectors
-          - title: 固定夾
+          - title: 接地線固定夾
             image: /images/ccelect/products/gbs/diagram.svg
             imageAlt: 接地線固定夾 GBS（向量示意圖）
             href: /products/grounding-materials/#grounding-clamps
@@ -224,66 +242,81 @@ pageSections:
             href: /products/grounding-materials/#accessories
         items:
           - title: 離子式接地棒 IEA
+            filter: grounding-rods
+            filterAnchor: true
+            ctaText: 查看規格
             description: 適用於不同土壤條件與接地電阻需求，可依施工環境選用。
             image: /src/assets/images/ccelect/products/iea/cutout.png
             imageAlt: 離子式接地棒 IEA（AI 產品示意圖）
-            filter: grounding-rods
             href: /products/grounding-materials/iea/
           - title: 銅包鋼接地棒 G
+            filter: grounding-rods
+            ctaText: 查看規格
             description: 銅包鋼接地棒，可依土壤條件與接地電阻需求選用。
             image: /src/assets/images/ccelect/products/ground-rod-g/cutout.png
             imageAlt: 銅包鋼接地棒 G 系列（AI 產品示意圖）
-            filter: grounding-rods
             href: /products/grounding-materials/ground-rod-g/
           - title: 鋼芯鍍銅接地棒 B／NE
+            filter: grounding-rods
+            ctaText: 查看規格
             description: 鋼芯鍍銅接地棒，適用於不同土壤條件與接地電阻需求。
             image: /src/assets/images/ccelect/products/ground-rod-bne/cutout.png
             imageAlt: 鋼芯鍍銅接地棒 B、NE 系列（AI 產品示意圖）
-            filter: grounding-rods
             href: /products/grounding-materials/ground-rod-bne/
           - title: 接地銅排
             description: 高導電性銅排，適用於接地匯流、配電盤與設備等電位連接。
             image: /src/assets/images/ccelect/products/copper-busbar/cutout.png
             imageAlt: 接地銅排 C1020BB、C1100BB（AI 產品示意圖）
             filter: copper-busbars
+            filterAnchor: true
+            ctaText: 查看規格
             href: /products/grounding-materials/copper-busbar/
           - title: C 型壓接頭
             description: 用於銅導體分歧與接續，依導體尺寸選擇對應規格並搭配專用壓接工具。
             image: /src/assets/images/ccelect/products/c-connector/bh007.webp
             imageAlt: C 型壓接頭 BH007 — 實品去背照
             filter: compression-connectors
+            filterAnchor: true
+            ctaText: 查看規格
             href: /products/grounding-materials/c-connector/
           - title: 壓接端子
             description: 依導體尺寸選擇對應規格，並搭配專用壓接工具使用。
             image: /src/assets/images/ccelect/products/compression-terminal/cutout.png
             imageAlt: 壓接端子（AI 產品示意圖）
             filter: compression-connectors
+            ctaText: 查看規格
             href: /products/grounding-materials/compression-terminal/
           - title: 接地線固定夾 GBS
-            description: 提供接地導體定位與固定，適用於牆面、結構體及各類接地工程配置。
+            filter: grounding-clamps
+            filterAnchor: true
+            ctaText: 查看規格
+            description: GBS 系列用於接地導體的定位與固定。圖示為 GBS-250。
             image: /src/assets/images/ccelect/products/gbs/be005-studio.webp
             imageAlt: 接地線固定夾 GBS-250 BE005 — AI 示意圖
             imageLabel: GBS-250 · AI 示意圖
-            filter: grounding-clamps
             href: /products/grounding-materials/gbs/
           - title: 接地線固定夾 GCS
-            description: 提供接地導體定位與固定，適用於牆面、結構體及各類接地工程配置。
+            filter: grounding-clamps
+            ctaText: 查看規格
+            description: GCS 系列用於牆面、結構體等接地工程的導體固定。
             image: /src/assets/images/ccelect/products/gcs/be008-studio.webp
             imageAlt: 接地線固定夾 GCS BE008 — AI 示意圖
             imageLabel: GCS · AI 示意圖
-            filter: grounding-clamps
             href: /products/grounding-materials/gcs/
           - title: 止水板
             description: 接地工程所需的止水材料，可依現場條件搭配主要接地系統使用。
             image: /src/assets/images/ccelect/products/sealing-plate/bg003.webp
             imageAlt: 止水板 BG003 — 實品去背照
             filter: accessories
+            filterAnchor: true
+            ctaText: 查看規格
             href: /products/grounding-materials/sealing-plate/
           - title: 土壤改良劑
             description: 接地工程所需的土壤改善材料，可依現場條件搭配主要接地系統使用。 圖為袋裝材料示意，非實際包裝。
             image: /src/assets/images/ccelect/products/bentonite/cutout.png
             imageAlt: 土壤改良劑 Bentonite（AI 產品示意圖）
             filter: accessories
+            ctaText: 查看規格
             href: /products/grounding-materials/bentonite/
       - id: lightning-protection
         title: 避雷組件
@@ -291,7 +324,7 @@ pageSections:
         catalogHref: /products/lightning-protection/
         catalogLabel: 查看全部商品
         navItems:
-          - title: "接續"
+          - title: "導線接續"
             image: /images/ccelect/products/lightning-304/diagram.svg
             imageAlt: "T 型導線接續夾 304A／304B"
             href: /products/lightning-protection/#cable-splicers
@@ -299,66 +332,73 @@ pageSections:
             image: /images/ccelect/products/lightning-62/diagram.svg
             imageAlt: "平行導線平面基座 62"
             href: /products/lightning-protection/#point-base
-          - title: "支撐座"
+          - title: "支撐與固定"
             image: /images/ccelect/products/lightning-67/diagram.svg
             imageAlt: "接閃桿支撐座 67A／67B"
             href: /products/lightning-protection/#terminal-support
-          - title: "固定夾"
-            image: /images/ccelect/products/lightning-297/diagram.svg
-            imageAlt: "大型多用途固定夾 297"
-            href: /products/lightning-protection/#multi-clamps
         items:
           - title: "T 型導線接續夾 304A／304B"
+            filter: cable-splicers
+            filterAnchor: true
+            ctaText: 查看規格
+            description: 用於導線的 T 型接續，提供 304A 與 304B。
             image: /src/assets/images/ccelect/products/lightning-304/ac013-studio.webp
             imageAlt: T 型導線接續夾 304A AC013 — AI 示意圖
             imageLabel: 304A · AI 示意圖
             href: /products/lightning-protection/cable-splicers/
-            secondaryHref: /products/lightning-protection/
-            secondaryText: "查看全部避雷組件"
           - title: "十字導線夾 119"
+            filter: cable-splicers
+            ctaText: 查看規格
+            description: 119 型青銅導線夾，用於交叉導線接續。
             image: /src/assets/images/ccelect/products/lightning-119/ac007.webp
             imageAlt: 十字導線夾 119 AC007 — 實品去背照
             href: /products/lightning-protection/cross-run-clamp/
-            secondaryHref: /products/lightning-protection/
-            secondaryText: "查看全部避雷組件"
           - title: "平行導線平面基座 62"
+            filter: point-base
+            filterAnchor: true
+            ctaText: 查看規格
+            description: 62 型平面基座，適用於平行導線配置。
             image: /src/assets/images/ccelect/products/lightning-62/cutout.png
             imageAlt: "Parallel Wire Flat Surface Point Base 62 (AI product illustration)"
             href: /products/lightning-protection/point-base/
-            secondaryHref: /products/lightning-protection/
-            secondaryText: "查看全部避雷組件"
           - title: "可調式接閃桿轉接頭 63A"
+            filter: point-base
+            ctaText: 查看規格
+            description: 63A 型可調式接閃桿轉接頭。
             image: /src/assets/images/ccelect/products/lightning-63a/cutout.png
             imageAlt: "Bronze Adjustable Point Adapter 63A (AI product illustration)"
             href: /products/lightning-protection/point-adapter/
-            secondaryHref: /products/lightning-protection/
-            secondaryText: "查看全部避雷組件"
           - title: "平面接閃桿基座 60A／60B、61A／61B"
+            filter: point-base
+            ctaText: 查看規格
+            description: 平面安裝用接閃桿基座，提供 60A、60B、61A、61B。
             image: /src/assets/images/ccelect/products/lightning-60-61/ab001-studio.webp
             imageAlt: 平面接閃桿基座 60A AB001 — AI 示意圖
             imageLabel: 60A · AI 示意圖
             href: /products/lightning-protection/flat-surface-base/
-            secondaryHref: /products/lightning-protection/
-            secondaryText: "查看全部避雷組件"
           - title: "接閃桿支撐座 67A／67B"
+            filter: terminal-support
+            filterAnchor: true
+            ctaText: 查看規格
+            description: 用於支撐接閃桿，提供 67A 與 67B。
             image: /src/assets/images/ccelect/products/lightning-67/ab009-studio.webp
             imageAlt: 接閃桿支撐座 67A AB009 — AI 示意圖
             imageLabel: 67A · AI 示意圖
             href: /products/lightning-protection/terminal-support/
-            secondaryHref: /products/lightning-protection/
-            secondaryText: "查看全部避雷組件"
           - title: "大型多用途固定夾 297"
+            filter: terminal-support
+            ctaText: 查看規格
+            description: 297 型大型青銅多用途固定夾。
             image: /src/assets/images/ccelect/products/lightning-297/cutout.png
             imageAlt: "Bronze Large Multi Purpose Clamp 297 (AI product illustration)"
             href: /products/lightning-protection/multi-clamps/
-            secondaryHref: /products/lightning-protection/
-            secondaryText: "查看全部避雷組件"
           - title: "平面固定夾 298A"
+            filter: terminal-support
+            ctaText: 查看規格
+            description: 298A 型固定夾，用於在平面上固定導線。
             image: /src/assets/images/ccelect/products/lightning-298a/cutout.png
             imageAlt: "Clamp to Flat Surface 298A (AI product illustration)"
             href: /products/lightning-protection/flat-surface-clamp/
-            secondaryHref: /products/lightning-protection/
-            secondaryText: "查看全部避雷組件"
     helpHeading: 需要協助選型嗎？
     helpTiles:
       - title: 工程選型諮詢

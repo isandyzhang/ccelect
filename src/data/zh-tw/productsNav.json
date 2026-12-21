@@ -17,39 +17,40 @@
       "name": "熱熔接材料工具",
       "path": "/products/welding-tools/",
       "children": [
-        { "name": "熔模與分割型熔模", "path": "/products/welding-tools/#molds", "children": [] },
-        { "name": "模夾", "path": "/products/welding-tools/#clamps", "children": [] },
-        { "name": "熔接劑與點火清模", "path": "/products/welding-tools/#powder", "children": [] },
-        { "name": "施工附屬工具", "path": "/products/welding-tools/#field-tools", "children": [] }
+        { "name": "熔模", "path": "/products/#welding-tools-molds", "catalogIds": ["molds", "split-mold"], "children": [] },
+        { "name": "模夾", "path": "/products/#welding-tools-clamps", "catalogIds": ["clamps", "clamp-chain", "clamp-ml3"], "children": [] },
+        { "name": "熔接劑與點火", "path": "/products/#welding-tools-powder", "catalogIds": ["powder", "igniter"], "children": [] },
+        { "name": "清模工具", "path": "/products/#welding-tools-cleaning-tools", "catalogIds": ["brush", "flat-brush", "scraper"], "children": [] },
+        { "name": "施工附屬工具", "path": "/products/#welding-tools-field-tools", "catalogIds": ["wear-plate", "field-tools"], "children": [] }
       ]
     },
     {
       "name": "熱熔接型接地組件",
       "path": "/products/grounding-components/",
       "children": [
-        { "name": "Ground Plate", "path": "/products/grounding-components/#ground-plate", "children": [] },
-        { "name": "接地端子板", "path": "/products/grounding-components/#terminal-plate", "children": [] }
+        { "name": "接地板與端子板", "path": "/products/#grounding-components-plates", "catalogIds": ["ground-plate", "terminal-plate"], "children": [] }
       ]
     },
     {
       "name": "一般接地用材料",
       "path": "/products/grounding-materials/",
+      "useCatalogItems": false,
       "children": [
-        { "name": "接地棒", "path": "/products/grounding-materials/#grounding-rods", "children": [] },
-        { "name": "接地銅排", "path": "/products/grounding-materials/#copper-busbars", "children": [] },
-        { "name": "C 型壓接頭", "path": "/products/grounding-materials/#compression-connectors", "children": [] },
-        { "name": "接地線固定夾", "path": "/products/grounding-materials/#grounding-clamps", "children": [] },
-        { "name": "其他附屬材料", "path": "/products/grounding-materials/#accessories", "children": [] }
+        { "name": "接地棒", "path": "/products/#grounding-materials-grounding-rods", "children": [] },
+        { "name": "接地銅排", "path": "/products/#grounding-materials-copper-busbars", "children": [] },
+        { "name": "壓接配件", "path": "/products/#grounding-materials-compression-connectors", "children": [] },
+        { "name": "接地線固定夾", "path": "/products/#grounding-materials-grounding-clamps", "children": [] },
+        { "name": "附屬材料", "path": "/products/#grounding-materials-accessories", "children": [] }
       ]
     },
     {
       "name": "避雷組件",
       "path": "/products/lightning-protection/",
+      "useCatalogItems": false,
       "children": [
-        { "name": "導線接續配件", "path": "/products/lightning-protection/#cable-splicers", "children": [] },
-        { "name": "Point Base 與 Adapter", "path": "/products/lightning-protection/#point-base", "children": [] },
-        { "name": "Terminal Support", "path": "/products/lightning-protection/#terminal-support", "children": [] },
-        { "name": "多用途固定配件", "path": "/products/lightning-protection/#multi-clamps", "children": [] }
+        { "name": "導線接續", "path": "/products/#lightning-protection-cable-splicers", "children": [] },
+        { "name": "基座與轉接頭", "path": "/products/#lightning-protection-point-base", "children": [] },
+        { "name": "支撐與固定", "path": "/products/#lightning-protection-terminal-support", "children": [] }
       ]
     },
     {

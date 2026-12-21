@@ -1,5 +1,6 @@
 ---
 import Image from "@core-elements/image/Image.astro";
+import ProductLineupCard from "./ProductLineupCard.astro";
 import {
   defaultLocale,
   localizedHref,
@@ -35,7 +36,6 @@ interface NavItem {
 }
 
 interface LineupItem {
-  filter?: string;
   title: string;
   description?: string;
   imageLabel?: string;
@@ -43,10 +43,12 @@ interface LineupItem {
   imageAlt?: string;
   href: string;
   ctaText?: string;
+  draft?: boolean;
+  filter?: string;
+  filterAnchor?: boolean;
   secondaryHref?: string;
   secondaryText?: string;
   tone?: "dark" | "blue" | "gray" | "warm";
-  draft?: boolean;
 }
 
 interface Family {
@@ -277,53 +279,24 @@ const seriesItems = new Map(
                   aria-label={title}
                 >
                   <ul class="product-lineup__track">
-                    {items.map((item) => (
-                      <li
-                        class="product-lineup__card"
-                        data-lineup-item={
-                          "filter" in item && item.filter ? item.filter : lineupFilterKey(item.href)
-                        }
-                      >
-                        <div class="product-lineup__card-inner">
-                          {item.image && (
-                            <div class="product-lineup__card-media">
-                              <Image
-                                source={item.image}
-                                alt={item.imageAlt || item.title}
-                                sizes="(max-width: 40rem) 90vw, (max-width: 56rem) 45vw, 25rem"
-                              />
-                              {"imageLabel" in item && item.imageLabel && (
-                                <span class="product-lineup__image-label">{item.imageLabel}</span>
-                              )}
-                            </div>
-                          )}
-                          <h3 class="product-lineup__card-title">
-                            {item.title}
-                            {item.draft ? (
-                              <span
-                                class="product-lineup__draft-marker"
-                                role="img"
-                                aria-label={copy.planned}
-                                title={copy.planned}
-                              />
-                            ) : null}
-                          </h3>
-                          {item.description && (
-                            <p class="product-lineup__card-copy">{item.description}</p>
-                          )}
-                          <div class="product-lineup__card-ctas">
-                            {!item.draft && (
-                              <a
-                                class="product-lineup__card-primary"
-                                href={item.href}
-                              >
-                                {item.ctaText || copy.learnMore}
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </li>
-                    ))}
+                    {items.map((item) => {
+                      const filter = item.filter ?? lineupFilterKey(item.href);
+                      const cardId = item.filterAnchor && filter ? `${family.id || "lineup"}-${filter}` : undefined;
+
+                      return (
+                        <li
+                          class="product-lineup__card"
+                          id={cardId}
+                          data-lineup-item={filter}
+                        >
+                          <ProductLineupCard
+                            item={item}
+                            actionLabel={copy.learnMore}
+                            plannedLabel={copy.planned}
+                          />
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
@@ -437,6 +410,7 @@ const seriesItems = new Map(
       const cards = Array.from(family.querySelectorAll<HTMLElement>("[data-lineup-item]"));
       const matched = cards.filter((card) => card.dataset.lineupItem === key);
       const showAll = matched.length === 0;
+      family.toggleAttribute("data-lineup-grid", matched.length > 1 && Boolean(matched[0]?.id));
 
       for (const card of cards) {
         card.hidden = showAll ? false : card.dataset.lineupItem !== key;
@@ -464,8 +438,46 @@ const seriesItems = new Map(
 
     for (const family of document.querySelectorAll<HTMLElement>("[data-lineup-filterable]")) {
       const filters = Array.from(
-        family.querySelectorAll<HTMLAnchorElement>("[data-lineup-filter]")
+        family.querySelectorAll<HTMLAnchorElement>("a[data-lineup-filter]")
       );
+      const linksByHash = new Map(
+        filters
+          .filter((filter) => family.contains(document.getElementById(filter.hash.slice(1))))
+          .map((filter) => [filter.hash, filter])
+      );
+
+      let appliedHash = false;
+      const syncHash = () => {
+        const filter = linksByHash.get(window.location.hash);
+        if (filter?.dataset.lineupFilter) {
+          activateItemFilter(family, filter.dataset.lineupFilter);
+          document.getElementById(filter.hash.slice(1))?.scrollIntoView({ block: "start" });
+          appliedHash = true;
+        } else if (appliedHash) {
+          activateItemFilter(family, "");
+          appliedHash = false;
+        }
+      };
+      window.addEventListener("hashchange", syncHash, { signal });
+      window.addEventListener("popstate", syncHash, { signal });
+      // Astro updates same-page anchors with pushState, which does not fire hashchange.
+      document.addEventListener(
+        "click",
+        (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+          if (!(link instanceof HTMLAnchorElement) || !linksByHash.has(link.hash)) return;
+          if (link.target && link.target !== "_self") return;
+          const next = new URL(link.href);
+          if (next.origin !== location.origin || next.pathname !== location.pathname || next.search !== location.search) return;
+
+          requestAnimationFrame(() => {
+            if (!signal.aborted && next.href === location.href) syncHash();
+          });
+        },
+        { capture: true, signal }
+      );
+      syncHash();
 
       for (const filter of filters) {
         filter.addEventListener(
@@ -475,8 +487,15 @@ const seriesItems = new Map(
             if (event.button !== 0) return;
             const key = filter.dataset.lineupFilter;
             if (!key) return;
-            event.preventDefault();
             const selected = filter.getAttribute("aria-current") === "true";
+            if (!selected && linksByHash.has(filter.hash)) return;
+            event.preventDefault();
+            if (appliedHash) {
+              const url = new URL(window.location.href);
+              url.hash = "";
+              history.replaceState(history.state, "", url);
+              appliedHash = false;
+            }
             activateItemFilter(family, selected ? "" : key, { scroll: true });
           },
           { signal }
@@ -867,6 +886,29 @@ const seriesItems = new Map(
       flex: 0 0 var(--lineup-gutter);
     }
 
+    [data-lineup-grid] {
+      .product-lineup__scroller {
+        cursor: auto;
+        padding-inline: var(--lineup-gutter);
+        scroll-snap-type: none;
+      }
+
+      .product-lineup__track {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .product-lineup__track::after {
+        content: none;
+      }
+
+      @media (width < 48rem) {
+        .product-lineup__track {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    }
+
     .product-lineup__card {
       flex: 0 0 var(--lineup-card);
       min-width: 0;
@@ -900,116 +942,6 @@ const seriesItems = new Map(
     .product-lineup__scroller {
       padding-block: 1rem;
     }
-    .product-lineup__card-inner {
-      position: relative;
-      padding: 0.6rem 1.25rem 1.5rem;
-      background: white;
-      border: 1px solid var(--lineup-border);
-      border-radius: 1.1rem;
-      transition: border-color 0.2s;
-
-      align-items: center;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      text-align: center;
-    }
-
-    .product-lineup__card-media {
-      position: relative;
-      background: transparent;
-      height: clamp(12rem, 17vw, 15rem);
-      margin-bottom: 1.25rem;
-      padding: 1.5rem 1rem 1rem;
-      width: 100%;
-    }
-
-    .product-lineup__image-label {
-      position: absolute;
-      inset: auto 0 -0.45rem;
-      font-size: 0.75rem;
-      color: #62666c;
-      text-align: center;
-    }
-
-    .product-lineup__card-media .image {
-      background: transparent;
-      margin-top: 0;
-    }
-
-    .product-lineup__card-media .image,
-    .product-lineup__card-media .image-inner {
-      display: flex;
-      height: 100%;
-      width: 100%;
-    }
-
-    .product-lineup__card-media picture,
-    .product-lineup__card-media img {
-      background: transparent;
-      height: 100%;
-      margin: auto;
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-      width: auto;
-    }
-
-    .product-lineup__card-title {
-      font-size: clamp(1.25rem, 2vw, 1.5rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin: 0 0 0.55rem;
-    }
-
-    .product-lineup__card-copy {
-      color: var(--lineup-muted);
-      font-size: clamp(1rem, 2.2vw, 1.125rem);
-      line-height: 1.45;
-      margin: 0 auto 1.15rem;
-      max-width: 24rem;
-      min-height: 2.8em;
-    }
-
-    .product-lineup__card-ctas {
-      align-items: center;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem 1.1rem;
-      justify-content: center;
-      margin-top: auto;
-      padding-top: 0.75rem;
-    }
-
-    .product-lineup__card-primary {
-      background: #242628;
-      border-radius: 999px;
-      color: #fff;
-      font-size: clamp(0.9375rem, 1.8vw, 1.0625rem);
-      font-weight: 400;
-      line-height: 1;
-      padding: 0.7rem 1.25rem;
-      text-decoration: none;
-    }
-
-    .product-lineup__card-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 1.1rem;
-    }
-    .product-lineup__card-inner:has(a):is(:hover, :focus-within) {
-      border-color: var(--lineup-border-hover);
-    }
-    .product-lineup__card-inner:hover .product-lineup__card-primary {
-      background: var(--lineup-link);
-    }
-    .product-lineup__card-primary:hover,
-    .product-lineup__card-primary:focus-visible {
-      opacity: 0.88;
-    }
-
     .product-lineup__help {
       border-top: 1px solid var(--lineup-border);
       margin-inline: auto;
@@ -1125,22 +1057,15 @@ const seriesItems = new Map(
       .product-lineup__scroller {
         --peek: 14%;
       }
-
-      .product-lineup__card-media {
-        height: 13rem;
-      }
     }
 
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .product-lineup__chapternav-media img,
-      .product-lineup__card-media img {
+      .product-lineup__chapternav-media img {
         transition: transform 240ms ease-out;
       }
 
       .product-lineup__chapternav-item:hover .product-lineup__chapternav-media img,
-      .product-lineup__chapternav-item:focus-visible .product-lineup__chapternav-media img,
-      .product-lineup__card:hover .product-lineup__card-media img,
-      .product-lineup__card:focus-within .product-lineup__card-media img {
+      .product-lineup__chapternav-item:focus-visible .product-lineup__chapternav-media img {
         transform: translateY(-4px) scale(1.015);
       }
     }

@@ -69,6 +69,8 @@ export interface ProductNavItem {
   path: string;
   hint?: string;
   draft?: boolean;
+  useCatalogItems?: boolean;
+  catalogIds?: string[];
   children: ProductNavItem[];
 }
 
@@ -100,7 +102,9 @@ export async function getProductsNav(
 }
 
 export async function getProductGroups(groups: ProductNavItem[]) {
-  const paths = new Set(groups.map(({ path }) => path));
+  const paths = new Set(
+    groups.filter(({ useCatalogItems }) => useCatalogItems !== false).map(({ path }) => path)
+  );
   const pages = await getCollection("pages");
   const catalogByPath = new Map(
     pages.flatMap(({ id, data }) => {
@@ -120,20 +124,29 @@ export async function getProductGroups(groups: ProductNavItem[]) {
     const items = catalogByPath.get(group.path);
 
     if (!items) return group;
+    const groupedById = new Map(
+      group.children.flatMap((child) => (child.catalogIds ?? []).map((id) => [id, child] as const))
+    );
+    const addedGroups = new Set<ProductNavItem>();
     return {
       ...group,
-      children: items.flatMap((item) =>
-        typeof item.id === "string" && typeof item.title === "string"
-          ? [
-              {
-                name: item.title,
-                path: item.href || `${group.path}${item.id}/`,
-                draft: group.draft,
-                children: [],
-              },
-            ]
-          : []
-      ),
+      children: items.flatMap((item): ProductNavItem[] => {
+        if (typeof item.id !== "string" || typeof item.title !== "string") return [];
+
+        const grouped = groupedById.get(item.id);
+        if (grouped) {
+          if (addedGroups.has(grouped)) return [];
+          addedGroups.add(grouped);
+          return [{ ...grouped, draft: group.draft || grouped.draft }];
+        }
+
+        return [{
+          name: item.title,
+          path: item.href || `${group.path}${item.id}/`,
+          draft: group.draft,
+          children: [],
+        }];
+      }),
     };
   });
 }
