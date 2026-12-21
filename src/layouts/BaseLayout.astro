@@ -101,12 +101,12 @@ const faviconHref = `${faviconSrc}?v=${faviconVersion}`;
     <script is:inline>
       (function () {
         var KEY = "ccelect-home-theme";
-        function isHome() {
-          var path = location.pathname;
-          return path === "/" || path === "";
+        function isThemed() {
+          var path = location.pathname.replace(/\/+$/, "") || "/";
+          return path === "/" || path === "/about" || path === "/en/about" || path === "/ja/about";
         }
         function apply() {
-          if (!isHome()) {
+          if (!isThemed()) {
             document.documentElement.removeAttribute("data-home-theme");
             return;
           }

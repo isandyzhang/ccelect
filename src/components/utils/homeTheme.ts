@@ -7,6 +7,15 @@ export function isZhHomePath(pathname = window.location.pathname) {
   return pathname === "/" || pathname === "";
 }
 
+export function isAboutPath(pathname = window.location.pathname) {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  return path === "/about" || path === "/en/about" || path === "/ja/about";
+}
+
+export function isThemedPath(pathname = window.location.pathname) {
+  return isZhHomePath(pathname) || isAboutPath(pathname);
+}
+
 export function readStoredHomeTheme(): HomeTheme {
   try {
     return localStorage.getItem(HOME_THEME_KEY) === "light" ? "light" : "dark";
@@ -22,7 +31,7 @@ export function currentHomeTheme(): HomeTheme {
 export function applyHomeTheme(theme?: HomeTheme): HomeTheme {
   const root = document.documentElement;
 
-  if (!isZhHomePath()) {
+  if (!isThemedPath()) {
     root.removeAttribute("data-home-theme");
     return "dark";
   }
@@ -44,13 +53,27 @@ export function setHomeTheme(theme: HomeTheme) {
   return next;
 }
 
+function themeToggleLabel(light: boolean) {
+  const lang = document.documentElement.lang;
+
+  if (lang.startsWith("ja")) {
+    return light ? "暗い背景に切り替え" : "明るい背景に切り替え";
+  }
+
+  if (lang.startsWith("en")) {
+    return light ? "Switch to dark background" : "Switch to light background";
+  }
+
+  return light ? "切換為黑色背景" : "切換為白色背景";
+}
+
 export function syncHomeThemeToggle(theme = currentHomeTheme()) {
-  const onHome = isZhHomePath();
-  const light = onHome && theme === "light";
+  const themed = isThemedPath();
+  const light = themed && theme === "light";
 
   document.querySelectorAll<HTMLButtonElement>("[data-home-theme-toggle]").forEach((button) => {
-    button.hidden = !onHome;
-    button.setAttribute("aria-label", light ? "切換為黑色背景" : "切換為白色背景");
+    button.hidden = !themed;
+    button.setAttribute("aria-label", themeToggleLabel(light));
     button.dataset.homeThemeState = light ? "light" : "dark";
   });
 }

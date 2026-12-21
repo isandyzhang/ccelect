@@ -1,0 +1,921 @@
+---
+import Image from "@core-elements/image/Image.astro";
+
+interface Photo {
+  source: string;
+  alt: string;
+  caption?: string;
+}
+
+interface LinkItem {
+  text: string;
+  href: string;
+}
+
+interface Props {
+  kicker: string;
+  heading: string;
+  headingAccent: string;
+  intro: string;
+  heroImage: string;
+  heroAlt: string;
+  primaryCta: LinkItem;
+  secondaryCta: LinkItem;
+  facts: { value: string; label: string }[];
+  navLabel: string;
+  nav: { href: string; label: string }[];
+  company: {
+    kicker: string;
+    heading: string;
+    body: string;
+    image: string;
+    alt: string;
+  };
+  factory: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    photos: Photo[];
+  };
+  history: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    items: { date: string; heading: string; text: string }[];
+  };
+  scope: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    items: {
+      figure: string;
+      title: string;
+      description: string;
+      image: string;
+      alt: string;
+      href?: string;
+    }[];
+  };
+  projects: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    href: string;
+    linkText: string;
+    items: { label: string; href: string }[];
+  };
+  certifications: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    isoTitle: string;
+    isoNote: string;
+    certificate: string;
+    certificateAlt: string;
+    marks: { source: string; alt: string }[];
+    rows: { name: string; detail: string }[];
+  };
+  tests: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    photos: Photo[];
+  };
+  cta: {
+    kicker: string;
+    heading: string;
+    meta: string;
+    primary: LinkItem;
+    secondary: LinkItem;
+  };
+}
+
+const {
+  kicker,
+  heading,
+  headingAccent,
+  intro,
+  heroImage,
+  heroAlt,
+  primaryCta,
+  secondaryCta,
+  facts,
+  navLabel,
+  nav,
+  company,
+  factory,
+  history,
+  scope,
+  projects,
+  certifications,
+  tests,
+  cta,
+} = Astro.props;
+---
+
+<article class="about">
+  <header class="hero">
+    <Image
+      source={heroImage}
+      alt={heroAlt}
+      widths={[768, 1280, 1800]}
+      sizes="100vw"
+      priority={true}
+    />
+    <div class="hero-copy">
+      <p class="kicker">{kicker}</p>
+      <h1>
+        {heading}
+        <span>{headingAccent}</span>
+      </h1>
+      <p class="lede">{intro}</p>
+      <div class="actions">
+        <a
+          class="btn primary"
+          href={primaryCta.href}
+        >
+          {primaryCta.text}
+        </a>
+        <a
+          class="btn ghost"
+          href={secondaryCta.href}
+        >
+          {secondaryCta.text}
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="facts">
+    {
+      facts.map((item) => (
+        <div>
+          <strong>{item.value}</strong>
+          <span>{item.label}</span>
+        </div>
+      ))
+    }
+  </div>
+
+  <nav
+    class="jump"
+    aria-label={navLabel}
+  >
+    {
+      nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))
+    }
+  </nav>
+
+  <section
+    class="split"
+    id="company"
+    aria-labelledby="company-title"
+  >
+    <div class="copy">
+      <p class="kicker">{company.kicker}</p>
+      <h2 id="company-title">{company.heading}</h2>
+      <p>{company.body}</p>
+    </div>
+    <figure>
+      <Image
+        source={company.image}
+        alt={company.alt}
+        widths={[480, 768, 1200]}
+        sizes="(max-width: 800px) 100vw, 46vw"
+      />
+    </figure>
+  </section>
+
+  <section
+    class="block"
+    id="factory"
+    aria-labelledby="factory-title"
+  >
+    <div class="section-head">
+      <p class="kicker">{factory.kicker}</p>
+      <h2 id="factory-title">{factory.heading}</h2>
+      <p>{factory.intro}</p>
+    </div>
+    <div class="mosaic">
+      {
+        factory.photos.map((photo, index) => (
+          <figure class:list={[index === 0 && "wide"]}>
+            <Image
+              source={photo.source}
+              alt={photo.alt}
+              widths={[480, 768, 1280]}
+              sizes={index === 0 ? "100vw" : "(max-width: 800px) 100vw, 46vw"}
+            />
+            {photo.caption && <figcaption>{photo.caption}</figcaption>}
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    class="block"
+    id="history"
+    aria-labelledby="history-title"
+  >
+    <div class="section-head">
+      <p class="kicker">{history.kicker}</p>
+      <h2 id="history-title">{history.heading}</h2>
+      <p>{history.intro}</p>
+    </div>
+    <ol class="timeline">
+      {
+        history.items.map((item) => (
+          <li>
+            <time datetime={item.date}>{item.date}</time>
+            <div>
+              <h3>{item.heading}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section
+    class="block"
+    id="scope"
+    aria-labelledby="scope-title"
+  >
+    <div class="section-head">
+      <p class="kicker">{scope.kicker}</p>
+      <h2 id="scope-title">{scope.heading}</h2>
+      <p>{scope.intro}</p>
+    </div>
+    <div class="scope">
+      {
+        scope.items.map((item) => {
+          const inner = (
+            <>
+              <figure>
+                <Image
+                  source={item.image}
+                  alt={item.alt}
+                  widths={[360, 640, 960]}
+                  sizes="(max-width: 800px) 100vw, 22vw"
+                />
+              </figure>
+              <span class="figure">{item.figure}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </>
+          );
+
+          return item.href ? (
+            <a
+              class="scope-card"
+              href={item.href}
+            >
+              {inner}
+            </a>
+          ) : (
+            <div class="scope-card">{inner}</div>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section
+    class="block projects"
+    id="projects"
+    aria-labelledby="projects-title"
+  >
+    <div class="section-head">
+      <p class="kicker">{projects.kicker}</p>
+      <h2 id="projects-title">{projects.heading}</h2>
+      <p>{projects.intro}</p>
+    </div>
+    <div class="project-links">
+      {
+        projects.items.map((item, index) => (
+          <a href={item.href}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+    <a
+      class="text-link"
+      href={projects.href}
+    >
+      {projects.linkText}
+    </a>
+  </section>
+
+  <section
+    class="block certs"
+    id="certifications"
+    aria-labelledby="certifications-title"
+  >
+    <div class="section-head">
+      <p class="kicker">{certifications.kicker}</p>
+      <h2 id="certifications-title">{certifications.heading}</h2>
+      <p>{certifications.intro}</p>
+    </div>
+    <div class="marks">
+      {
+        certifications.marks.map((mark) => (
+          <span class:list={["mark", mark.source.includes("white") && "mark-reverse"]}>
+            <Image
+              source={mark.source}
+              alt={mark.alt}
+              widths={[120, 240]}
+              sizes="120px"
+            />
+          </span>
+        ))
+      }
+    </div>
+    <dl class="cert-rows">
+      {
+        certifications.rows.map((row) => (
+          <div>
+            <dt>{row.name}</dt>
+            <dd>{row.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <figure class="certificate">
+      <Image
+        source={certifications.certificate}
+        alt={certifications.certificateAlt}
+        widths={[480, 768, 1100]}
+        sizes="(max-width: 800px) 100vw, 520px"
+      />
+      <figcaption>
+        <strong>{certifications.isoTitle}</strong>
+        {certifications.isoNote}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section
+    class="block"
+    id="agency-tests"
+    aria-labelledby="agency-tests-title"
+  >
+    <div class="section-head">
+      <p class="kicker">{tests.kicker}</p>
+      <h2 id="agency-tests-title">{tests.heading}</h2>
+      <p>{tests.intro}</p>
+    </div>
+    <div class="tests">
+      {
+        tests.photos.map((photo) => (
+          <figure>
+            <Image
+              source={photo.source}
+              alt={photo.alt}
+              widths={[320, 640, 960]}
+              sizes="(max-width: 800px) 100vw, 30vw"
+            />
+            {photo.caption && <figcaption>{photo.caption}</figcaption>}
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    class="cta"
+    id="contact-cta"
+    aria-labelledby="about-cta-title"
+  >
+    <p class="kicker">{cta.kicker}</p>
+    <h2 id="about-cta-title">{cta.heading}</h2>
+    <p>{cta.meta}</p>
+    <div class="actions">
+      <a
+        class="btn primary"
+        href={cta.primary.href}
+      >
+        {cta.primary.text}
+      </a>
+      <a
+        class="btn ghost"
+        href={cta.secondary.href}
+      >
+        {cta.secondary.text}
+      </a>
+    </div>
+  </section>
+</article>
+
+<style>
+  .about {
+    background: #101112;
+    color: #f7f5f1;
+    --accent: #efb87f;
+    --line: #ffffff29;
+    --muted: #d2d1cd;
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    color: var(--accent);
+    font:
+      600 0.78rem/1.4 ui-monospace,
+      monospace;
+    letter-spacing: 0.12em;
+  }
+
+  .kicker::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0.85rem 0 1rem;
+    color: inherit;
+    line-height: 1.24;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  }
+
+  h1 span {
+    display: block;
+    color: var(--accent);
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 2.65vw, 2.55rem);
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.45rem;
+  }
+
+  p,
+  dd,
+  figcaption,
+  .lede {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.85;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hero {
+    position: relative;
+    min-height: min(74vh, 700px);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+  }
+
+  .hero :global(.image),
+  .hero :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #101112f2 0%, #101112b8 42%, #10111233 100%),
+      linear-gradient(180deg, #10111255 0%, #10111200 28%, #101112e6 100%);
+  }
+
+  .hero-copy,
+  .facts,
+  .jump,
+  .split,
+  .block,
+  .cta {
+    width: min(90%, 1200px);
+    margin-inline: auto;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2rem, 4.5vw, 3.2rem);
+  }
+
+  .lede {
+    max-width: 38rem;
+    font-size: 1.05rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid var(--line);
+    letter-spacing: 0.04em;
+  }
+
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a140e;
+    font-weight: 700;
+  }
+
+  .btn.ghost:hover,
+  .text-link:hover,
+  .jump a:hover,
+  .project-links a:hover,
+  .scope-card:hover h3 {
+    color: var(--accent);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1.6rem 0 0.4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts strong {
+    display: block;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    letter-spacing: 0.04em;
+  }
+
+  .facts span {
+    color: #aaa9a6;
+    font-size: 0.88rem;
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    position: sticky;
+    top: var(--spacing-nav-height);
+    z-index: 8;
+    padding: 0.85rem 0;
+    background: #101112f2;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jump a {
+    padding: 0.35rem 0;
+    font-size: 0.92rem;
+  }
+
+  .split,
+  .block,
+  .cta {
+    padding: clamp(3rem, 6vw, 5.5rem) 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: calc(var(--spacing-nav-height) + 3.5rem);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .about :global(.image) {
+    margin-top: 0;
+  }
+
+  .split :global(img),
+  .mosaic :global(img),
+  .scope :global(img),
+  .tests :global(img),
+  .certificate :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .split :global(img) {
+    aspect-ratio: 4 / 3;
+  }
+
+  figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.82rem;
+    color: #aaa9a6;
+    overflow-wrap: anywhere;
+  }
+
+  .section-head {
+    max-width: 42rem;
+    margin-bottom: 2rem;
+  }
+
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .mosaic .wide {
+    grid-column: 1 / -1;
+  }
+
+  .mosaic :global(img) {
+    aspect-ratio: 16 / 10;
+  }
+
+  .mosaic .wide :global(img) {
+    aspect-ratio: 21 / 9;
+  }
+
+  .tests {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .tests :global(img) {
+    aspect-ratio: 4 / 3;
+    background: #1a1b1c;
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0 0 1.8rem 1.4rem;
+    position: relative;
+  }
+
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -0.28rem;
+    top: 0.45rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .timeline time {
+    color: var(--accent);
+    font:
+      600 0.95rem/1.4 ui-monospace,
+      monospace;
+    letter-spacing: 0.08em;
+  }
+
+  .scope {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .scope-card {
+    display: block;
+    padding-bottom: 0.4rem;
+  }
+
+  .scope figure {
+    margin-bottom: 0.9rem;
+    background: #18191a;
+  }
+
+  .scope :global(img) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .figure {
+    color: var(--accent);
+    font:
+      600 0.75rem/1.4 ui-monospace,
+      monospace;
+    letter-spacing: 0.12em;
+  }
+
+  .project-links {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .project-links a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-height: 6.5rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+  }
+
+  .project-links span {
+    color: var(--accent);
+    font:
+      600 0.78rem/1.4 ui-monospace,
+      monospace;
+    letter-spacing: 0.12em;
+  }
+
+  .text-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .marks :global(img) {
+    width: auto;
+    height: 3.2rem;
+    object-fit: contain;
+  }
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cert-rows {
+    margin: 0 0 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cert-rows div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 16rem) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .cert-rows dt {
+    color: var(--accent);
+  }
+
+  .certificate {
+    max-width: 520px;
+  }
+
+  .certificate :global(img) {
+    background: #fff;
+  }
+
+  .certificate figcaption strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #f7f5f1;
+  }
+
+  .cta {
+    text-align: left;
+  }
+
+  .cta .kicker,
+  .hero-copy .kicker {
+    margin-bottom: 0.2rem;
+  }
+
+  @media (width <= 980px) {
+    .scope,
+    .project-links,
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width <= 800px) {
+    .hero {
+      min-height: 78vh;
+    }
+
+    .hero::after {
+      background:
+        linear-gradient(180deg, #10111266 0%, #101112cc 48%, #101112f5 100%);
+    }
+
+    .split,
+    .mosaic,
+    .tests,
+    .scope,
+    .project-links,
+    .facts,
+    .cert-rows div,
+    .timeline li {
+      grid-template-columns: 1fr;
+    }
+
+    .mosaic .wide :global(img),
+    .mosaic :global(img) {
+      aspect-ratio: 4 / 3;
+    }
+
+    .timeline {
+      border-left: 0;
+    }
+
+    .timeline li {
+      padding-left: 0;
+    }
+
+    .timeline li::before {
+      display: none;
+    }
+  }
+
+  :global(html[data-home-theme="light"]) .about {
+    background: #fff;
+    color: #172234;
+    --accent: #265ca6;
+    --line: #d9e2ee;
+    --muted: #5e6878;
+  }
+
+  :global(html[data-home-theme="light"]) .about .hero::after {
+    background:
+      linear-gradient(90deg, #fffffff2 0%, #ffffffb8 42%, #ffffff33 100%),
+      linear-gradient(180deg, #ffffff55 0%, #ffffff00 28%, #ffffffe6 100%);
+  }
+
+  :global(html[data-home-theme="light"]) .about .btn.primary {
+    color: #fff;
+  }
+
+  :global(html[data-home-theme="light"]) .about .facts span,
+  :global(html[data-home-theme="light"]) .about figcaption {
+    color: #5e6878;
+  }
+
+  :global(html[data-home-theme="light"]) .about .jump {
+    background: #fffffff2;
+  }
+
+  :global(html[data-home-theme="light"]) .about .tests :global(img),
+  :global(html[data-home-theme="light"]) .about .scope figure {
+    background: #eef2f7;
+  }
+
+  :global(html[data-home-theme="light"]) .about .certificate figcaption strong {
+    color: #172234;
+  }
+
+  :global(html[data-home-theme="light"]) .about .mark-reverse :global(img) {
+    filter: invert(1);
+  }
+
+  @media (width <= 800px) {
+    :global(html[data-home-theme="light"]) .about .hero::after {
+      background: linear-gradient(180deg, #ffffff66 0%, #ffffffcc 48%, #fffffff5 100%);
+    }
+  }
+</style>
