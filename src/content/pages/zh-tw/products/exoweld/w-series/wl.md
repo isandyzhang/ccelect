@@ -6,6 +6,7 @@ description: WL L 形接點，用於銅導體的直角轉向。
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld ／ W 系列
+    moldSelector: WL
     heading: WL
     summary: WL L 形接點，用於銅導體的直角轉向。
     description:

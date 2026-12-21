@@ -37,9 +37,9 @@
   "buttonSections": [
     {
       "_component": "building-blocks/core-elements/button",
-      "text": "聯絡我們",
+      "text": "詢價清單",
       "hideText": true,
-      "link": "/contact/",
+      "link": "/inquiry/",
       "iconName": "envelope",
       "iconColor": "default",
       "iconPosition": "before",

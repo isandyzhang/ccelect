@@ -6,6 +6,7 @@ description: WXL 立體交叉接點，用於連接不同平面的銅導體。
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld ／ W 系列
+    moldSelector: WXL
     heading: WXL
     summary: WXL 立體交叉接點，用於連接不同平面的銅導體。
     description:

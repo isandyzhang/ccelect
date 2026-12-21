@@ -160,6 +160,7 @@ const mobileNavData = [
 
 <script>
   import { onPageLoad } from "@components/utils/onPageLoad";
+  import { readMoldQuote, watchMoldQuote } from "@components/page-sections/products/moldQuoteStore";
   import { isLocale, localeNames } from "@i18n/config";
   import { experienceText } from "@i18n/experience";
   import {
@@ -341,6 +342,15 @@ const mobileNavData = [
     trigger.addEventListener("mouseenter", open);
     trigger.addEventListener("focus", open);
     mega.addEventListener("mouseenter", open);
+    mega.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(link instanceof HTMLAnchorElement) || (link.target && link.target !== "_self")) return;
+
+      clearCloseTimer();
+      closeProductsMega(navRoot);
+    });
 
     trigger.addEventListener("mouseleave", (e) => scheduleClose(e.relatedTarget));
     mega.addEventListener("mouseleave", (e) => scheduleClose(e.relatedTarget));
@@ -403,7 +413,18 @@ const mobileNavData = [
     });
   }
 
+  function syncMoldQuoteBadge() {
+    const count = readMoldQuote().length;
+    document.querySelectorAll<HTMLAnchorElement>('.main-nav .desktop-button-group a.button-inner[href="/inquiry/"]').forEach((link) => {
+      if (count > 0) link.dataset.quoteCount = String(count);
+      else link.removeAttribute("data-quote-count");
+      link.setAttribute("aria-label", count > 0 ? `詢價清單，${count} 組規格` : "詢價清單");
+    });
+  }
+
+  watchMoldQuote(syncMoldQuoteBadge);
   onPageLoad(() => {
+    syncMoldQuoteBadge();
     syncPersistedMainNav();
     initProductsMega();
     bindHomeThemeToggle();
@@ -438,7 +459,7 @@ const mobileNavData = [
       border-bottom: 1px solid var(--palette-border);
 
       .desktop-main-nav.bar,
-      .desktop-button-group.button-group {
+      .desktop-button-group.button-group:not(:has(a[href="/inquiry/"])) {
         @media (max-width: 64rem) {
           display: none;
         }
@@ -527,6 +548,29 @@ const mobileNavData = [
             min-width: 2.75rem;
             padding: 0;
             width: 2.75rem;
+          }
+
+          .button > .button-inner[data-quote-count] {
+            position: relative;
+          }
+
+          .button > .button-inner[data-quote-count]::after {
+            content: attr(data-quote-count);
+            position: absolute;
+            inset: -0.3rem -0.3rem auto auto;
+            display: grid;
+            place-items: center;
+            min-width: 1.25rem;
+            min-height: 1.25rem;
+            padding-inline: 0.2rem;
+            border: 1px solid var(--color-bg-surface);
+            border-radius: 999px;
+            background: var(--color-text-brand);
+            color: var(--color-bg-surface);
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1;
+            pointer-events: none;
           }
 
           .button > .button-inner.icon-only:hover {

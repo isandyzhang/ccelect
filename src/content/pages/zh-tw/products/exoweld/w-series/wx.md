@@ -6,6 +6,7 @@ description: WX 十字接點，用於接地網中交叉的銅導體。
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld ／ W 系列
+    moldSelector: WX
     heading: WX
     summary: WX 十字接點，用於接地網中交叉的銅導體。
     description:

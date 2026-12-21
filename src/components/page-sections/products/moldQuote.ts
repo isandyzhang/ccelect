@@ -1,0 +1,140 @@
+import {
+  isQuoteQuantity,
+  moldQuoteKey,
+  readMoldQuote,
+  saveMoldQuote,
+  watchMoldQuote,
+  type MoldQuoteItem,
+} from "./moldQuoteStore";
+
+interface QuoteRow {
+  element: HTMLLIElement;
+  quantity: HTMLInputElement;
+}
+
+export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
+  const empty = root.querySelector<HTMLElement>("[data-quote-empty]");
+  const list = root.querySelector<HTMLUListElement>("[data-quote-list]");
+  const summary = root.querySelector<HTMLElement>("[data-quote-summary]");
+  const template = root.querySelector<HTMLTemplateElement>("[data-quote-row]");
+  const email = root.querySelector<HTMLAnchorElement>("[data-quote-email]");
+  const copy = root.querySelector<HTMLButtonElement>("[data-quote-copy]");
+  const status = root.querySelector<HTMLElement>("[data-quote-status]");
+  const preview = root.querySelector<HTMLDetailsElement>("[data-quote-preview]");
+  const body = root.querySelector<HTMLTextAreaElement>("[data-quote-body]");
+  const recipient = root.dataset.email;
+  if (!empty || !list || !summary || !template || !email || !copy || !status || !preview || !body || !recipient) return;
+
+  const rows = new Map<string, QuoteRow>();
+  const subject = "W 系列熔模詢價";
+
+  const updateDraft = (message = "") => {
+    const items = readMoldQuote();
+    let quantitiesValid = true;
+    for (const { quantity } of rows.values()) {
+      const valid = isQuoteQuantity(quantity.valueAsNumber);
+      if (valid) quantity.removeAttribute("aria-invalid");
+      else quantity.setAttribute("aria-invalid", "true");
+      quantitiesValid &&= valid;
+    }
+
+    list.hidden = items.length === 0;
+    empty.hidden = !list.hidden;
+    summary.hidden = list.hidden;
+    summary.textContent = `共 ${items.length} 組規格`;
+    preview.hidden = list.hidden || !quantitiesValid;
+    copy.disabled = preview.hidden;
+    status.textContent = quantitiesValid ? message : "請將清單中的數量填為 1 以上的整數。";
+
+    if (preview.hidden) {
+      email.removeAttribute("href");
+      email.setAttribute("aria-disabled", "true");
+      body.value = "";
+      return;
+    }
+
+    const lines = items.map((item, index) =>
+      `${index + 1}. ${item.model}｜A ${item.a} mm²｜B ${item.b} mm²｜數量 ${item.quantity}`
+    );
+    const messageBody = ["您好，想詢價以下 W 系列熔模組合：", "", ...lines, "", "謝謝。"].join("\r\n");
+    body.value = messageBody;
+    email.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(messageBody)}`;
+    email.removeAttribute("aria-disabled");
+  };
+
+  const createRow = (item: MoldQuoteItem, key: string) => {
+    const fragment = template.content.cloneNode(true) as DocumentFragment;
+    const element = fragment.querySelector<HTMLLIElement>("li");
+    const model = fragment.querySelector<HTMLElement>("[data-quote-model]");
+    const conductors = fragment.querySelector<HTMLElement>("[data-quote-conductors]");
+    const quantity = fragment.querySelector<HTMLInputElement>("[data-quote-row-quantity]");
+    const remove = fragment.querySelector<HTMLButtonElement>("[data-quote-remove]");
+    if (!element || !model || !conductors || !quantity || !remove) return;
+
+    model.textContent = item.model;
+    conductors.textContent = `導體 A ${item.a} mm²・導體 B ${item.b} mm²`;
+    quantity.valueAsNumber = item.quantity;
+    quantity.setAttribute("aria-label", `${item.model} 數量`);
+    remove.setAttribute("aria-label", `刪除 ${item.model}`);
+
+    quantity.addEventListener("input", () => {
+      const value = quantity.valueAsNumber;
+      if (!isQuoteQuantity(value)) {
+        updateDraft();
+        return;
+      }
+      saveMoldQuote(readMoldQuote().map((entry) =>
+        moldQuoteKey(entry) === key ? { ...entry, quantity: value } : entry
+      ));
+    });
+
+    remove.addEventListener("click", () => {
+      const neighbor = element.nextElementSibling ?? element.previousElementSibling;
+      saveMoldQuote(readMoldQuote().filter((entry) => moldQuoteKey(entry) !== key));
+      updateDraft(`已刪除 ${item.model}。`);
+      (neighbor?.querySelector<HTMLButtonElement>("button") ??
+        root.querySelector<HTMLAnchorElement>(".mold-quote__navigation a"))?.focus();
+    });
+
+    list.appendChild(fragment);
+    rows.set(key, { element, quantity });
+  };
+
+  const render = () => {
+    const items = readMoldQuote();
+    const keys = new Set(items.map(moldQuoteKey));
+    for (const [key, row] of rows) {
+      if (keys.has(key)) continue;
+      row.element.remove();
+      rows.delete(key);
+    }
+    for (const item of items) {
+      const key = moldQuoteKey(item);
+      const row = rows.get(key);
+      if (!row) createRow(item, key);
+      else if (row.quantity !== document.activeElement || isQuoteQuantity(row.quantity.valueAsNumber)) {
+        if (row.quantity.valueAsNumber !== item.quantity) row.quantity.valueAsNumber = item.quantity;
+      }
+    }
+    updateDraft();
+  };
+
+  copy.addEventListener("click", async () => {
+    const content = body.value;
+    if (!content || copy.disabled) return;
+
+    try {
+      await navigator.clipboard.writeText(content);
+      if (body.value === content) status.textContent = "已複製詢價內容。";
+    } catch {
+      if (body.value !== content) return;
+      preview.open = true;
+      body.focus();
+      body.select();
+      status.textContent = "無法自動複製，請複製下方已選取的詢價內容。";
+    }
+  }, { signal });
+
+  watchMoldQuote(render, signal);
+  render();
+}

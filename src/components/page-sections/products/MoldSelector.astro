@@ -59,6 +59,15 @@ const translations = {
   },
 };
 const text = translations[locale];
+const csv = config
+  ? [
+      "Conductor A (mm2),Conductor B (mm2),Mold Type",
+      ...config.options.map(({ a, b, model }) => [a, b, model].join(",")),
+    ].join("\r\n")
+  : "";
+const csvHref = product === "WE"
+  ? "/downloads/we-mold-combinations-demo.csv"
+  : `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`;
 const id = `mold-selector-${crypto.randomUUID()}`;
 const sizes = config
   ? [...new Set(config.options.map((option) => option.a))].sort((a, b) => Number(a) - Number(b))
@@ -79,26 +88,42 @@ const sizes = config
       data-failed={text.failed}
       aria-labelledby={`${id}-heading`}
     >
-      <header>
-        <h2 id={`${id}-heading`}>{text.title}</h2>
-        <p>{text.intro}</p>
+      <header class="mold-selector-header">
+        <div class="mold-selector-heading">
+          <h2 id={`${id}-heading`}>{text.title}</h2>
+          <p>{text.intro}</p>
+        </div>
+        <a
+          class="mold-selector-download"
+          href={csvHref}
+          download={`${product}-mold-combinations-mm2.csv`}
+        >
+          {text.download}
+        </a>
       </header>
+
       <div class="mold-selector-layout">
         <figure>
           <Image
             source={config.diagram}
             alt={text.diagram}
-            width={214}
-            height={194}
-            sizes="214px"
-            widths={[214, 428]}
+            sizes="(min-width: 800px) 18rem, min(100vw - 4rem, 22rem)"
+            widths={[320, 640]}
           />
         </figure>
+
         <div class="mold-selector-controls">
           <div class="mold-selector-fields">
             <label for={`${id}-a`}>
-              <span>
-                {text.a} <small>mm²</small>
+              <span class="mold-selector-label">
+                <span
+                  class="mold-selector-mark"
+                  aria-hidden="true"
+                >
+                  A
+                </span>
+                {text.a}
+                <small>mm²</small>
               </span>
               <select
                 id={`${id}-a`}
@@ -111,8 +136,15 @@ const sizes = config
               </select>
             </label>
             <label for={`${id}-b`}>
-              <span>
-                {text.b} <small>mm²</small>
+              <span class="mold-selector-label">
+                <span
+                  class="mold-selector-mark"
+                  aria-hidden="true"
+                >
+                  B
+                </span>
+                {text.b}
+                <small>mm²</small>
               </span>
               <select
                 id={`${id}-b`}
@@ -123,24 +155,23 @@ const sizes = config
               </select>
             </label>
           </div>
-          <div class="mold-selector-result">
+          {locale === "zh-tw" && (product === "WP" || product === "WXL") && (
+            <p class="mold-selector-note">未列出的規格請洽<a href="/contact/">工程業務</a>確認。</p>
+          )}
+        </div>
+      </div>
+
+      <div class="mold-selector-result">
+        <div class="mold-selector-output">
+          <div class="mold-selector-model">
             <label for={`${id}-model`}>{text.model}</label>
-            <div class="mold-selector-output">
-              <input
-                id={`${id}-model`}
-                data-model
-                readonly
-                placeholder="—"
-                autocomplete="off"
-              />
-              <button
-                type="button"
-                data-copy-model
-                disabled
-              >
-                {text.copy}
-              </button>
-            </div>
+            <input
+              id={`${id}-model`}
+              data-model
+              readonly
+              placeholder="—"
+              autocomplete="off"
+            />
             <p
               data-selector-status
               role="status"
@@ -150,15 +181,29 @@ const sizes = config
               {text.empty}
             </p>
           </div>
-          <div class="mold-selector-download">
-            <a
-              href="/downloads/we-mold-combinations-demo.csv"
-              download="WE-mold-combinations-mm2.csv"
-            >
-              {text.download}
-            </a>
-          </div>
+          <button
+            type="button"
+            class="mold-selector-copy"
+            data-copy-model
+            disabled
+          >
+            {text.copy}
+          </button>
         </div>
+
+        {locale === "zh-tw" && (
+          <div class="mold-selector-quote">
+            <form class="mold-selector-add" data-mold-add-form>
+              <label for={`${id}-quote-quantity`}>
+                <span>數量</span>
+                <input id={`${id}-quote-quantity`} type="number" min="1" max={Number.MAX_SAFE_INTEGER}
+                  step="1" value="1" required />
+              </label>
+              <button type="submit" disabled>加入詢價清單</button>
+            </form>
+            <p data-mold-add-status role="status"></p>
+          </div>
+        )}
       </div>
     </section>
   )
@@ -167,11 +212,7 @@ const sizes = config
 <script>
   import { onPageLoad } from "@component-utils/onPageLoad";
 
-  interface MoldOption {
-    a: string;
-    b: string;
-    model: string;
-  }
+  import { addToMoldQuote, type MoldOption } from "./moldQuoteStore";
 
   function setupMoldSelectors() {
     document.querySelectorAll<HTMLElement>("[data-mold-selector]").forEach((root) => {
@@ -183,11 +224,29 @@ const sizes = config
       const copy = root.querySelector<HTMLButtonElement>("[data-copy-model]");
       const status = root.querySelector<HTMLElement>("[data-selector-status]");
       if (!a || !b || !model || !copy || !status) return;
+      const addForm = root.querySelector<HTMLFormElement>("[data-mold-add-form]");
+      const quantity = addForm?.querySelector<HTMLInputElement>("input");
+      const add = addForm?.querySelector<HTMLButtonElement>("button");
+      const addStatus = root.querySelector<HTMLElement>("[data-mold-add-status]");
+      const currentOption = () => options.find((option) => option.a === a.value && option.b === b.value);
+
+      addForm?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const option = currentOption();
+        if (!option || !quantity?.validity.valid || !addStatus) return;
+
+        const total = addToMoldQuote(option, quantity.valueAsNumber);
+        addStatus.textContent = total === undefined
+          ? "請輸入有效數量。"
+          : `已加入 ${option.model}，清單中的數量為 ${total}。`;
+      });
       const updateModel = () => {
-        const match = options.find((option) => option.a === a.value && option.b === b.value);
+        const match = currentOption();
         model.value = match?.model || "";
         copy.disabled = !match;
-        status.textContent = match ? match.model : root.dataset.empty || "";
+        if (add) add.disabled = !match;
+        root.classList.toggle("is-ready", Boolean(match));
+        status.textContent = match ? "" : root.dataset.empty || "";
       };
 
       a.addEventListener("change", () => {
@@ -222,151 +281,350 @@ const sizes = config
 
 <style>
   .mold-selector {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
     scroll-margin-top: 6rem;
-    background: var(--gray-1, #f4f7fb);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: clamp(1.25rem, 3vw, 2rem);
   }
-  h2 {
-    color: var(--color-text-strong);
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    margin: 0;
+
+  .mold-selector-header {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+    justify-content: space-between;
+    margin-bottom: 1.35rem;
   }
-  header p {
-    color: var(--color-text-muted);
-    line-height: 1.75;
-    margin: 0.75rem 0 1.75rem;
-  }
-  .mold-selector-layout {
-    display: grid;
-    gap: 2rem;
-    align-items: center;
-  }
-  figure {
-    background: #fff;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    margin: 0;
-    padding: 1rem;
-    display: grid;
-    place-items: center;
-  }
-  figure img {
-    display: block;
-    width: min(100%, 18rem);
-    height: auto;
-  }
-  .mold-selector-controls {
+
+  .mold-selector-heading {
+    flex: 1 1 16rem;
     min-width: 0;
   }
+
+  h2 {
+    color: var(--color-text-strong);
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .mold-selector-heading p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin: 0.45rem 0 0;
+    max-width: 38rem;
+  }
+
   .mold-selector-download {
-    margin-top: 1.25rem;
-  }
-  .mold-selector-download a {
-    display: inline-flex;
     align-items: center;
-    border: 1px solid var(--color-text-brand);
-    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
     color: var(--color-text-brand);
+    display: inline-flex;
+    flex: none;
+    font-size: 0.875rem;
     font-weight: 500;
-    min-height: 2.75rem;
-    padding: 0.6rem 1rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.95rem;
     text-decoration: none;
+    white-space: nowrap;
   }
-  .mold-selector-download a:hover {
+
+  .mold-selector-download:hover {
     background: color-mix(in srgb, var(--color-bg-brand) 6%, var(--color-bg-surface));
+    border-color: var(--color-text-brand);
   }
+
+  .mold-selector-layout {
+    align-items: stretch;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  figure {
+    background: var(--gray-1, #f4f7fb);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: grid;
+    margin: 0;
+    min-height: 12rem;
+    padding: 1rem 1.1rem;
+    place-items: center;
+  }
+
+  figure :global(.image) {
+    margin: 0;
+    width: 100%;
+  }
+
+  figure :global(img) {
+    display: block;
+    height: auto;
+    margin-inline: auto;
+    max-height: 14rem;
+    object-fit: contain;
+    width: min(100%, 16.5rem);
+  }
+
+  .mold-selector-controls {
+    display: grid;
+    min-width: 0;
+  }
+
   .mold-selector-fields {
     display: grid;
-    gap: 1rem;
+    gap: 0.9rem;
   }
-  label {
-    display: grid;
-    gap: 0.65rem;
+
+  .mold-selector-fields label,
+  .mold-selector-model label,
+  .mold-selector-add label {
     color: var(--color-text-strong);
+    display: grid;
     font-weight: 500;
+    gap: 0.45rem;
   }
+
+  .mold-selector-label {
+    align-items: center;
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  .mold-selector-mark {
+    align-items: center;
+    background: var(--color-bg-brand);
+    border-radius: 999px;
+    color: #fff;
+    display: inline-flex;
+    flex: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    height: 1.35rem;
+    justify-content: center;
+    letter-spacing: 0.02em;
+    width: 1.35rem;
+  }
+
   small {
     color: var(--color-text-muted);
-    font-size: 0.875rem;
-    margin-left: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 400;
   }
+
   select {
-    background: var(--color-bg-surface);
+    appearance: none;
+    background-color: var(--color-bg-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%235e6878' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.85rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     color: var(--color-text-strong);
     font: inherit;
     min-height: 3rem;
-    padding: 0.7rem;
+    padding: 0.7rem 2.4rem 0.7rem 0.85rem;
     width: 100%;
   }
+
   select:disabled {
-    opacity: 0.55;
+    background-color: var(--gray-1, #f4f7fb);
+    color: var(--color-text-muted);
     cursor: not-allowed;
   }
-  select:focus-visible,
-  button:focus-visible,
-  input:focus-visible {
-    outline: 2px solid var(--color-text-brand);
-    outline-offset: 3px;
+
+  .mold-selector-note {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin: 0.85rem 0 0;
   }
+
+  .mold-selector-note a {
+    color: var(--color-text-brand);
+  }
+
   .mold-selector-result {
-    background: color-mix(in srgb, var(--color-bg-brand) 6%, var(--color-bg-surface));
+    background: var(--gray-1, #f4f7fb);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    padding: 1.25rem;
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.15rem 1.15rem;
   }
+
+  .mold-selector.is-ready .mold-selector-result {
+    background: color-mix(in srgb, var(--color-bg-brand) 6%, var(--color-bg-surface));
+    border-color: color-mix(in srgb, var(--color-bg-brand) 22%, var(--color-border));
+  }
+
   .mold-selector-output {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 0.5rem;
+    align-items: end;
+    display: grid;
+    gap: 0.85rem 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  input {
+
+  .mold-selector-model {
+    min-width: 0;
+  }
+
+  .mold-selector-model label {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .mold-selector-model input {
     background: transparent;
     border: 0;
-    color: var(--color-text-brand);
-    font-size: clamp(1.5rem, 4vw, 2rem);
+    box-shadow: none;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: clamp(1.45rem, 3vw, 1.85rem);
     font-weight: 600;
-    padding: 0.25rem 0;
-    width: 100%;
+    letter-spacing: 0.01em;
     min-width: 0;
-    flex: 1 1 12rem;
+    padding: 0.15rem 0 0;
+    width: 100%;
   }
-  button {
-    background: var(--color-text-brand);
-    color: #fff;
-    border: 0;
+
+  .mold-selector.is-ready .mold-selector-model input {
+    color: var(--color-text-brand);
+  }
+
+  .mold-selector-model input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  [data-selector-status] {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    margin: 0.4rem 0 0;
+  }
+
+  [data-selector-status]:empty {
+    display: none;
+  }
+
+  .mold-selector-copy,
+  .mold-selector-add button {
     border-radius: var(--radius-sm);
     cursor: pointer;
     font: inherit;
     font-weight: 500;
     min-height: 2.75rem;
-    padding: 0.65rem 1rem;
+    padding: 0.6rem 1rem;
   }
-  button:disabled {
-    opacity: 0.4;
+
+  .mold-selector-copy {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-text-brand);
+    color: var(--color-text-brand);
+  }
+
+  .mold-selector-copy:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-bg-brand) 8%, var(--color-bg-surface));
+  }
+
+  .mold-selector-quote {
+    border-top: 1px solid var(--color-border);
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  .mold-selector-add {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  .mold-selector-add label {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 0.65rem;
+  }
+
+  .mold-selector-add input {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-strong);
+    flex: none;
+    font: inherit;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.65rem;
+    width: 5.5rem;
+  }
+
+  .mold-selector-add button {
+    background: var(--color-text-brand);
+    border: 0;
+    color: #fff;
+    margin-left: auto;
+  }
+
+  .mold-selector-copy:disabled,
+  .mold-selector-add button:disabled {
     cursor: not-allowed;
+    opacity: 0.4;
   }
-  [data-selector-status] {
+
+  [data-mold-add-status] {
     color: var(--color-text-muted);
     font-size: 0.875rem;
-    line-height: 1.6;
-    margin: 0.75rem 0 0;
-    min-height: 1.6em;
+    margin: 0.55rem 0 0;
   }
-  @media (min-width: 560px) {
-    .mold-selector-fields {
-      grid-template-columns: 1fr 1fr;
-    }
+
+  [data-mold-add-status]:empty {
+    display: none;
   }
+
+  select:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  .mold-selector-download:focus-visible {
+    outline: 2px solid var(--color-text-brand);
+    outline-offset: 3px;
+  }
+
   @media (min-width: 800px) {
     .mold-selector-layout {
-      grid-template-columns: minmax(12rem, 0.65fr) minmax(0, 1.35fr);
+      grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    }
+
+    .mold-selector-fields {
+      align-content: center;
+      height: 100%;
+    }
+
+    figure :global(img) {
+      max-height: 16rem;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .mold-selector-output {
+      grid-template-columns: 1fr;
+    }
+
+    .mold-selector-copy,
+    .mold-selector-add button {
+      width: 100%;
+    }
+
+    .mold-selector-add {
+      align-items: stretch;
+    }
+
+    .mold-selector-add label {
+      justify-content: space-between;
+      width: 100%;
     }
   }
 </style>

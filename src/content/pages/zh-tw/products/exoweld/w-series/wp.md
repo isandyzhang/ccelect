@@ -6,6 +6,7 @@ description: WP 平行搭接接點，用於連接並排的銅導體。
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld ／ W 系列
+    moldSelector: WP
     heading: WP
     summary: WP 平行搭接接點，用於連接並排的銅導體。
     description:

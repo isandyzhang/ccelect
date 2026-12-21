@@ -6,6 +6,7 @@ description: WT T 形接點，用於從主幹銅導體引出垂直分支。
 pageSections:
   - _component: page-sections/products/product-detail
     category: Exoweld ／ W 系列
+    moldSelector: WT
     heading: WT
     summary: WT T 形接點，用於從主幹銅導體引出垂直分支。
     description:

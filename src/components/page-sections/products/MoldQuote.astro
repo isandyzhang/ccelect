@@ -1,0 +1,290 @@
+---
+interface Props {
+  email: string;
+}
+
+const { email } = Astro.props;
+const maxQuantity = Number.MAX_SAFE_INTEGER;
+---
+
+<section class="mold-quote" data-mold-quote data-email={email}>
+  <div class="mold-quote__intro">
+    <p class="mold-quote__eyebrow">Mold Inquiry</p>
+    <h1>詢價清單</h1>
+    <p class="mold-quote__lead">確認各組熔模的規格與數量，再寄信給業務。</p>
+    <div class="mold-quote__navigation">
+      <a href="/products/exoweld/w-series/">繼續選規格</a>
+      <a href="/contact/">聯絡我們</a>
+    </div>
+  </div>
+
+  <div class="mold-quote__panel">
+    <p class="mold-quote__summary" data-quote-summary hidden></p>
+    <div data-quote-empty class="mold-quote__empty">
+      <strong>清單目前是空的。</strong>
+      <p>先到 W 系列選好熔模規格，加入後會列在這裡。</p>
+    </div>
+    <ul data-quote-list class="mold-quote__list" aria-label="已加入的規格" hidden></ul>
+
+    <template data-quote-row>
+      <li class="mold-quote__row">
+        <div class="mold-quote__model">
+          <strong data-quote-model></strong>
+          <span data-quote-conductors></span>
+        </div>
+        <label>
+          <span>數量</span>
+          <input type="number" min="1" max={maxQuantity} step="1" required data-quote-row-quantity />
+        </label>
+        <button type="button" class="mold-quote__secondary" data-quote-remove>刪除</button>
+      </li>
+    </template>
+
+    <div class="mold-quote__actions">
+      <a class="mold-quote__primary" data-quote-email aria-disabled="true">寄信詢價</a>
+      <button type="button" class="mold-quote__secondary" data-quote-copy disabled>複製詢價內容</button>
+    </div>
+    <p class="mold-quote__status" data-quote-status role="status" aria-live="polite"></p>
+    <details data-quote-preview hidden>
+      <summary>預覽詢價內容</summary>
+      <textarea data-quote-body aria-label="詢價內容" rows="6" readonly></textarea>
+    </details>
+  </div>
+</section>
+
+<script>
+  import { onPageLoad } from "@component-utils/onPageLoad";
+  import { setupMoldQuotePage } from "./moldQuote";
+
+  let events: AbortController | undefined;
+  onPageLoad(() => {
+    events?.abort();
+    const page = document.querySelector<HTMLElement>("[data-mold-quote]");
+    if (!page) return;
+    events = new AbortController();
+    setupMoldQuotePage(page, events.signal);
+  });
+</script>
+
+<style>
+  .mold-quote {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 7vw, 5rem);
+  }
+
+  @media (width >= 960px) {
+    .mold-quote {
+      align-items: start;
+      gap: clamp(3rem, 6vw, 5.5rem);
+      grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.2fr);
+      padding-top: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .mold-quote__intro {
+      position: sticky;
+      top: calc(var(--spacing-nav-height, 5rem) + 1.5rem);
+    }
+  }
+
+  .mold-quote__eyebrow {
+    color: var(--color-text-brand);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    margin: 0 0 0.85rem;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    color: var(--color-text-strong);
+    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .mold-quote__lead {
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    margin: 1rem 0 1.5rem;
+    max-width: 24em;
+  }
+
+  .mold-quote__navigation,
+  .mold-quote__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  .mold-quote__navigation {
+    gap: 0.75rem 1.5rem;
+  }
+
+  .mold-quote__navigation a {
+    color: var(--color-text-brand);
+    font-weight: 500;
+    text-underline-offset: 0.2em;
+  }
+
+  .mold-quote__panel {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .mold-quote__summary {
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-strong);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+    padding-bottom: 0.85rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--color-text-strong);
+  }
+
+  input,
+  textarea {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-surface);
+    color: var(--color-text-strong);
+    padding: 0.5rem 0.65rem;
+    font: inherit;
+  }
+
+  input {
+    min-height: 2.75rem;
+    width: 6rem;
+  }
+
+  input[aria-invalid="true"] {
+    border-color: var(--color-text-strong);
+  }
+
+  button,
+  .mold-quote__primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-text-brand);
+    border-radius: var(--radius-sm);
+    background: var(--color-text-brand);
+    color: #fff;
+    padding: 0.5rem 0.9rem;
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mold-quote__secondary {
+    color: var(--color-text-brand);
+    background: var(--color-bg-surface);
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  :is(button, input, a, summary, textarea):focus-visible {
+    outline: 2px solid var(--color-text-brand);
+    outline-offset: 3px;
+  }
+
+  .mold-quote__list {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+
+  .mold-quote__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mold-quote__row:last-child {
+    border-bottom: 0;
+  }
+
+  .mold-quote__model {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--color-text-strong);
+    overflow-wrap: anywhere;
+  }
+
+  .mold-quote__model span,
+  .mold-quote__status {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .mold-quote__empty:not([hidden]) {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+    margin-bottom: 1.5rem;
+    padding: clamp(2rem, 5vw, 3.5rem) 1rem;
+    text-align: center;
+  }
+
+  .mold-quote__empty strong {
+    color: var(--color-text-strong);
+    font-size: 1.125rem;
+  }
+
+  .mold-quote__empty p {
+    margin: 0;
+  }
+
+  .mold-quote__status {
+    margin: 0.5rem 0 0;
+  }
+
+  summary {
+    color: var(--color-text-brand);
+    margin-top: 0.75rem;
+    cursor: pointer;
+  }
+
+  textarea {
+    width: 100%;
+    margin-top: 0.5rem;
+    resize: vertical;
+  }
+
+  @media (width < 480px) {
+    .mold-quote__row {
+      grid-template-columns: auto 1fr;
+      justify-items: start;
+    }
+
+    .mold-quote__model {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
