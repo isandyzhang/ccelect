@@ -98,8 +98,8 @@ pageSections:
           image:
             source: /src/assets/images/ccelect/projects/incinerator-editorial.webp
             alt: 資源回收廠焚化設施與輸送設備示意
-      gridMaxWidth: 2xl
-    maxContentWidth: 2xl
+      gridMaxWidth: none
+    maxContentWidth: none
     paddingVertical: none
     colorScheme: dark
   - _component: page-sections/ctas/cta-center

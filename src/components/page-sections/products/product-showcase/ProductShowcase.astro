@@ -607,7 +607,7 @@ const chapters = [
     display: block;
     position: relative;
     aspect-ratio: auto;
-    min-height: min(78vh, 42rem);
+    min-height: min(86vh, 48rem);
     padding: 0;
     background: #111214;
     overflow: visible;
@@ -839,8 +839,9 @@ const chapters = [
     object-position: 42% 50%;
   }
   product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real) {
-    inset: -10% auto -10% 0;
-    width: min(68%, 54rem);
+    inset: 0 auto 0 0;
+    width: min(66%, calc(100% - min(42%, 34rem) + 2.25rem), 64rem);
+    height: 100%;
   }
   product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real img) {
     position: absolute;
@@ -890,7 +891,7 @@ const chapters = [
     product-showcase.is-light-split.is-flipped .showcase-media {
       display: block;
       direction: ltr;
-      min-height: min(86vh, 38rem);
+      min-height: min(88vh, 42rem);
       padding: 0;
     }
     product-showcase.is-light-split .showcase-copy,
@@ -899,7 +900,7 @@ const chapters = [
       inset-inline: 0;
       width: 100%;
       max-width: none;
-      padding: 9rem 1.25rem var(--showcase-copy-bottom, 2.25rem);
+      padding: 2.5rem 1.25rem var(--showcase-copy-bottom, 2.25rem);
       background: linear-gradient(
         0deg,
         rgb(5 5 5 / 0.94) 0%,
@@ -918,9 +919,9 @@ const chapters = [
       object-position: 50% 38%;
     }
     product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real) {
-      inset: -8% 0;
+      inset: clamp(3.75rem, 9vw, 5.25rem) 0 auto;
       width: 100%;
-      height: 124%;
+      height: 58%;
     }
     product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real img) {
       left: 0;
@@ -929,7 +930,7 @@ const chapters = [
       max-width: none;
       height: 100%;
       object-fit: contain;
-      object-position: 50% 16%;
+      object-position: center;
     }
   }
 
