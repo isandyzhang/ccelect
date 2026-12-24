@@ -35,6 +35,10 @@ yarn-error.log*
 *.tmp
 *.temp
 
+# local product archive; exceeds GitHub file size limit
+assets/source/ccelect/產品.rar
+assets/source/ccelect/_產品-extract/
+
 # Hero ignition build intermediates
 scripts/assets/hero-ignition/work/
 scripts/assets/hero-ignition/check_*.jpg
