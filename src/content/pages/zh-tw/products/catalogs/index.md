@@ -11,9 +11,17 @@ pageSections:
     subtext: 以翻頁方式瀏覽型錄，亦可下載 PDF 檔。
     buttonSections:
       - _component: building-blocks/core-elements/button
-        text: 開啟型錄 A
+        text: CCECO EXOWELD- IEC CATALOG.pdf
         hideText: false
         link: /products/catalogs/a/
+        iconName: arrow-right
+        iconPosition: after
+        variant: primary
+        size: md
+      - _component: building-blocks/core-elements/button
+        text: 簡易型錄更新版20P.pdf
+        hideText: false
+        link: /products/catalogs/20p/
         iconName: arrow-right
         iconPosition: after
         variant: primary

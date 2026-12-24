@@ -1,8 +1,8 @@
 /**
  * Convert a catalog PDF into numbered page images for the flipbook viewer.
  *
- * Usage: node scripts/prepare-catalog-flipbook.mjs <id>
- * Expects: public/catalogs/<id>.pdf
+ * Usage: node scripts/prepare-catalog-flipbook.mjs <id> [pdf-filename]
+ * Reads from public/catalogs/.
  * Writes:  public/catalogs/<id>/pages/001.webp …
  */
 import fs from "node:fs/promises";
@@ -13,18 +13,22 @@ import { createCanvas } from "@napi-rs/canvas";
 
 const require = createRequire(import.meta.url);
 const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.mjs");
+const pdfjsRoot = path.dirname(require.resolve("pdfjs-dist/package.json"));
+const pdfjsResource = (dir) => `${path.join(pdfjsRoot, dir).split(path.sep).join("/")}/`;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 
 const catalogId = process.argv[2];
+const pdfFilename =
+  process.argv[3] ?? (catalogId === "a" ? "CCECO EXOWELD- IEC CATALOG.pdf" : `${catalogId}.pdf`);
 
-if (!catalogId || !/^[a-z0-9-]+$/i.test(catalogId)) {
-  console.error("Usage: node scripts/prepare-catalog-flipbook.mjs <id>");
+if (!catalogId || !/^[a-z0-9-]+$/i.test(catalogId) || !/^[^/\\:]+\.pdf$/i.test(pdfFilename)) {
+  console.error("Usage: node scripts/prepare-catalog-flipbook.mjs <id> [pdf-filename]");
   process.exit(1);
 }
 
-const pdfPath = path.join(root, "public", "catalogs", `${catalogId}.pdf`);
+const pdfPath = path.join(root, "public", "catalogs", pdfFilename);
 const outDir = path.join(root, "public", "catalogs", catalogId, "pages");
 
 try {
@@ -32,15 +36,6 @@ try {
 } catch {
   console.error(`Missing PDF: ${pdfPath}`);
   process.exit(1);
-}
-
-await fs.mkdir(outDir, { recursive: true });
-
-// Clear previous page images so renumbering stays clean after PDF swaps.
-for (const name of await fs.readdir(outDir)) {
-  if (/\.(webp|png|jpg|jpeg)$/i.test(name)) {
-    await fs.unlink(path.join(outDir, name));
-  }
 }
 
 let sharp;
@@ -54,9 +49,21 @@ try {
 const data = new Uint8Array(await fs.readFile(pdfPath));
 const pdf = await pdfjsLib.getDocument({
   data,
+  cMapUrl: pdfjsResource("cmaps"),
+  standardFontDataUrl: pdfjsResource("standard_fonts"),
+  wasmUrl: pdfjsResource("wasm"),
   useSystemFonts: true,
   disableFontFace: true,
 }).promise;
+
+await fs.mkdir(outDir, { recursive: true });
+
+// Clear previous page images so renumbering stays clean after PDF swaps.
+for (const name of await fs.readdir(outDir)) {
+  if (/\.(webp|png|jpg|jpeg)$/i.test(name)) {
+    await fs.unlink(path.join(outDir, name));
+  }
+}
 
 console.log(`Rendering ${pdf.numPages} pages from ${path.relative(root, pdfPath)}`);
 

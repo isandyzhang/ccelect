@@ -11,7 +11,7 @@ const maxQuantity = Number.MAX_SAFE_INTEGER;
   <div class="mold-quote__intro">
     <p class="mold-quote__eyebrow">Mold Inquiry</p>
     <h1>詢價清單</h1>
-    <p class="mold-quote__lead">確認各組熔模的規格與數量，再寄信給業務。</p>
+    <p class="mold-quote__lead">確認熔模規格及詢價數量，再寄信給業務。熔粉以盒為單位。</p>
     <div class="mold-quote__navigation">
       <a href="/products/exoweld/w-series/">繼續選規格</a>
       <a href="/contact/">聯絡我們</a>
@@ -33,7 +33,7 @@ const maxQuantity = Number.MAX_SAFE_INTEGER;
           <span data-quote-conductors></span>
         </div>
         <label>
-          <span>數量</span>
+          <span data-quote-unit>數量</span>
           <input type="number" min="1" max={maxQuantity} step="1" required data-quote-row-quantity />
         </label>
         <button type="button" class="mold-quote__secondary" data-quote-remove>刪除</button>

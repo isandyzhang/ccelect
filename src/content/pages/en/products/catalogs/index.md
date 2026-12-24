@@ -11,9 +11,17 @@ pageSections:
     subtext: Flip through catalogs online, or download the PDF.
     buttonSections:
       - _component: building-blocks/core-elements/button
-        text: Open Catalog A
+        text: CCECO EXOWELD- IEC CATALOG.pdf
         hideText: false
         link: /en/products/catalogs/a/
+        iconName: arrow-right
+        iconPosition: after
+        variant: primary
+        size: md
+      - _component: building-blocks/core-elements/button
+        text: 簡易型錄更新版20P.pdf
+        hideText: false
+        link: /en/products/catalogs/20p/
         iconName: arrow-right
         iconPosition: after
         variant: primary

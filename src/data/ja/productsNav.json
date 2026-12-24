@@ -56,7 +56,8 @@
       "name": "カタログ閲覧",
       "path": "/ja/products/catalogs/",
       "children": [
-        { "name": "カタログ A", "path": "/ja/products/catalogs/a/", "children": [] },
+        { "name": "CCECO EXOWELD- IEC CATALOG.pdf", "path": "/ja/products/catalogs/a/", "children": [] },
+        { "name": "簡易型錄更新版20P.pdf", "path": "/ja/products/catalogs/20p/", "children": [] },
         { "name": "カタログ B", "path": "/ja/products/catalogs/b/", "children": [] },
         { "name": "カタログ C", "path": "/ja/products/catalogs/c/", "children": [] },
         { "name": "カタログ D", "path": "/ja/products/catalogs/d/", "children": [] }

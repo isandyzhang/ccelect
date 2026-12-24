@@ -11,9 +11,17 @@ pageSections:
     subtext: オンラインでページめくり閲覧、または PDF をダウンロードできます。
     buttonSections:
       - _component: building-blocks/core-elements/button
-        text: カタログ A を開く
+        text: CCECO EXOWELD- IEC CATALOG.pdf
         hideText: false
         link: /ja/products/catalogs/a/
+        iconName: arrow-right
+        iconPosition: after
+        variant: primary
+        size: md
+      - _component: building-blocks/core-elements/button
+        text: 簡易型錄更新版20P.pdf
+        hideText: false
+        link: /ja/products/catalogs/20p/
         iconName: arrow-right
         iconPosition: after
         variant: primary

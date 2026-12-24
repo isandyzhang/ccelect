@@ -23,16 +23,19 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
   const preview = root.querySelector<HTMLDetailsElement>("[data-quote-preview]");
   const body = root.querySelector<HTMLTextAreaElement>("[data-quote-body]");
   const recipient = root.dataset.email;
+
   if (!empty || !list || !summary || !template || !email || !copy || !status || !preview || !body || !recipient) return;
 
   const rows = new Map<string, QuoteRow>();
-  const subject = "W 系列熔模詢價";
+  const subject = "W 系列詢價";
 
   const updateDraft = (message = "") => {
     const items = readMoldQuote();
     let quantitiesValid = true;
+
     for (const { quantity } of rows.values()) {
       const valid = isQuoteQuantity(quantity.valueAsNumber);
+
       if (valid) quantity.removeAttribute("aria-invalid");
       else quantity.setAttribute("aria-invalid", "true");
       quantitiesValid &&= valid;
@@ -41,7 +44,7 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
     list.hidden = items.length === 0;
     empty.hidden = !list.hidden;
     summary.hidden = list.hidden;
-    summary.textContent = `共 ${items.length} 組規格`;
+    summary.textContent = `共 ${items.length} 個品項`;
     preview.hidden = list.hidden || !quantitiesValid;
     copy.disabled = preview.hidden;
     status.textContent = quantitiesValid ? message : "請將清單中的數量填為 1 以上的整數。";
@@ -53,10 +56,15 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
       return;
     }
 
-    const lines = items.map((item, index) =>
-      `${index + 1}. ${item.model}｜A ${item.a} mm²｜B ${item.b} mm²｜數量 ${item.quantity}`
-    );
-    const messageBody = ["您好，想詢價以下 W 系列熔模組合：", "", ...lines, "", "謝謝。"].join("\r\n");
+    const lines = items.map((item, index) => {
+      const detail = "powderCode" in item
+        ? `熔粉 #${item.powderCode}｜${item.quantity} 盒`
+        : `${item.model}｜A ${item.a} mm²｜B ${item.b} mm²｜${item.quantity} 個`;
+
+      return `${index + 1}. ${detail}`;
+    });
+    const messageBody = ["您好，想詢價以下 W 系列品項：", "", ...lines, "", "謝謝。"].join("\r\n");
+
     body.value = messageBody;
     email.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(messageBody)}`;
     email.removeAttribute("aria-disabled");
@@ -68,17 +76,24 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
     const model = fragment.querySelector<HTMLElement>("[data-quote-model]");
     const conductors = fragment.querySelector<HTMLElement>("[data-quote-conductors]");
     const quantity = fragment.querySelector<HTMLInputElement>("[data-quote-row-quantity]");
+    const unit = fragment.querySelector<HTMLElement>("[data-quote-unit]");
     const remove = fragment.querySelector<HTMLButtonElement>("[data-quote-remove]");
-    if (!element || !model || !conductors || !quantity || !remove) return;
 
-    model.textContent = item.model;
-    conductors.textContent = `導體 A ${item.a} mm²・導體 B ${item.b} mm²`;
+    if (!element || !model || !conductors || !quantity || !unit || !remove) return;
+
+    const name = "powderCode" in item ? `熔粉 #${item.powderCode}` : item.model;
+    const quantityUnit = "powderCode" in item ? "盒" : "個";
+
+    model.textContent = name;
+    conductors.textContent = "powderCode" in item ? "整盒詢價" : `導體 A ${item.a} mm²・導體 B ${item.b} mm²`;
+    unit.textContent = `數量（${quantityUnit}）`;
     quantity.valueAsNumber = item.quantity;
-    quantity.setAttribute("aria-label", `${item.model} 數量`);
-    remove.setAttribute("aria-label", `刪除 ${item.model}`);
+    quantity.setAttribute("aria-label", `${name} 數量（${quantityUnit}）`);
+    remove.setAttribute("aria-label", `刪除 ${name}`);
 
     quantity.addEventListener("input", () => {
       const value = quantity.valueAsNumber;
+
       if (!isQuoteQuantity(value)) {
         updateDraft();
         return;
@@ -90,8 +105,9 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
 
     remove.addEventListener("click", () => {
       const neighbor = element.nextElementSibling ?? element.previousElementSibling;
+
       saveMoldQuote(readMoldQuote().filter((entry) => moldQuoteKey(entry) !== key));
-      updateDraft(`已刪除 ${item.model}。`);
+      updateDraft(`已刪除 ${name}。`);
       (neighbor?.querySelector<HTMLButtonElement>("button") ??
         root.querySelector<HTMLAnchorElement>(".mold-quote__navigation a"))?.focus();
     });
@@ -103,6 +119,7 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
   const render = () => {
     const items = readMoldQuote();
     const keys = new Set(items.map(moldQuoteKey));
+
     for (const [key, row] of rows) {
       if (keys.has(key)) continue;
       row.element.remove();
@@ -111,6 +128,7 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
     for (const item of items) {
       const key = moldQuoteKey(item);
       const row = rows.get(key);
+
       if (!row) createRow(item, key);
       else if (row.quantity !== document.activeElement || isQuoteQuantity(row.quantity.valueAsNumber)) {
         if (row.quantity.valueAsNumber !== item.quantity) row.quantity.valueAsNumber = item.quantity;
@@ -121,6 +139,7 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
 
   copy.addEventListener("click", async () => {
     const content = body.value;
+
     if (!content || copy.disabled) return;
 
     try {
