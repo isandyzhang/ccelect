@@ -5,8 +5,8 @@ interface Project {
   id: string;
   label: string;
   title: string;
-  image: string;
-  alt: string;
+  image?: string;
+  alt?: string;
   summary: string;
   records: { name: string; detail: string }[];
   archive?: { source: string; alt: string }[];
@@ -22,6 +22,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
 <section
   class="portfolio"
+  data-theme="light"
   aria-labelledby="project-index"
 >
   <div class="wrap">
@@ -45,17 +46,20 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
         <article
           id={item.id}
           aria-labelledby={`${item.id}-title`}
+          class:list={{ "text-only": !item.image }}
         >
-          <figure>
-            <Image
-              source={item.image}
-              alt={item.alt}
-              widths={[480, 768, 1024, 1440]}
-              sizes="(max-width: 800px) 100vw, 50vw"
-              priority={i === 0}
-            />
-            <figcaption>工程情境示意 · AI 輔助修圖</figcaption>
-          </figure>
+          {item.image && (
+            <figure>
+              <Image
+                source={item.image}
+                alt={item.alt}
+                widths={[480, 768, 1024, 1440]}
+                sizes="(max-width: 800px) 100vw, 50vw"
+                priority={i === 0}
+              />
+              <figcaption>工程情境示意 · AI 輔助修圖</figcaption>
+            </figure>
+          )}
           <div
             class="copy"
             id={item.id === "taipower" ? "other-projects" : undefined}
@@ -103,10 +107,10 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 </section>
 <style>
   .portfolio {
-    background: #101112;
-    color: #f7f5f1;
-    --accent: #efb87f;
-    --line: #ffffff29;
+    background: var(--color-bg-surface);
+    color: var(--color-text-strong);
+    --accent: var(--color-text-brand);
+    --line: var(--color-border);
   }
   .wrap {
     width: min(90%, 1200px);
@@ -114,6 +118,9 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
   }
   header {
     padding: clamp(3rem, 6vw, 6rem) 0 2rem;
+  }
+  header p {
+    max-width: 44rem;
   }
   .kicker,
   nav span {
@@ -152,7 +159,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
   p,
   dd {
     margin: 0;
-    color: #d2d1cd;
+    color: var(--color-text-muted);
     line-height: 1.85;
   }
   nav {
@@ -180,6 +187,10 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
     text-decoration: underline;
     text-underline-offset: 0.35em;
   }
+  :is(a, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
   article {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -187,9 +198,14 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
     align-items: center;
     border-top: 1px solid var(--line);
     padding: clamp(3rem, 6vw, 6rem) 0;
+    scroll-margin-top: var(--spacing-nav-height);
   }
   article:nth-of-type(even) > figure {
     order: 1;
+  }
+  article.text-only {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
   }
   figure {
     margin: 0;
@@ -205,7 +221,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
   figcaption {
     font-size: 0.75rem;
     margin-top: 0.65rem;
-    color: #aaa9a6;
+    color: var(--color-text-muted);
   }
   dl {
     margin: 1.5rem 0 0;
@@ -245,7 +261,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
     height: auto;
   }
   .back {
-    color: #c1bfbc;
+    color: var(--accent);
   }
   @media (width <= 800px) {
     article {

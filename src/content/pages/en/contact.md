@@ -12,7 +12,7 @@ pageSections:
     heading: Call or email<br /><span class="highlight-text">for specs &amp; quotes</span>
     subtext: >-
       Address: 2-2 Yunhe St., Taipei<br />Tel: 886-2-23632992 · Fax:
-      886-2-23639044<br />Email: cce@ccelect.com.tw<br />LINE: @iaf5267c
+      886-2-23639044<br />Email: cce@ccelect.com.tw<br />LINE: @cceco
     formAction: ""
     formBlocks:
       - _component: building-blocks/forms/input
@@ -50,7 +50,7 @@ pageSections:
       - _component: building-blocks/core-elements/button
         text: Chat on LINE
         hideText: false
-        link: https://line.me/R/ti/p/@iaf5267c
+        link: https://line.me/R/ti/p/%40cceco
         iconName: arrow-right
         iconPosition: after
         variant: tertiary

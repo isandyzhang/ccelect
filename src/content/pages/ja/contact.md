@@ -12,7 +12,7 @@ pageSections:
     heading: お電話・メールで<br /><span class="highlight-text">仕様・見積をご相談</span>
     subtext: >-
       住所：台北市雲和街 2-2 号<br />電話：886-2-23632992　FAX：886-2-23639044<br
-      />Email：cce@ccelect.com.tw<br />LINE：@iaf5267c
+      />Email：cce@ccelect.com.tw<br />LINE：@cceco
     formAction: ""
     formBlocks:
       - _component: building-blocks/forms/input
@@ -50,7 +50,7 @@ pageSections:
       - _component: building-blocks/core-elements/button
         text: LINE で相談
         hideText: false
-        link: https://line.me/R/ti/p/@iaf5267c
+        link: https://line.me/R/ti/p/%40cceco
         iconName: arrow-right
         iconPosition: after
         variant: tertiary

@@ -138,7 +138,7 @@ pageSections:
     projects:
       kicker: PROJECTS
       heading: 材料與技術進入現場
-      intro: 工程實績依軌道、電力、科技廠房與資源回收設施分類。細節見工程實績頁。
+      intro: 工程涵蓋軌道交通、電力、科技廠房、試驗設施與資源回收。各案分項列於工程實績頁。
       href: /projects/
       linkText: 查看工程實績
       items:
@@ -175,12 +175,15 @@ pageSections:
     tests:
       kicker: AGENCY TESTS
       heading: 歷史試驗紀錄與照片
-      intro: 歷史試驗照片。結論以原始試驗紀錄為準。
+      intro: 部分歷史照片已用 AI 加強清晰度，可點閱原圖比對。結論以原始試驗紀錄為準。
+      originalLabel: 查看原圖
       photos:
-        - source: /src/assets/images/ccelect/testing/taipower-1.jpg
+        - source: /src/assets/images/ccelect/testing/taipower-1-enhanced.webp
+          original: /src/assets/images/ccelect/testing/taipower-1.jpg
           alt: 1981 年台電型式試驗歷史照片
           caption: 1981 台電型式試驗。桃園，台電相關人員參與。
-        - source: /src/assets/images/ccelect/testing/taipower-2.jpg
+        - source: /src/assets/images/ccelect/testing/taipower-2-enhanced.webp
+          original: /src/assets/images/ccelect/testing/taipower-2.jpg
           alt: 1981 年台電型式試驗歷史照片
           caption: 1981 台電型式試驗現場紀錄。
         - source: /src/assets/images/ccelect/testing/ul-1.jpg
@@ -189,7 +192,8 @@ pageSections:
         - source: /src/assets/images/ccelect/testing/ul-2.jpg
           alt: UL 熔接試樣大電流試驗歷史照片
           caption: 1999 UL 大電流試驗現場紀錄。
-        - source: /src/assets/images/ccelect/testing/high-current-1.jpg
+        - source: /src/assets/images/ccelect/testing/high-current-1-enhanced.webp
+          original: /src/assets/images/ccelect/testing/high-current-1.jpg
           alt: 熱熔接接點大電流試驗歷史照片
           caption: 2000 年大電流試驗。AWG 4/0 電纜與螺栓熱熔接試樣。
     cta:

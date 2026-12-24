@@ -100,21 +100,19 @@ const faviconHref = `${faviconSrc}?v=${faviconVersion}`;
     <slot name="head" />
     <script is:inline>
       (function () {
-        var KEY = "ccelect-home-theme";
-        function isThemed() {
-          var path = location.pathname.replace(/\/+$/, "") || "/";
-          return path === "/" || path === "/about" || path === "/en/about" || path === "/ja/about";
-        }
         function apply() {
-          if (!isThemed()) {
+          var path = location.pathname.replace(/\/+$/, "") || "/";
+          var about = path === "/about" || path === "/en/about" || path === "/ja/about";
+          if (!about && path !== "/") {
             document.documentElement.removeAttribute("data-home-theme");
             return;
           }
-          var stored = "dark";
+          var theme = about ? "light" : "dark";
           try {
-            stored = localStorage.getItem(KEY) === "light" ? "light" : "dark";
+            var stored = localStorage.getItem(about ? "ccelect-about-theme" : "ccelect-home-theme");
+            if (stored === "light" || stored === "dark") theme = stored;
           } catch (e) {}
-          document.documentElement.setAttribute("data-home-theme", stored);
+          document.documentElement.setAttribute("data-home-theme", theme);
         }
         apply();
         document.addEventListener("astro:after-swap", apply);

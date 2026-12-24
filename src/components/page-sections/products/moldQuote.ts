@@ -19,6 +19,8 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
   const template = root.querySelector<HTMLTemplateElement>("[data-quote-row]");
   const email = root.querySelector<HTMLAnchorElement>("[data-quote-email]");
   const copy = root.querySelector<HTMLButtonElement>("[data-quote-copy]");
+  const line = root.querySelector<HTMLButtonElement>("[data-quote-line]");
+  const lineFallback = root.querySelector<HTMLAnchorElement>("[data-quote-line-fallback]");
   const status = root.querySelector<HTMLElement>("[data-quote-status]");
   const preview = root.querySelector<HTMLDetailsElement>("[data-quote-preview]");
   const body = root.querySelector<HTMLTextAreaElement>("[data-quote-body]");
@@ -47,6 +49,8 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
     summary.textContent = `共 ${items.length} 個品項`;
     preview.hidden = list.hidden || !quantitiesValid;
     copy.disabled = preview.hidden;
+    if (line) line.disabled = preview.hidden;
+    if (lineFallback) lineFallback.hidden = true;
     status.textContent = quantitiesValid ? message : "請將清單中的數量填為 1 以上的整數。";
 
     if (preview.hidden) {
@@ -137,22 +141,33 @@ export function setupMoldQuotePage(root: HTMLElement, signal: AbortSignal) {
     updateDraft();
   };
 
-  copy.addEventListener("click", async () => {
+  const copyDraft = async (openLine: boolean) => {
     const content = body.value;
 
     if (!content || copy.disabled) return;
 
     try {
       await navigator.clipboard.writeText(content);
-      if (body.value === content) status.textContent = "已複製詢價內容。";
     } catch {
-      if (body.value !== content) return;
+      if (signal.aborted || body.value !== content) return;
       preview.open = true;
       body.focus();
       body.select();
-      status.textContent = "無法自動複製，請複製下方已選取的詢價內容。";
+      status.textContent = openLine
+        ? "請複製已選取的詢價內容，再點「開啟 LINE 聊天」貼上。"
+        : "無法自動複製，請複製下方已選取的詢價內容。";
+      if (openLine && lineFallback) lineFallback.hidden = false;
+      return;
     }
-  }, { signal });
+
+    if (signal.aborted || body.value !== content) return;
+    if (lineFallback) lineFallback.hidden = true;
+    status.textContent = openLine ? "已複製詢價內容，請到 LINE 聊天貼上。" : "已複製詢價內容。";
+    if (openLine && lineFallback) window.location.assign(lineFallback.href);
+  };
+
+  copy.addEventListener("click", () => void copyDraft(false), { signal });
+  line?.addEventListener("click", () => void copyDraft(true), { signal });
 
   watchMoldQuote(render, signal);
   render();

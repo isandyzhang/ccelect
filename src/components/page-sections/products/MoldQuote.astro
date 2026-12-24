@@ -1,9 +1,13 @@
 ---
+import { getLineContact } from "@i18n/loadData";
+
 interface Props {
   email: string;
 }
 
 const { email } = Astro.props;
+const { basicId: lineAccountId } = getLineContact();
+const lineUrl = lineAccountId && `https://line.me/R/oaMessage/${encodeURIComponent(lineAccountId)}`;
 const maxQuantity = Number.MAX_SAFE_INTEGER;
 ---
 
@@ -11,7 +15,10 @@ const maxQuantity = Number.MAX_SAFE_INTEGER;
   <div class="mold-quote__intro">
     <p class="mold-quote__eyebrow">Mold Inquiry</p>
     <h1>詢價清單</h1>
-    <p class="mold-quote__lead">確認熔模規格及詢價數量，再寄信給業務。熔粉以盒為單位。</p>
+    <p class="mold-quote__lead">
+      {lineUrl ? "確認熔模規格及詢價數量，再用 LINE 或電子郵件詢價。" : "確認熔模規格及詢價數量，再寄信給業務。"}
+      熔粉以盒為單位。
+    </p>
     <div class="mold-quote__navigation">
       <a href="/products/exoweld/w-series/">繼續選規格</a>
       <a href="/contact/">聯絡我們</a>
@@ -41,6 +48,7 @@ const maxQuantity = Number.MAX_SAFE_INTEGER;
     </template>
 
     <div class="mold-quote__actions">
+      {lineUrl && <button type="button" data-quote-line disabled>LINE 詢價</button>}
       <a class="mold-quote__primary" data-quote-email aria-disabled="true">寄信詢價</a>
       <button type="button" class="mold-quote__secondary" data-quote-copy disabled>複製詢價內容</button>
     </div>
@@ -49,6 +57,7 @@ const maxQuantity = Number.MAX_SAFE_INTEGER;
       <summary>預覽詢價內容</summary>
       <textarea data-quote-body aria-label="詢價內容" rows="6" readonly></textarea>
     </details>
+    {lineUrl && <a class="mold-quote__line-fallback" href={lineUrl} data-quote-line-fallback hidden>開啟 LINE 聊天</a>}
   </div>
 </section>
 
@@ -130,7 +139,8 @@ const maxQuantity = Number.MAX_SAFE_INTEGER;
     gap: 0.75rem 1.5rem;
   }
 
-  .mold-quote__navigation a {
+  .mold-quote__navigation a,
+  .mold-quote__line-fallback {
     color: var(--color-text-brand);
     font-weight: 500;
     text-underline-offset: 0.2em;

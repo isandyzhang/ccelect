@@ -1,4 +1,5 @@
 export const HOME_THEME_KEY = "ccelect-home-theme";
+const ABOUT_THEME_KEY = "ccelect-about-theme";
 export const HOME_THEME_EVENT = "ccelect:home-theme";
 
 export type HomeTheme = "light" | "dark";
@@ -17,10 +18,14 @@ export function isThemedPath(pathname = window.location.pathname) {
 }
 
 export function readStoredHomeTheme(): HomeTheme {
+  const about = isAboutPath();
+  const fallback = about ? "light" : "dark";
+
   try {
-    return localStorage.getItem(HOME_THEME_KEY) === "light" ? "light" : "dark";
+    const stored = localStorage.getItem(about ? ABOUT_THEME_KEY : HOME_THEME_KEY);
+    return stored === "light" || stored === "dark" ? stored : fallback;
   } catch {
-    return "dark";
+    return fallback;
   }
 }
 
@@ -43,7 +48,7 @@ export function applyHomeTheme(theme?: HomeTheme): HomeTheme {
 
 export function setHomeTheme(theme: HomeTheme) {
   try {
-    localStorage.setItem(HOME_THEME_KEY, theme);
+    localStorage.setItem(isAboutPath() ? ABOUT_THEME_KEY : HOME_THEME_KEY, theme);
   } catch {
     // Ignore quota / private-mode failures; the in-page theme can still change.
   }

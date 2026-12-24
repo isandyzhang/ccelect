@@ -1,0 +1,266 @@
+---
+import { Icon } from "astro-icon/components";
+import Image from "@core-elements/image/Image.astro";
+import { getLineContact } from "@i18n/loadData";
+
+interface Props {
+  heading: string;
+  intro: string;
+  image: string;
+  imageAlt: string;
+  phone: string;
+  phoneHref: string;
+  email: string;
+  address: string;
+  fax: string;
+}
+
+const { heading, intro, image, imageAlt, phone, phoneHref, email, address, fax } = Astro.props;
+const line = getLineContact();
+const emailHref = `mailto:${email}`;
+const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+---
+
+<section
+  id="contact"
+  class="contact-details"
+  aria-labelledby="contact-heading"
+>
+  <div class="contact-details__layout">
+    <header class="contact-details__header">
+      <h1 id="contact-heading">{heading}</h1>
+      <p>{intro}</p>
+    </header>
+
+    <div class="contact-details__panel">
+      <h2>聯絡業務部</h2>
+      <div class="contact-details__actions">
+        <a
+          class="contact-details__action contact-details__action--primary"
+          href={line.href}
+        >
+          <Icon
+            name="chat-bubble-left-right"
+            aria-hidden="true"
+          />
+          LINE 聯繫
+        </a>
+        <a
+          class="contact-details__action"
+          href={phoneHref}
+        >
+          <Icon
+            name="phone"
+            aria-hidden="true"
+          />
+          致電業務部
+        </a>
+      </div>
+
+      <dl class="contact-details__list">
+        <div>
+          <dt>LINE 官方帳號</dt>
+          <dd><a href={line.href}>{line.basicId}</a></dd>
+        </div>
+        <div>
+          <dt>電話</dt>
+          <dd><a href={phoneHref}>{phone}</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href={emailHref}>{email}</a></dd>
+        </div>
+        <div>
+          <dt>地址</dt>
+          <dd>
+            <span>{address}</span>
+            <a
+              class="contact-details__map"
+              href={mapHref}
+            >
+              開啟地圖 <Icon
+                name="arrow-up-right"
+                aria-hidden="true"
+              />
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>傳真</dt>
+          <dd>{fax}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="contact-details__photo">
+      <Image
+        source={image}
+        alt={imageAlt}
+        sizes="(min-width: 75rem) 32rem, (min-width: 50rem) 44vw, 92vw"
+        widths={[480, 720, 1040]}
+        priority
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-details {
+    background: var(--color-bg);
+    padding: clamp(2rem, 5vw, 4.75rem) clamp(1rem, 4vw, 2rem);
+  }
+
+  .contact-details__layout {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-areas: "heading" "panel" "photo";
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    max-width: 72rem;
+  }
+
+  .contact-details__header {
+    grid-area: heading;
+  }
+
+  h1,
+  h2 {
+    color: var(--color-text-strong);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 5vw, 4rem);
+    line-height: 1.13;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height: 1.3;
+  }
+
+  .contact-details__header p {
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    margin: 0.7rem 0 0;
+  }
+
+  .contact-details__panel {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    grid-area: panel;
+    padding: clamp(1.1rem, 3vw, 2rem);
+  }
+
+  .contact-details__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-block: 1.1rem 1.35rem;
+  }
+
+  .contact-details__action {
+    align-items: center;
+    border: 1px solid var(--color-text-brand);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-brand);
+    display: inline-flex;
+    gap: 0.45rem;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    text-decoration: none;
+  }
+
+  .contact-details__action--primary {
+    background: var(--color-bg-brand);
+    border-color: var(--color-bg-brand);
+    color: var(--color-text-on-brand);
+  }
+
+  .contact-details__action:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .contact-details__list {
+    margin: 0;
+  }
+
+  .contact-details__list > div {
+    align-items: baseline;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: 0.25rem 0.85rem;
+    grid-template-columns: minmax(5rem, 7rem) minmax(0, 1fr);
+    padding-block: 0.85rem;
+  }
+
+  .contact-details__list > div:last-child {
+    padding-bottom: 0;
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  dd {
+    color: var(--color-text-strong);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  dd a {
+    color: var(--color-text-brand);
+    text-underline-offset: 0.2em;
+  }
+
+  .contact-details__map {
+    align-items: center;
+    display: inline-flex;
+    font-size: 0.875rem;
+    gap: 0.2rem;
+    margin-inline-start: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .contact-details__photo {
+    aspect-ratio: 16 / 9;
+    background: var(--color-bg-muted);
+    border-radius: 1rem;
+    grid-area: photo;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .contact-details__photo :global(.image),
+  .contact-details__photo :global(.image-inner),
+  .contact-details__photo :global(picture),
+  .contact-details__photo :global(img) {
+    display: block;
+    height: 100%;
+    margin: 0;
+    width: 100%;
+  }
+
+  .contact-details__photo :global(img) {
+    object-fit: cover;
+    object-position: 50% 38%;
+  }
+
+  @media (min-width: 50rem) {
+    .contact-details__layout {
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+      grid-template-areas: "heading panel" "photo panel";
+      grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .contact-details__photo {
+      aspect-ratio: auto;
+      min-height: 20rem;
+    }
+  }
+</style>

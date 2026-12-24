@@ -175,12 +175,15 @@ pageSections:
     tests:
       kicker: AGENCY TESTS
       heading: 過去の試験記録と写真
-      intro: 歴史資料の写真です。結論は原試験記録に従います。
+      intro: 一部の写真は AI で鮮明化しています。元の写真と比較できます。試験結果は原記録に従います。
+      originalLabel: 元の写真を見る
       photos:
-        - source: /src/assets/images/ccelect/testing/taipower-1.jpg
+        - source: /src/assets/images/ccelect/testing/taipower-1-enhanced.webp
+          original: /src/assets/images/ccelect/testing/taipower-1.jpg
           alt: 1981 年台電タイプ試験の歴史写真
           caption: 1981 年台電タイプ試験。桃園、台湾電力関係者立会い。
-        - source: /src/assets/images/ccelect/testing/taipower-2.jpg
+        - source: /src/assets/images/ccelect/testing/taipower-2-enhanced.webp
+          original: /src/assets/images/ccelect/testing/taipower-2.jpg
           alt: 1981 年台電タイプ試験の歴史写真
           caption: 1981 年タイプ試験の現場記録。
         - source: /src/assets/images/ccelect/testing/ul-1.jpg
@@ -189,7 +192,8 @@ pageSections:
         - source: /src/assets/images/ccelect/testing/ul-2.jpg
           alt: UL 溶接試料の大電流試験写真
           caption: 1999 年 UL 大電流試験の現場記録。
-        - source: /src/assets/images/ccelect/testing/high-current-1.jpg
+        - source: /src/assets/images/ccelect/testing/high-current-1-enhanced.webp
+          original: /src/assets/images/ccelect/testing/high-current-1.jpg
           alt: テルミット接続の大電流試験写真
           caption: 2000 年大電流試験。AWG 4/0 ケーブルとボルトの溶接試料。
     cta:

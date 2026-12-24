@@ -175,12 +175,15 @@ pageSections:
     tests:
       kicker: AGENCY TESTS
       heading: Historical test records and photos
-      intro: Historical test photographs. Conclusions follow the original test records.
+      intro: Some historical photographs have been enhanced with AI. The originals are available for comparison, and conclusions follow the original test records.
+      originalLabel: View original photo
       photos:
-        - source: /src/assets/images/ccelect/testing/taipower-1.jpg
+        - source: /src/assets/images/ccelect/testing/taipower-1-enhanced.webp
+          original: /src/assets/images/ccelect/testing/taipower-1.jpg
           alt: 1981 Taipower type test historical photo
           caption: 1981 Taipower type test in Taoyuan, with Taiwan Power Company participation.
-        - source: /src/assets/images/ccelect/testing/taipower-2.jpg
+        - source: /src/assets/images/ccelect/testing/taipower-2-enhanced.webp
+          original: /src/assets/images/ccelect/testing/taipower-2.jpg
           alt: 1981 Taipower type test historical photo
           caption: Additional site documentation from the 1981 type test.
         - source: /src/assets/images/ccelect/testing/ul-1.jpg
@@ -189,7 +192,8 @@ pageSections:
         - source: /src/assets/images/ccelect/testing/ul-2.jpg
           alt: UL weld sample high-current test photo
           caption: High-current test documentation from the 1999 UL sample test.
-        - source: /src/assets/images/ccelect/testing/high-current-1.jpg
+        - source: /src/assets/images/ccelect/testing/high-current-1-enhanced.webp
+          original: /src/assets/images/ccelect/testing/high-current-1.jpg
           alt: Exothermic joint high-current test photo
           caption: 2000 high-current test of AWG 4/0 cable and bolt exothermic samples.
     cta:

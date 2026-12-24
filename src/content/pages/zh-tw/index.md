@@ -131,8 +131,8 @@ pageSections:
     eyebrowText: PROJECT INQUIRY
     heading: 需要選型、測量<br />或設計支援？
     subtext: 台北市雲和街 2-2 號 · 886-2-23632992 · cce@ccelect.com.tw
-    imageSource: /src/assets/images/ccelect/home/contact-mold-wall.webp
-    imageAlt: 廠內掛滿規格牌的熔模掛板與石墨模具架
+    imageSource: /src/assets/images/ccelect/projects/site-measurement.webp
+    imageAlt: 集集電技師在工地進行接地測量
     buttonSections:
       - _component: building-blocks/core-elements/button
         text: Email 業務部
