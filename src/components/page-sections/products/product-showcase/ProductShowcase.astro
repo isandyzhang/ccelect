@@ -1,5 +1,6 @@
 ---
 import Image from "@core-elements/image/Image.astro";
+import { resolveVideoPosterSource } from "@component-utils/image";
 import { Picture } from "astro:assets";
 import productCad from "@assets/images/ccelect/home/product-display-cad.webp";
 import BentoBoxGridItem from "@wrappers/bento-box-grid/BentoBoxGridItem.astro";
@@ -15,6 +16,7 @@ const {
   copySide = "start",
   ...attributes
 } = Astro.props;
+const poster = videoSource && image.source ? await resolveVideoPosterSource(image.source) : undefined;
 const resolvedCopySide = copySide === "end" ? "end" : "start";
 const uid = `weld-${crypto.randomUUID()}`;
 const photoSizes = "100vw";
@@ -88,7 +90,8 @@ const chapters = [
             aria-hidden="true"
             widths={[480, 720, 960]}
             sizes={photoSizes}
-            formats={["webp"]}
+            formats={[]}
+            fallbackFormat="webp"
             loading="eager"
             fetchpriority="low"
           />
@@ -555,7 +558,7 @@ const chapters = [
           controls
           playsinline
           preload="none"
-          poster={image.source}
+          poster={poster}
           data-src={videoSource}
           aria-label="模具開合與熔接概念影片"
         ></video>
@@ -596,6 +599,8 @@ const chapters = [
   product-showcase.is-light-split {
     background: #050505;
     color: #eee9df;
+    overflow: visible;
+    --showcase-scale: 0;
   }
   .showcase-media {
     aspect-ratio: 16 / 10;
@@ -607,10 +612,27 @@ const chapters = [
     display: block;
     position: relative;
     aspect-ratio: auto;
-    min-height: min(86vh, 48rem);
+    min-height: min(92vh, 52rem);
     padding: 0;
-    background: #111214;
+    background: #050505;
     overflow: visible;
+  }
+  product-showcase.is-light-split .showcase-media::before,
+  product-showcase.is-light-split .showcase-media::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 2;
+    height: clamp(6.5rem, 22vh, 12rem);
+    pointer-events: none;
+  }
+  product-showcase.is-light-split .showcase-media::before {
+    top: 0;
+    background: linear-gradient(to bottom, #000 0%, rgb(5 5 5 / 0.82) 34%, rgb(5 5 5 / 0.28) 68%, transparent 100%);
+  }
+  product-showcase.is-light-split .showcase-media::after {
+    bottom: 0;
+    background: linear-gradient(to top, #050505 0%, rgb(5 5 5 / 0.86) 36%, rgb(5 5 5 / 0.32) 70%, transparent 100%);
   }
   .showcase-copy {
     position: absolute;
@@ -679,6 +701,8 @@ const chapters = [
   }
   product-showcase.is-light-split.is-flipped .product-photo {
     direction: ltr;
+    overflow: visible;
+    mask-image: none;
   }
   .showcase-eyebrow {
     margin: 0 0 1rem;
@@ -825,6 +849,13 @@ const chapters = [
     overflow: visible;
     opacity: 1 !important;
     visibility: visible !important;
+    transform: scale(calc(1 + var(--showcase-scale, 0) * 0.08));
+    transform-origin: 36% 52%;
+  }
+  @media (width < 960px) {
+    product-showcase.is-light-split .product-photo :global(.product-photo-real) {
+      transform: scale(calc(1 + var(--showcase-scale, 0) * 0.05));
+    }
   }
   product-showcase.is-light-split .product-photo :global(.product-photo-real .image-inner),
   product-showcase.is-light-split .product-photo :global(.product-photo-real picture),
@@ -839,9 +870,10 @@ const chapters = [
     object-position: 42% 50%;
   }
   product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real) {
-    inset: 0 auto 0 0;
-    width: min(66%, calc(100% - min(42%, 34rem) + 2.25rem), 64rem);
-    height: 100%;
+    inset: -6% auto auto 2.4%;
+    width: min(66%, calc(100% - min(44%, 36rem) + 1.5rem), 72rem);
+    height: 112%;
+    transform-origin: 28% 52%;
   }
   product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real img) {
     position: absolute;
@@ -874,6 +906,9 @@ const chapters = [
   @media (prefers-reduced-motion: reduce) {
     product-showcase[data-media-ready] .product-photo {
       transition: none;
+    }
+    product-showcase.is-light-split .product-photo :global(.product-photo-real) {
+      transform: none;
     }
   }
   .product-photo :global(img),
@@ -919,9 +954,10 @@ const chapters = [
       object-position: 50% 38%;
     }
     product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real) {
-      inset: clamp(3.75rem, 9vw, 5.25rem) 0 auto;
-      width: 100%;
-      height: 58%;
+      inset: clamp(1.5rem, 5vw, 3rem) auto auto 3%;
+      width: 94%;
+      height: 56%;
+      transform-origin: 50% 40%;
     }
     product-showcase.is-light-split.is-flipped .product-photo :global(.product-photo-real img) {
       left: 0;
@@ -939,6 +975,14 @@ const chapters = [
   html[data-home-theme="light"] product-showcase.is-light-split .product-photo {
     background: #fff;
     color: #172234;
+  }
+
+  html[data-home-theme="light"] product-showcase.is-light-split .showcase-media::before {
+    background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 0.78) 40%, transparent 100%);
+  }
+
+  html[data-home-theme="light"] product-showcase.is-light-split .showcase-media::after {
+    background: linear-gradient(to top, #fff 0%, rgb(255 255 255 / 0.8) 42%, transparent 100%);
   }
 
   html[data-home-theme="light"] product-showcase.is-light-split .showcase-copy,

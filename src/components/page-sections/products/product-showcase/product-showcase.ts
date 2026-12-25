@@ -13,19 +13,40 @@ class ProductShowcase extends HTMLElement {
     const compactLayout = window.matchMedia("(width < 768px)");
     let scrollFrame = 0;
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     const clearStick = () => {
       section.removeAttribute("data-showcase-stick");
       section.style.removeProperty("min-height");
       section.style.removeProperty("--showcase-p");
       section.querySelector<HTMLElement>(":scope > .outer-content")?.style.removeProperty("top");
       photo.style.removeProperty("--photo-reveal");
+      this.style.removeProperty("--showcase-scale");
+    };
+
+    const measureSplitScale = () => {
+      photo.style.setProperty("--photo-reveal", "1");
+      if (reduceMotion.matches) {
+        this.style.setProperty("--showcase-scale", "0");
+        return;
+      }
+
+      const rect = section.getBoundingClientRect();
+      const start = window.innerHeight * 0.92;
+      const end = window.innerHeight * 0.18;
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(1, start - end)));
+      this.style.setProperty("--showcase-scale", progress.toFixed(4));
     };
 
     const measure = () => {
       const outer = section.querySelector<HTMLElement>(":scope > .outer-content");
-      if (isLightSplit || compactLayout.matches) {
+      if (isLightSplit) {
         clearStick();
-        if (isLightSplit) photo.style.setProperty("--photo-reveal", "1");
+        measureSplitScale();
+        return;
+      }
+      if (compactLayout.matches) {
+        clearStick();
         return;
       }
 
@@ -59,6 +80,7 @@ class ProductShowcase extends HTMLElement {
     window.addEventListener("scroll", requestMeasure, { passive: true, signal });
     window.addEventListener("resize", requestMeasure, { passive: true, signal });
     window.addEventListener("pageshow", requestMeasure, { signal });
+    reduceMotion.addEventListener("change", requestMeasure, { signal });
     requestMeasure();
 
     const images = [cadImage, realImage].filter(Boolean) as HTMLImageElement[];

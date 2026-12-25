@@ -4,16 +4,16 @@
 
 `src/assets/images/ccelect/` 放頁面實際引用的 jpg／png／webp。建置時由 Astro `Picture` 產出 WebP 與響應式 `srcset`。內容與元件路徑寫成 `/src/assets/images/ccelect/...`。
 
-| 目錄 | 用途與命名 |
-| --- | --- |
-| `home/` | 首頁：`ignition-poster.jpg`、`product-display.png`、`credentials-mold-inspect.jpg`。`product-display.webp` 與 `product-display-light.webp` 仍留在資產庫，首頁產品區改用透明底 `product-display.png`。 |
-| `projects/` | 工程實績與施工照片 |
-| `products/<model>/` | 各型號的去背圖、圖面、實拍照片 |
-| `accessories/` | 配件與工具情境成品 |
-| `grounding/` | 接地互動展示場景；白色模式另用 `*-light.jpg` |
-| `certifications/` | 證書 |
-| `testing/` | 試驗照片 |
-| `placeholders/` | 尚未提供正式圖的產品佔位圖 |
+| 目錄                | 用途與命名                                                                                                                                                                                            |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `home/`             | 首頁：`ignition-poster.jpg`、`product-display.png`、`credentials-mold-inspect.jpg`。`product-display.webp` 與 `product-display-light.webp` 仍留在資產庫。首頁產品區使用透明底 `product-display.png`，像素取自黑底棚拍 `product-display.webp`，舊的淺色去背圖封存在 `assets/archive/ccelect/astro/home/product-display-light-cutout.png`。 |
+| `projects/`         | 工程實績與施工照片                                                                                                                                                                                    |
+| `products/<model>/` | 各型號的去背圖、圖面、實拍照片                                                                                                                                                                        |
+| `accessories/`      | 配件與工具情境成品                                                                                                                                                                                    |
+| `grounding/`        | 接地互動展示場景；白色模式另用 `*-light.jpg`                                                                                                                                                          |
+| `certifications/`   | 證書                                                                                                                                                                                                  |
+| `testing/`          | 試驗照片                                                                                                                                                                                              |
+| `placeholders/`     | 尚未提供正式圖的產品佔位圖                                                                                                                                                                            |
 
 每個產品的命名規則：
 
@@ -45,10 +45,10 @@ WP、WL、WXL 的 `cutout.png` 是參照 WX 材質生成的 AI 示意圖，不�
 
 `public/images/ccelect/` 只放不需 Astro 縮圖、或需要固定公開網址的檔案：
 
-| 目錄 | 用途 |
-| --- | --- |
-| `brand/` | 品牌標誌：`logo-black.png`、`logo-white.png`（導覽與 SEO） |
-| `products/`、`accessories/` 等 | 僅 SVG 圖面與線稿 |
+| 目錄                           | 用途                                                       |
+| ------------------------------ | ---------------------------------------------------------- |
+| `brand/`                       | 品牌標誌：`logo-black.png`、`logo-white.png`（導覽與 SEO） |
+| `products/`、`accessories/` 等 | 僅 SVG 圖面與線稿                                          |
 
 不要為同一張圖同時在 `public` 與 `src/assets` 新增副本。頁面點陣圖一律放 `src/assets`。
 
@@ -78,3 +78,10 @@ WP、WL、WXL 的 `cutout.png` 是參照 WX 材質生成的 AI 示意圖，不�
 5. 執行 `npm run build`，並檢查相關頁面。部署後如使用 CDN，需配合清除圖片快取。
 
 影片維持 `public/videos/`，影片製作腳本及中間檔維持 `scripts/assets/`；型錄 PDF 與擷取資料維持 `docs/catalogs/`，不混入網站成品圖片。
+
+## 建置與驗證
+
+- `npm run dev` 提供照片比對表及三語的 `/products/all/`、`/products/exoweld/all/` 預覽頁。
+- `npm run build` 產生正式版。共用圖片元件對點陣圖輸出 WebP，依使用位置選擇尺寸。商品櫥窗卡片最大 800 px，商品主圖最大 1440 px，縮圖最大 180 px。小圖以原始可用尺寸為限。
+- `scripts/prepare-public-build.mjs` 在搜尋索引建立前檢查內部網址，並僅移除 `dist/_astro/` 中無引用且與來源檔逐位元組相同的圖片副本。需要由程式動態組合網址的檔案，請使用固定的 `public/` 路徑。
+- CloudCannon 視覺編輯器使用 `npm run build:editor` 或設定 `PUBLIC_ENABLE_EDITOR=true`。既有站台的建置指令可能需在 CloudCannon 後台更新。編輯器版與正式版共用輸出目錄，發布前請重新執行 `npm run build`。

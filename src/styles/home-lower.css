@@ -376,6 +376,8 @@
     background: #050505;
     isolation: isolate;
     overflow: visible;
+    position: relative;
+    z-index: 1;
   }
 
   #products.home-products > .outer-content,
